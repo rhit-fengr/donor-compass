@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docket · Montgomery County Food Bank</title>
+<meta name="claude:search" content="A daily donor call schedule and team dashboard for a food bank's development team. Today's Calls lists ten timed donor calls by ID; clicking one opens a donor profile with giving and contact history, call context and a suggested ask. A dashboard tab shows follow-ups, giving and team activity, and a weekly report tab lists the week's gifts and the thank-yous to send.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eceef2;--card:#fff;--ink:#17191c;--mute:#7d838c;--line:#e2e5ea;
+--red:#ea3644;--deep:#9f121d;--green:#009927;--lime:#71c000;--amber:#d98a12;
+--blush:#fbe7e4;--pill:#f5c9c3;--pillink:#7a1b22;--r:24px;--sh:0 1px 2px rgba(23,25,28,.04),0 8px 22px rgba(23,25,28,.05)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Montserrat,Gotham,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.serif{font-family:"Libre Baskerville",Georgia,serif}
+h1.serif{font-size:44px;line-height:1.08;font-weight:400;margin:0;letter-spacing:-.01em}
+h1.serif em{display:block}
+.date{font-family:"Libre Baskerville",Georgia,serif;font-size:13px;margin-top:8px}
+.mute{color:var(--mute)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px}
+.lab{font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:.01em}
+.big{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#eef0f3}
+.pill.red{background:var(--red);color:#fff}.pill.amber{background:#fbe6c4;color:#7a4b00}.pill.green{background:#dcf2d4;color:#1f5f16}.pill.dark{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(236,238,242,.88);backdrop-filter:blur(10px)}
+.barin{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.tabs,.who{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:var(--sh)}
+.tabs a,.who button{padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--mute);text-decoration:none;min-height:40px;display:flex;align-items:center}
+.tabs a.on,.who button.on{background:var(--ink);color:#fff}
+.who button.on{background:var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 24px 60px}
+</style>
+<header class="bar"><div class="barin">
+  <div class="brand"><i></i>Montgomery County Food Bank · Docket</div>
+  <nav class="tabs" aria-label="Views"><a href="#today" data-t="today">Today</a><a href="#dashboard" data-t="dashboard">Dashboard</a><a href="#weekly" data-t="weekly">Weekly report</a></nav>
+  <div class="who" id="who" aria-label="Whose list"></div>
+</div></header>
+
+<main class="wrap">
+<style>
+.sched{background:var(--blush);border-radius:36px;padding:40px 44px 30px;max-width:820px;margin:8px auto 0}
+.sched .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.sumry{font-size:12.5px;color:var(--pillink);text-align:right;line-height:1.7}
+.sumry b{font-size:15px}
+.rows{margin-top:34px;display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:84px auto minmax(20px,1fr) 30px;align-items:center;gap:12px;text-align:left;width:100%;padding:6px 4px;border-radius:14px;transition:background .15s}
+.row:hover{background:rgba(255,255,255,.55)}
+.row .t{background:var(--pill);color:var(--pillink);font-size:12px;font-weight:600;border-radius:999px;padding:3px 0;text-align:center}
+.row .w{font-family:"Libre Baskerville",Georgia,serif;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .w b{font-family:Montserrat,sans-serif;font-weight:600;font-size:13.5px;margin-right:8px}
+.row .w span{font-size:12.5px;color:var(--pillink);opacity:.8;margin-left:8px;font-family:Montserrat,sans-serif}
+.row .ln{height:1px;background:var(--pill)}
+.row .ck{width:24px;height:24px;border-radius:50%;background:var(--pill);border:5px solid var(--pill);box-shadow:inset 0 0 0 20px #c58a85;justify-self:end}
+.row .ck.on{box-shadow:inset 0 0 0 20px var(--deep)}
+.row.done .w{text-decoration:line-through;opacity:.55}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--pillink);margin-top:26px;opacity:.85}
+.under{max-width:820px;margin:16px auto 0;font-size:12.5px;color:var(--mute);text-align:center}
+@media (max-width:640px){.sched{padding:28px 18px;border-radius:26px}.row{grid-template-columns:70px minmax(0,1fr) 26px}.row .ln{display:none}.row .w span{display:none}.row .w{white-space:normal;line-height:1.35}.row .w b{display:block}h1.serif{font-size:36px}.sumry{text-align:left}}
+</style>
+<section id="v-today"></section>
+
+<style>
+.dh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:8px 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpis .card small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.up{color:var(--green);font-weight:600}.down{color:var(--red);font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.fu{background:#f6f7f9;border-radius:18px;padding:14px;text-align:left}
+.fu .big{font-size:28px}
+.fu small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h2{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
+.sub{font-size:12px;color:var(--mute);margin:0 0 10px}
+.mbars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:14px}
+.mbars div{flex:1;display:flex;align-items:flex-end;gap:3px;height:100%;position:relative}
+.mbars i{flex:1;border-radius:6px 6px 2px 2px;background:#d8dce2;display:block}
+.mbars i.now{background:var(--red)}
+.mlab{display:flex;gap:10px;font-size:11px;color:var(--mute);margin-top:6px}.mlab span{flex:1;text-align:center}
+.key{display:flex;gap:14px;font-size:12px;color:var(--mute)}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.team{width:100%;border-collapse:collapse;font-size:13px}
+.team th{font-size:11px;color:var(--mute);font-weight:600;text-align:right;padding:6px 4px}
+.team th:first-child,.team td:first-child{text-align:left}
+.team td{padding:9px 4px;border-top:1px solid var(--line);text-align:right}
+.spark{display:inline-flex;align-items:flex-end;gap:2px;height:22px;vertical-align:middle}
+.spark i{width:6px;background:var(--red);border-radius:2px;opacity:.75}
+.feed{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+.feed li{display:grid;grid-template-columns:58px 76px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.feed li:first-child{border-top:0}
+.conv{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.conv div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px}
+.conv b{display:block;height:10px;border-radius:6px;background:var(--green)}
+.scroll{overflow-x:auto}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="v-dashboard" hidden></section>
+
+<style>
+.wk{display:flex;align-items:center;gap:8px}
+.wk button:not(.copy){width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:var(--sh);font-size:16px}
+.wk button:disabled{opacity:.35}
+.wk span{font-weight:600;min-width:150px;text-align:center}
+table.g{width:100%;border-collapse:collapse;font-size:13px}
+table.g th{font-size:11px;color:var(--mute);font-weight:600;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+table.g td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.g td.n{text-align:right;font-weight:600}
+table.g th.n{text-align:right}
+.ty{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.ty:first-of-type{border-top:0}
+.ty input{width:20px;height:20px;accent-color:var(--red)}
+.ty.done .what{text-decoration:line-through;opacity:.5}
+.abar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 70px;gap:10px;align-items:center;font-size:12.5px;padding:5px 0}
+.abar b{display:block;height:10px;border-radius:6px;background:var(--red)}
+.copy{background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;min-height:44px}
+@media (max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;text-align:left!important}}
+</style>
+<section id="v-weekly" hidden></section>
+<p class="under" id="foot"></p>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(23,25,28,.28);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--bg);z-index:21;overflow:auto;transform:translateX(100%);transition:transform .25s ease;padding:26px 28px 48px}
+.dr.on{transform:none}
+.dr .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--sh);font-size:18px}
+.dr h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:34px;margin:4px 0 2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
+.brief{background:var(--blush);border-radius:22px;padding:18px 20px;font-family:"Libre Baskerville",Georgia,serif;font-size:15.5px;line-height:1.65}
+.brief small{display:block;font-family:Montserrat,sans-serif;font-size:12.5px;color:var(--pillink);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.facts .card{padding:14px 16px;border-radius:18px}
+.facts b{display:block;font-size:17px;margin-top:3px;font-weight:600}
+.facts small{font-size:11.5px;color:var(--mute)}
+.askrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.ask{background:linear-gradient(135deg,var(--red),var(--deep));color:#fff}
+.ask .lab,.ask small{color:rgba(255,255,255,.85)}
+.cap{background:linear-gradient(135deg,#1f8f2e,#71c000);color:#fff}
+.cap .lab,.cap small{color:rgba(255,255,255,.88)}
+.cap details{margin-top:6px;font-size:12px}
+.cap summary{cursor:pointer}
+.cap ul{margin:6px 0 0;padding-left:16px}
+.sec{margin-top:22px}
+.sec h4{font-size:14px;font-weight:600;margin:0 0 8px}
+.talk{list-style:none;margin:0;padding:0}
+.talk li{padding:9px 0 9px 22px;border-top:1px solid var(--line);position:relative;font-size:14px}
+.talk li:first-child{border-top:0}
+.talk li::before{content:"";position:absolute;left:4px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.tl{display:grid;grid-template-columns:repeat(24,1fr);align-items:end;height:40px;gap:3px;margin:6px 0 2px}
+.tl i{justify-self:center;border-radius:50%;background:#d6dae0;display:block}
+.tl i.g{background:var(--green)}.tl i.b{background:var(--red)}
+.tll{display:grid;grid-template-columns:repeat(24,1fr);font-size:9.5px;color:var(--mute);text-align:center}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.hist li:first-child{border-top:0}
+.hist small{color:var(--mute)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.acts button{background:#fff;border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:500;box-shadow:var(--sh);min-height:44px}
+.acts button.on{background:var(--red);color:#fff}
+textarea{width:100%;border:0;border-radius:18px;padding:12px 14px;font:inherit;font-size:14px;background:#fff;box-shadow:var(--sh);min-height:70px;resize:vertical;margin-top:10px}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.askrow{grid-template-columns:1fr}.dr{padding:20px 16px 40px}}
+</style>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Donor profile" aria-hidden="true"></aside>
+
+<script>
+{
+const DATA = /*__DATA__*/null;
+const {meta, agenda, dash, weeks} = DATA;
+const KEY = "docket-v3-" + meta.date;
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const short = n => n >= 1000 ? "$" + (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k" : money(n);
+const fmtD = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}); };
+const fmtDs = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", {month: "short", day: "numeric"}); };
+const LABEL = {"Large donor":"Large donor, quiet this year","DAF":"DAF donor, no grant yet","Asked for a tour":"Asked for a tour","Year-end pledge":"Year-end pledge still open",
+  "Could give more":"Could give more","Once a year":"Once-a-year gift due","Consistent":"Steady giver gone quiet","Not thanked":"Thank-you owed",
+  "Card failed":"Failed monthly card","1st time":"First-time donor","Monthly ended":"Monthly gift ended","Volunteer":"Volunteer, invite to tour","Lapsing":"Gave last year, not yet this year"};
+let who = "Scott", wi = 0;
+
+// ---------- Today ----------
+function slots(L){
+  let mins = 9 * 60; const out = [];
+  L.forEach(r => { const h = Math.floor(mins / 60), m = mins % 60;
+    out.push(`${(h - 1) % 12 + 1}:${String(m).padStart(2, "0")}${h < 12 ? "am" : "pm"}`);
+    mins += r.channel === "Phone" ? 15 : 10; if (mins >= 12 * 60 && mins < 13 * 60) mins = 13 * 60; });
+  return out;
+}
+function today(){
+  const L = agenda[who], T = slots(L);
+  const done = L.filter(r => (st[r.id] || {}).status).length;
+  const asks = L.reduce((a, r) => a + (r.ask && r.flags[0] !== "Card failed" ? r.ask : 0), 0);
+  const word = who === "Scott" ? "Calls" : "Contacts";
+  $("#v-today").innerHTML = `<div class="sched">
+    <div class="top"><div><h1 class="serif">Today's<em>${word}</em></h1><div class="date">${esc(meta.date_long)} · ${esc(meta.people[who])}</div></div>
+    <div class="sumry"><b>${done} of ${L.length}</b> done<br>${asks ? short(asks) + " in suggested asks<br>" : ""}${L.filter(r => r.channel === "Phone").length} calls · ${L.filter(r => r.channel !== "Phone").length} notes</div></div>
+    <div class="rows">${L.map((r, i) => { const s = (st[r.id] || {}).status;
+      return `<div class="row ${s ? "done" : ""}" role="button" tabindex="0" data-id="${r.id}">
+        <span class="t">${T[i]}</span>
+        <span class="w"><b>${esc(r.id)}</b>${esc(LABEL[r.flags[0]] || r.flags[0])}<span>${r.channel}${r.ask && r.flags[0] !== "Card failed" ? " · ask " + short(r.ask) : ""}</span></span>
+        <span class="ln"></span>
+        <button class="ck ${s ? "on" : ""}" data-ck="${r.id}" aria-label="Mark ${esc(r.id)} done"></button></div>`; }).join("")}</div>
+    <div class="legend"><span>Tap a row for the donor's profile</span><span>Tap the circle when it's done</span><span>Left out today: do-not-solicit, and anyone the team spoke to in the last 30 days</span></div>
+  </div>
+  <p class="under">${L.length} of ${meta.pool[who]} donors in ${esc(who)}'s portfolio need a contact. Suggested times start at 9:00am, 15 minutes a call.</p>`;
+  document.querySelectorAll(".row").forEach(el => {
+    el.onclick = e => { if (e.target.closest(".ck")) return; openDr(el.dataset.id); };
+    el.onkeydown = e => { if (e.key === "Enter") openDr(el.dataset.id); };
+  });
+  document.querySelectorAll(".ck").forEach(b => b.onclick = () => { const id = b.dataset.ck;
+    st[id] = st[id] || {}; st[id].status = st[id].status ? "" : "done"; save(); today(); });
+}
+
+// ---------- Profile drawer ----------
+function openDr(id){
+  const r = agenda[who].find(x => x.id === id); if (!r) return;
+  const s = st[id] || {};
+  const maxM = Math.max(...r.timeline, 1);
+  const dots = r.timeline.map(v => { const z = v ? 7 + 22 * Math.sqrt(v / maxM) : 5;
+    return `<i class="${v ? (v >= 1000 ? "b" : "g") : ""}" style="width:${z}px;height:${z}px" title="${v ? money(v) : ""}"></i>`; }).join("");
+  const mlab = Array.from({length: 24}, (_, i) => { const [y, m] = meta.date.split("-").map(Number); const dd = new Date(y, m - 1 - (23 - i), 1);
+    return `<span>${i % 4 === 0 || i === 23 ? dd.toLocaleDateString("en-US", {month: "short"}) : ""}</span>`; }).join("");
+  const lt = r.last_touch;
+  const okCall = r.dns ? `<span class="pill red">Do not solicit</span>` : `<span class="pill green">OK to contact</span>`;
+  const intro = r.contacts.length ? "" : `<li><span>—</span><span>No contact from the team yet. No intro or welcome on record.</span></li>`;
+  $("#dr").innerHTML = `<button class="x" id="x" aria-label="Close">✕</button>
+    <div class="lab">${esc(who)}'s ${who === "Scott" ? "call" : "contact"} · ${esc(LABEL[r.flags[0]] || r.flags[0])}</div>
+    <h3>${esc(r.id)}</h3>
+    <div class="mute" style="font-size:13px">${esc(r.type)}${r.daf ? " · gives through a DAF" : ""} · ZIP ${esc(r.zip)}${r.area_tier !== "Unknown" ? ` (${esc(r.area_tier.toLowerCase())}-income area)` : ""} · Raiser's Edge owner: ${esc(r.rm)}</div>
+    <div class="chips"><span class="pill ${r.priority === "High" ? "red" : r.priority === "Medium" ? "amber" : "green"}">${r.priority}</span><span class="pill dark">${r.channel}</span>${okCall}
+      <span class="pill">${r.has_phone ? "Phone on file" : "No phone"}</span><span class="pill">${r.has_email ? "Email on file" : "No email"}</span>
+      ${r.monthly ? `<span class="pill">Monthly: ${esc(r.monthly)}${r.monthly_amount ? " " + money(r.monthly_amount) : ""}</span>` : ""}</div>
+    <div class="brief">${esc(r.brief)}<small>${esc(r.variety)}</small></div>
+    <div class="facts">
+      <div class="card"><small>Last contact</small><b>${lt ? esc(lt.type) : "None yet"}</b><small>${lt ? esc(lt.ago) + " · " + esc(lt.person) : ""}</small></div>
+      <div class="card"><small>First gift</small><b>${r.first_gift ? fmtD(r.first_gift) : "—"}</b><small>${esc(r.first_channel || "")}</small></div>
+      <div class="card"><small>Last gift</small><b>${r.last_gift ? money(r.last_amount) : "—"}</b><small>${r.last_gift ? fmtD(r.last_gift) : ""}</small></div>
+      <div class="card"><small>Since 2024</small><b>${money(r.lifetime)}</b><small>${r.gift_count} gifts · avg ${money(r.avg_gift)}</small></div>
+      <div class="card"><small>Best year</small><b>${money(r.best_year)}</b><small>${r.usual ? "usually gives ~" + esc(r.usual) : r.tenure + " months as a donor"}</small></div>
+      <div class="card"><small>Engagement</small><b>${r.volunteer_hours} vol hrs</b><small>${r.events.length} events · ${r.toured ? "toured " + fmtDs(r.toured) : "never toured"}</small></div>
+    </div>
+    <div class="askrow">
+      <div class="card ask"><div class="lab">Suggested ask</div><div class="big">${r.ask ? money(r.ask) + (r.flags[0] === "Card failed" ? "/mo" : "") : "No ask"}</div>
+        <small>${esc(r.ask_note)}${r.ask && r.flags[0] !== "Card failed" ? ` · about ${(r.ask * meta.proof.meals_per_dollar).toLocaleString()} meals` : ""}</small></div>
+      <div class="card cap"><div class="lab">Capacity score</div><div class="big">${r.cap_score}<span style="font-size:15px;opacity:.8"> / 100</span></div>
+        <details><summary>Why ${r.cap_score}?</summary><ul>${r.cap_parts.map(p => `<li>${esc(p[0])} +${p[1]}</li>`).join("")}</ul></details></div>
+    </div>
+    <div class="sec card"><h4>Context for the ${r.channel === "Phone" ? "call" : r.channel === "Email" ? "email" : "card"}</h4>
+      <ul class="talk"><li><b>Why today:</b> ${esc(r.reasons.join(" "))}</li>${r.talk.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+    <div class="sec card"><h4>Giving, last 24 months</h4><div class="tl">${dots}</div><div class="tll">${mlab}</div>
+      <div class="scroll" style="margin-top:12px"><table class="g stack"><thead><tr><th>Date</th><th class="n">Amount</th><th>How</th><th>Appeal</th><th>Thanked</th></tr></thead>
+      <tbody>${r.gifts.map(g => `<tr><td>${fmtD(g.date)}</td><td class="n">${money(g.amount)}</td><td>${esc(g.method)}</td><td>${esc(g.appeal)}</td><td>${g.thanked ? "Yes" : `<span class="pill red">Not yet</span>`}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="sec card"><h4>Contact history</h4><ul class="hist">${intro}${r.contacts.map(c => `<li><span>${fmtDs(c.date)}<br><small>${c.date.slice(0, 4)}</small></span><span><b>${esc(c.type)}</b> · ${esc(c.person)}<br><small>${esc(c.outcome)}</small></span></li>`).join("")}</ul>
+      ${r.emails.length ? `<h4 style="margin-top:14px">Recent emails <span class="mute" style="font-weight:400;font-size:12px">(invented sample)</span></h4><ul class="hist">${r.emails.map(e => `<li><span>${fmtDs(e.date)}</span><span>${esc(e.campaign)}<br><small>${e.opened ? (e.clicked ? "Opened and clicked" : "Opened") : "Not opened"}</small></span></li>`).join("")}</ul>` : ""}</div>
+    <div class="acts">${[["called","Called"],["voicemail","Left voicemail"],["emailed","Sent email/card"],["later","Try again later"]].map(([k, t]) => `<button class="${s.status === k ? "on" : ""}" data-a="${k}">${t}</button>`).join("")}
+      <button id="cp">Copy note for Raiser's Edge</button></div>
+    <textarea id="note" placeholder="What did they say? Then copy it into Raiser's Edge.">${esc(s.note || "")}</textarea>`;
+  $("#dr").classList.add("on"); $("#ov").classList.add("on"); $("#dr").setAttribute("aria-hidden", "false"); $("#dr").scrollTop = 0;
+  $("#x").onclick = closeDr; $("#x").focus();
+  document.querySelectorAll(".acts [data-a]").forEach(b => b.onclick = () => {
+    st[id] = st[id] || {}; st[id].status = st[id].status === b.dataset.a ? "" : b.dataset.a; save(); openDr(id); today(); });
+  $("#note").oninput = e => { st[id] = st[id] || {}; st[id].note = e.target.value; save(); };
+  $("#cp").onclick = () => { const t = `${meta.date} · ${id} · ${({called:"Phone call",voicemail:"Left voicemail",emailed:"Email/card",later:"Attempt"})[(st[id]||{}).status] || "Note"} · ${who}: ${(st[id]||{}).note || ""}`;
+    try { navigator.clipboard.writeText(t).then(() => $("#cp").textContent = "Copied", () => {}); } catch (e) {} };
+}
+function closeDr(){ $("#dr").classList.remove("on"); $("#ov").classList.remove("on"); $("#dr").setAttribute("aria-hidden", "true"); }
+$("#ov").onclick = closeDr;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDr(); });
+
+// ---------- Dashboard ----------
+function dashboard(){
+  const D = dash;
+  const pct = (a, b) => b ? Math.round(100 * (a - b) / b) : 0;
+  const chg = (a, b) => { const p = pct(a, b); return `<span class="${p >= 0 ? "up" : "down"}">${p >= 0 ? "+" : ""}${p}%</span> vs same date last year`; };
+  const mx = Math.max(...D.fy_months, ...D.ly_months, 1);
+  const n = Math.max(D.ly_months.length, D.fy_months.length);
+  const bars = Array.from({length: n}, (_, i) => `<div><i style="height:${100 * (D.ly_months[i] || 0) / mx}%" title="Last year ${money(D.ly_months[i] || 0)}"></i><i class="now" style="height:${100 * (D.fy_months[i] || 0) / mx}%" title="This year ${money(D.fy_months[i] || 0)}"></i></div>`).join("");
+  const progress = p => { const L = agenda[p]; return `${L.filter(r => (st[r.id] || {}).status).length}/${L.length}`; };
+  const tmax = Math.max(...Object.values(D.touches_by).flat(), 1);
+  const teamRows = Object.keys(meta.people).map(p => { const tm = D.this_month[p] || {};
+    return `<tr><td><b>${p}</b></td><td>${tm["Phone call"] || 0}</td><td>${(tm["Meeting"] || 0) + (tm["Warehouse tour"] || 0)}</td><td>${tm["Thank-you card"] || 0}</td>
+      <td>${progress(p)}</td><td><span class="spark">${D.touches_by[p].map(v => `<i style="height:${4 + 18 * v / tmax}px" title="${v}"></i>`).join("")}</span></td></tr>`; }).join("");
+  const conv = Object.entries(D.conversion).map(([k, [h, t]]) => { const p = t ? Math.round(100 * h / t) : 0;
+    return `<div><span>${esc(k)}</span><span style="background:#eef0f3;border-radius:6px"><b style="width:${p}%"></b></span><span><b style="background:none;height:auto">${p}%</b></span></div>`; }).join("");
+  $("#v-dashboard").innerHTML = `<div class="dh"><div><h1 class="serif">Team<em>Dashboard</em></h1><div class="date">${esc(meta.date_long)} · gifts through ${fmtD(meta.data_through)}, compared with the same date last year</div></div></div>
+    <div class="kpis">
+      <div class="card"><div class="lab">Raised ${D.fy_label} to date</div><div class="big">${money(D.fy_total)}</div><small>${chg(D.fy_total, D.ly_total)}</small></div>
+      <div class="card"><div class="lab">Gifts</div><div class="big">${D.fy_gifts.toLocaleString()}</div><small>${chg(D.fy_gifts, D.ly_gifts)}</small></div>
+      <div class="card"><div class="lab">Donors</div><div class="big">${D.fy_donors}</div><small>${D.new_donors} new this fiscal year</small></div>
+      <div class="card"><div class="lab">Retention so far</div><div class="big">${D.retention}%</div><small>${D.retained} of ${D.gave_last} last-year donors have given again</small></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h2>Follow-ups waiting</h2><p class="sub">Open items across the team</p>
+      <div class="grid3">${D.followups.map(f => `<button class="fu" ${f.go ? `data-go="${f.go}"` : ""}><span class="big">${f.n}</span><div style="font-size:13px;font-weight:600">${esc(f.label)}</div><small>${esc(f.sub || "")}</small></button>`).join("")}</div></div>
+    <div class="grid2">
+      <div class="card"><h2>Giving by month</h2><div class="key"><span><i style="background:var(--red)"></i>${D.fy_label}</span><span><i style="background:#d8dce2"></i>Last year</span></div>
+        <div class="mbars">${bars}</div><div class="mlab">${D.month_labels.slice(0, n).map(m => `<span>${m}</span>`).join("")}</div></div>
+      <div class="card"><h2>Team this month</h2><p class="sub">From the Raiser's Edge contact log, plus today's docket progress</p>
+        <div class="scroll"><table class="team"><thead><tr><th>Who</th><th>Calls</th><th>Meetings & tours</th><th>Cards</th><th>Today</th><th>Last 6 months</th></tr></thead><tbody>${teamRows}</tbody></table></div>
+        <h2 style="margin-top:18px">What turns into a gift</h2><p class="sub">Share of contacts followed by a gift within 180 days</p><div class="conv">${conv}</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Team activity</h2><p class="sub">Latest calls, emails, tours and cards</p>
+        <ul class="feed">${D.feed.map(f => `<li><span class="mute">${fmtDs(f.date)}</span><b>${esc(f.person)}</b><span>${esc(f.type)} · ${esc(f.id)}<br><small class="mute">${esc(f.outcome)}</small></span></li>`).join("")}</ul></div>
+      <div class="card"><h2>Portfolios</h2><p class="sub">Donors who need a contact, by owner</p>
+        ${Object.keys(meta.people).map(p => `<div class="abar" style="grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 50px;padding:9px 0"><span><b style="background:none;height:auto">${p}</b><br><small class="mute">${esc(meta.people[p])}</small></span><span><b style="width:${100 * D.portfolio[p] / Math.max(...Object.values(D.portfolio))}%"></b></span><span style="text-align:right;font-weight:600">${D.portfolio[p]}</span></div>`).join("")}
+        <p class="sub" style="margin-top:14px">${D.dns} donors are marked do-not-solicit and never appear on a list.</p></div>
+    </div>`;
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const g = b.dataset.go;
+    if (g === "weekly") location.hash = "weekly"; else { who = g; location.hash = "today"; route(); } });
+}
+
+// ---------- Weekly ----------
+function weekly(){
+  const W = weeks[wi];
+  const owed = W.items.filter(x => !x.thanked);
+  const allOwed = weeks.flatMap(w => w.items.filter(x => !x.thanked));
+  const p = W.prev_total ? Math.round(100 * (W.total - W.prev_total) / W.prev_total) : 0;
+  const amax = Math.max(...W.by_appeal.map(a => a[1]), 1);
+  const tkey = x => "ty-" + x.id + "-" + x.date + "-" + x.amount;
+  const tyRow = x => `<label class="ty ${st[tkey(x)] ? "done" : ""}"><input type="checkbox" data-ty="${tkey(x)}" ${st[tkey(x)] ? "checked" : ""}>
+    <span class="what"><b>${esc(x.id)}</b> · ${money(x.amount)} on ${fmtDs(x.date)}${x.first ? " · first gift" : ""}${x.new_monthly ? " · new monthly" : ""}<br><small class="mute">${esc(x.how)}</small></span><span class="pill">${esc(x.who)}</span></label>`;
+  $("#v-weekly").innerHTML = `<div class="dh"><div><h1 class="serif">Weekly<em>Report</em></h1><div class="date">${esc(W.label)}${W.partial ? " · so far, gifts through " + fmtDs(W.through) : ""}</div></div>
+      <div class="wk"><button id="wp" aria-label="Previous week" ${wi >= weeks.length - 1 ? "disabled" : ""}>‹</button><span>${esc(W.label)}</span><button id="wn" aria-label="Next week" ${wi === 0 ? "disabled" : ""}>›</button><button class="copy" id="cpw">Copy as email</button></div></div>
+    <div class="kpis">
+      <div class="card"><div class="lab">Raised this week</div><div class="big">${money(W.total)}</div><small><span class="${p >= 0 ? "up" : "down"}">${p >= 0 ? "+" : ""}${p}%</span> vs the same days last week</small></div>
+      <div class="card"><div class="lab">Gifts</div><div class="big">${W.count}</div><small>from ${W.donors} donors</small></div>
+      <div class="card"><div class="lab">First-time donors</div><div class="big">${W.items.filter(x => x.first).length}</div><small>${W.items.filter(x => x.new_monthly).length} new monthly</small></div>
+      <div class="card"><div class="lab">Thank-yous owed</div><div class="big">${owed.length}</div><small>${allOwed.length} across the last 6 weeks</small></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Thank-yous to send</h2><p class="sub">$10k+ is a personal call · $250+ within 48 hours · $100+, first gifts and new monthly donors get a handwritten card</p>
+        ${owed.length ? owed.map(tyRow).join("") : `<p class="mute" style="font-size:13px">Everyone who gave this week has been thanked.</p>`}
+        ${allOwed.length > owed.length ? `<h2 style="margin-top:18px;font-size:14px">Still owed from earlier weeks</h2>${allOwed.filter(x => !owed.includes(x)).map(tyRow).join("")}` : ""}</div>
+      <div class="card"><h2>Where it came from</h2><p class="sub">This week's gifts by appeal</p>
+        ${W.by_appeal.map(a => `<div class="abar"><span>${esc(a[0])}</span><span><b style="width:${100 * a[1] / amax}%"></b></span><span style="text-align:right;font-weight:600">${money(a[1])}</span></div>`).join("") || `<p class="mute">No gifts this week.</p>`}</div>
+    </div>
+    <div class="card" style="margin-top:14px"><h2>Every gift this week</h2><p class="sub">Largest first · donor IDs only</p>
+      <div class="scroll"><table class="g stack"><thead><tr><th>Donor</th><th>Date</th><th class="n">Amount</th><th>How</th><th>Appeal</th><th>Note</th><th>Thanked</th></tr></thead><tbody>
+      ${W.items.map(x => `<tr><td><b>${esc(x.id)}</b><br><small class="mute">${esc(x.type)}</small></td><td>${fmtDs(x.date)}</td><td class="n">${money(x.amount)}</td><td>${esc(x.method)}</td><td>${esc(x.appeal)}</td><td>${x.first ? "First gift" : x.new_monthly ? "New monthly" : ""}</td><td>${x.thanked ? fmtDs(x.thanked_on) : `<span class="pill red">Owed</span>`}</td></tr>`).join("")}
+      </tbody></table></div></div>`;
+  $("#wp").onclick = () => { wi = Math.min(weeks.length - 1, wi + 1); weekly(); };
+  $("#wn").onclick = () => { wi = Math.max(0, wi - 1); weekly(); };
+  document.querySelectorAll("[data-ty]").forEach(c => c.onchange = () => { st[c.dataset.ty] = c.checked; save(); weekly(); });
+  $("#cpw").onclick = () => {
+    const t = [`Weekly giving report, ${W.label}`, ``, `Raised: ${money(W.total)} from ${W.count} gifts and ${W.donors} donors (${p >= 0 ? "+" : ""}${p}% vs the same days the week before).`,
+      `First-time donors: ${W.items.filter(x => x.first).length}. New monthly donors: ${W.items.filter(x => x.new_monthly).length}.`, ``,
+      `Top gifts:`, ...W.items.slice(0, 5).map(x => `- ${x.id}: ${money(x.amount)} (${x.appeal})`), ``,
+      `Thank-yous still owed: ${owed.length}`, ...owed.map(x => `- ${x.id}: ${money(x.amount)}, ${x.how} (${x.who})`)].join("\n");
+    try { navigator.clipboard.writeText(t).then(() => $("#cpw").textContent = "Copied", () => {}); } catch (e) {}
+  };
+}
+
+// ---------- shell ----------
+function whoBar(){
+  $("#who").innerHTML = Object.keys(meta.people).map(p => `<button class="${p === who ? "on" : ""}" data-p="${p}">${p}</button>`).join("");
+  document.querySelectorAll("#who button").forEach(b => b.onclick = () => { who = b.dataset.p; whoBar(); route(); });
+}
+function route(){
+  const t = ["today", "dashboard", "weekly"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "today";
+  ["today", "dashboard", "weekly"].forEach(v => { $("#v-" + v).hidden = v !== t; });
+  document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.t === t));
+  $("#who").style.visibility = t === "today" ? "visible" : "hidden";
+  closeDr();
+  ({today, dashboard, weekly})[t]();
+  window.scrollTo(0, 0);
+}
+$("#foot").textContent = "Built from Raiser's Edge exports by donor ID. Look names up in Raiser's Edge; nothing here is sent or written back. "
+  + "Contact-log roles are mapped to people (" + Object.entries(meta.role_map).map(([k, v]) => k + " = " + v).join(", ") + "). "
+  + (meta.has_email_sample ? "Email opens are an invented Mailchimp sample." : "");
+window.addEventListener("hashchange", route);
+whoBar(); route();
+}
+</script>
+</body>
+</html>
