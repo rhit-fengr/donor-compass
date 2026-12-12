@@ -12,7 +12,7 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-AS_OF = date(2026, 12, 8)
+AS_OF = date(2026, 12, 12)
 SHA = '63eb55d12ff53873a324da889d8c2a4e170dfb4d'
 SOURCE = f'https://raw.githubusercontent.com/Houston-Claude-Community/impact-labs-december-2026/{SHA}/data/'
 HASHES = {
@@ -22,11 +22,15 @@ HASHES = {
     'appeals': 'ee5d41d6d1d4232d72a2c609430ee35a28caf31fd9de94222c74d56d21b91a7e',
 }
 
+def matches_digest(payload, expected):
+    return any(hashlib.sha256(raw).hexdigest() == expected for raw in (payload, payload.replace(b"\r\n", b"\n")))
+
+
 def read(key):
     name = f'p2_{key}.csv'
     directory = Path(sys.argv[1]) if len(sys.argv)>1 else ROOT.parent/'data'
     payload = (directory / name).read_bytes()
-    if hashlib.sha256(payload).hexdigest() != HASHES[key]:
+    if not matches_digest(payload, HASHES[key]):
         raise ValueError(f'{name} differs from the approved sample. No output written.')
     return list(csv.DictReader(io.StringIO(payload.decode('utf-8-sig'))))
 
@@ -57,10 +61,10 @@ def build():
     docket = ROOT.parent/'docket'
     def checked(name, digest):
         raw=(docket/name).read_bytes()
-        if hashlib.sha256(raw).hexdigest()!=digest:
+        if not matches_digest(raw, digest):
             raise ValueError('Review changed docket fixture before publication')
         return list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
-    agenda=checked('docket_2026-12-12.csv','7a391531ccfd640ef666b15f593fca628d1989f6429a23cce5cade0a4097866f')
+    agenda=checked('docket_2026-12-12.csv','b54ded2922cb93d8312c94b0ffdcc9eae3e07af812f7de3f0976bb903afa9da3')
     campaigns=checked('sample_mailchimp_INVENTED.csv','8b4fa1637809cc9ac5f6f5dc5e0d57c1bffa1fac2ec0c738f58c8301bd1dc08c')
     by_id=index(agenda,'constituent_id')
     marketing=defaultdict(list)

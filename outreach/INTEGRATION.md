@@ -70,7 +70,8 @@ The first gift observed in the export may not be the lifetime first. Confirm his
 ```sh
 python3 docket/build_docket.py --date 2026-12-12
 python3 outreach/build.py
+python3 docket/build_docket.py --date 2026-12-12
 node --test outreach/test.mjs
 ```
 
-The first command embeds the shared JavaScript in the offline HTML and refreshes the docket CSV. When changing the approved fixture, review its ID-only contents and update the corresponding digest in outreach/build.py before rebuilding. Commit generated HTML, CSV and JSON with their sources. Keep the team’s GitHub Pages redirect unchanged.
+The first command refreshes the daily CSV. The outreach build regenerates the pinned weekly fixture; the second docket build embeds the refreshed fixture and shared JavaScript into the offline HTML. When changing the approved fixture, review its ID-only contents and update the corresponding digest in outreach/build.py before rebuilding. Commit generated HTML, CSV and JSON with their sources. Keep the team’s GitHub Pages redirect unchanged.

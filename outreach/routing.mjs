@@ -50,7 +50,7 @@ export function route(row, ledger=[], today='2026-12-08') {
   if(row.reason_code==='thank' && row.amount>=250 && ok('phone'))
     return result('phone','Personal thanks within 48 hours. Check whether already acknowledged.');
   if(row.reason_code==='docket'){
-    const target=row.channel==='Card' ? (ok('email')?'email':'phone') : {Phone:'phone',Email:'email'}[row.channel];
+    const target={Phone:'phone',Email:'email'}[row.channel];
     return ok(target)?result(target,'Team docket recommendation. Check permissions.'):result(null,'Verify the original docket channel first.');
   }
   if(row.reason_code==='renew' && row.assigned_role==='Scott' && ok('phone'))

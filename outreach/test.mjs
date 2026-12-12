@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {record,route} from './routing.mjs';
 const load=k=>JSON.parse(fs.readFileSync(new URL('v1/'+k+'.json',import.meta.url)));
-const {queue}=load('queue');
+const {queue,as_of}=load('queue');
 const {scenarios}=load('scenarios');
 const first=scenarios[1];
 test('one per ID, no PII, no prohibited or unavailable channels',()=>{
@@ -13,7 +13,7 @@ test('one per ID, no PII, no prohibited or unavailable channels',()=>{
     assert(r.suggested_channel==='phone'?r.has_phone:r.suggested_channel==='email'&&r.has_email);
     assert(!['display_name','email','zip','phone','address'].some(k=>Object.hasOwn(r,k)));
     assert.notEqual(r.email_template,'scott_intro');
-    assert.equal(route(r).suggested_channel,r.suggested_channel);
+    assert.equal(route(r,[],as_of).suggested_channel,r.suggested_channel);
   }
 });
 test('first email without or with intro permanently blocks another intro',()=>{
