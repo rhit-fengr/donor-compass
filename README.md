@@ -10,7 +10,7 @@ Donor Compass helps Montgomery County Food Bank’s Development team turn Raiser
 
 ## Who it's for
 
-The primary user is the food bank’s part-time Donor Relations Coordinator. During the year-end rush, the coordinator has to piece together gifts, contact history, and outstanding thank-yous from separate reports. Donor Compass puts the suggested next action and the records behind it on one screen. The challenge asks for a manageable 15–25 follow-ups per week; the weekly plan selects 20 unique donor IDs across the team, subject to staff validation.
+The primary user is the food bank’s CEO, Donor Relations Director, and Donor Relations Coordinator. During the year-end rush, the team has to piece together gifts, contact history, and outstanding thank-yous from separate reports. Donor Compass puts the suggested next action and the records behind it on one screen. The challenge asks for a manageable 15–25 follow-ups per week; the weekly plan selects 20 unique donor IDs across the team, subject to staff validation.
 
 ## What it does
 
