@@ -188,11 +188,9 @@ def build(today):
         add("Has given stock", 10 if stock else 0)
         add(f"Giving society {c['giving_society_fy26']}", 5 if c["giving_society_fy26"] else 0)
         add(f"{len(events)} gala/event{'s' if len(events) != 1 else ''}", min(9, 3 * len(events)))
-        add(f"{area_tier}-income ZIP", {"High": 12, "Above average": 6}.get(area_tier, 0))
         add("Gave two years running", 6 if c["gave_fy25"] == "yes" and c["gave_fy26"] == "yes" else 0)
         add(f"{vol:g} volunteer hours", min(8, vol / 5))
         add(f"Toured the warehouse", 6 if tours else 0)
-        add(f"Opened {len(opens)} of {len(em)} emails", 4 if opens else 0)
         cap_score = min(100, sum(p[1] for p in parts))
 
         flags, reasons, tier = [], [], None
@@ -204,7 +202,7 @@ def build(today):
 
         recent_gift = mg and (today - mg[-1]["_date"]).days <= 21
         if c["monthly_status"] == "Card failed":
-            how = "Email" if c["has_email"] == "yes" else "Mail a note"
+            how = "Email" if c["has_email"] == "yes" else "Verify a permitted email route"
             hit("Card failed", "High", f"Monthly {money(float(c['monthly_amount'] or 0))} card failed. {how} to update the card before the gift lapses.")
         if unthanked:
             hit("Not thanked", "High" if unthanked_amt >= RULES["thank_quick"] else "Medium",
@@ -220,7 +218,7 @@ def build(today):
                 else f"Just gave {money(mg[-1]['_amt'])}. A personal thank-you call.")
         if daf and lapsing:
             hit("DAF", "High" if capacity >= 1000 else "Medium", "Gives through a donor-advised fund and hasn't recommended a grant this year. DAF grants cluster in December.")
-        if (area_tier in ("High", "Above average") and (daf or stock or events or c["giving_society_fy26"])
+        if ((daf or stock or c["giving_society_fy26"]) and (events or vol >= 10)
                 and 0 < best_year < RULES["upgrade_max_best_year"] and mg and (today - mg[-1]["_date"]).days <= 730):
             hit("Could give more", "High", f"Gives about {money(best_year)} a year, but the record points higher. Invite for coffee and a tour.")
         if usual and not gave_fy27 and RULES["once_a_year_window"][0] <= dtu <= RULES["once_a_year_window"][1]:
@@ -249,23 +247,17 @@ def build(today):
 
         dm = demo.get(cid, {})
         age_band, gender = dm.get("age_band", ""), dm.get("gender", "")
-        age_lo = int(age_band.split("-")[0]) if age_band else None
-        if "Card failed" in flags:
-            channel = "Email" if c["has_email"] == "yes" else "Card"
-        elif age_lo is not None and age_lo >= 65 and c["has_phone"] == "yes" and capacity >= 250:
-            channel = "Phone"
-        elif age_lo is not None and age_lo < 45 and c["has_email"] == "yes" and owner != "Scott":
-            channel = "Email"
+        welcome = "1st time" in flags and "Card failed" not in flags
+        if "Card failed" in flags or welcome:
+            channel = "Email" if c["has_email"] == "yes" else "Hold"
         elif c["has_phone"] == "yes" and (owner == "Scott" or capacity >= 1000 or flags[0] in ("Year-end pledge", "Asked for a tour")):
             channel = "Phone"
-        elif c["has_email"] == "yes" and capacity >= 250:
+        elif c["has_email"] == "yes":
             channel = "Email"
         else:
-            channel = "Card"
+            channel = "Phone" if c["has_phone"] == "yes" else "Hold"
 
         last_touch = tl[-1] if tl else None
-        age_note = ("Age " + age_band + ": by the team's rule of thumb, older donors prefer a call. " if age_lo and age_lo >= 65
-                    else "Age " + age_band + ": by the team's rule of thumb, younger donors prefer email. " if age_lo and age_lo < 45 else "")
         last3 = [t["contact_type"] for t in tl[-3:]]
         if last_touch and last_touch["contact_type"] == "Phone call" and (today - last_touch["_date"]).days <= 90:
             variety = f"Last touch was a phone call {ago((today - last_touch['_date']).days)}. Keep this one short, or switch to a note."
@@ -275,10 +267,11 @@ def build(today):
             variety = "No one on the team has contacted them yet. This is the first personal touch."
         else:
             variety = f"Recent touches: {', '.join(x.lower() for x in last3)}."
-        variety = age_note + variety
 
         ask, ask_note = None, ""
-        if flags[0] == "Card failed":
+        if dns or welcome or channel == "Hold":
+            ask_note = "Review permission first; no fundraising ask."
+        elif flags[0] == "Card failed":
             ask, ask_note = float(c["monthly_amount"] or 0), "a month, restart the same gift"
         elif flags[0] in ("Not thanked", "1st time", "Monthly ended", "Volunteer", "Asked for a tour"):
             ask_note = {"Asked for a tour": "No ask yet. Book the tour.", "Volunteer": "No ask. Invite to a tour."}.get(flags[0], "No ask. Thank and listen.")
@@ -351,7 +344,7 @@ def build(today):
             "age_band": age_band, "gender": gender, "tours_n": len(tours),
             "area_income": int(area["median_household_income"]) if area else None,
             "owner": owner, "rm": c["assigned_to"] or "Unassigned", "dns": dns, "recent_convo": bool(recent_convo),
-            "has_phone": c["has_phone"] == "yes", "has_email": c["has_email"] == "yes",
+            "welcome": welcome, "has_phone": c["has_phone"] == "yes", "has_email": c["has_email"] == "yes",
             "due": due.isoformat(), "due_why": due_why,
             "priority": tier, "channel": channel, "flags": flags, "reasons": reasons, "reason": reasons[0],
             "score": round(score, 1), "cap_score": round(cap_score), "cap_parts": parts,
@@ -474,15 +467,24 @@ def build(today):
             new_monthly = g["gift_type"] == "Recurring" and not any(
                 x["gift_type"] == "Recurring" and x["_date"] < g["_date"] for x in by_donor[g["constituent_id"]])
             amt = g["_amt"]
-            if amt >= RULES["thank_call"]:
+            if c.get("do_not_solicit") == "yes":
+                how, who = "Do not solicit · hold for staff review", "Lisa"
+            elif first_gift:
+                how = "Welcome email · confirm opt-in and prior enrollment" if c.get("has_email")=="yes" else "Hold · missing email"
+                if amt >= RULES["thank_call"]:
+                    how += " · Scott call review"
+                who = "Scott" if amt >= RULES["thank_call"] else "Lisa"
+            elif amt >= RULES["thank_call"]:
                 how, who = "Personal call", "Scott"
             elif amt >= RULES["thank_quick"]:
-                how = "Call or personal note within 48 hours"
+                how = "Call within 48 hours" if c.get("has_phone")=="yes" else "Email within 48 hours"
                 who = "Scott" if amt >= RULES["large_tier"] else "Courtney" if amt >= RULES["mid_tier"] else "Lisa"
-            elif amt >= RULES["thank_card"] or first_gift or new_monthly:
-                how, who = "Handwritten card", "Lisa"
             else:
                 how, who = "Email thank-you", "Lisa"
+            if how.startswith("Email") and c.get("has_email")!="yes":
+                how = "Call" if c.get("has_phone")=="yes" else "Hold · no verified channel"
+            if how == "Personal call" and c.get("has_phone")!="yes":
+                how = "Review missing phone"
             items.append({"id": g["constituent_id"], "date": g["gift_date"], "amount": round(amt), "method": g["payment_method"],
                           "appeal": appeals.get(g["appeal_code"], g["appeal_code"]), "type": c.get("constituent_type", ""),
                           "first": first_gift, "new_monthly": new_monthly, "thanked": g["acknowledged"] == "yes",
@@ -499,7 +501,7 @@ def build(today):
             agg[x["appeal"]] += x["amount"]
         weeks[-1]["by_appeal"] = sorted([[k, round(v)] for k, v in agg.items()], key=lambda kv: -kv[1])
     data_through = max(g["gift_date"] for g in gifts)
-    return agenda, pool, dash, weeks, data_through
+    return agenda, pool, dash, weeks, data_through, rows
 
 
 def logo_uri():
@@ -513,18 +515,12 @@ def main():
     ap.add_argument("--date", default=dt.date.today().isoformat())
     a = ap.parse_args()
     today = d(a.date)
-    agenda, pool, dash, weeks, through = build(today)
+    agenda, pool, dash, weeks, through, profiles = build(today)
     meta = {"date": today.isoformat(), "date_long": today.strftime("%A, %B %d"), "people": PEOPLE, "pool": pool,
             "proof": PROOF, "data_through": through, "role_map": ROLE_TO_PERSON,
             "has_email_sample": os.path.exists(os.path.join(HERE, "sample_mailchimp_INVENTED.csv")),
             "has_demo_sample": os.path.exists(os.path.join(HERE, "sample_demographics_INVENTED.csv")),
             "logo": logo_uri()}
-    with open(os.path.join(HERE, "template.html"), encoding="utf-8") as f:
-        page = f.read()
-    blob = json.dumps({"meta": meta, "outreach": agenda, "dash": dash, "weeks": weeks}).replace("</", "<\\/")
-    page = page.replace("/*__DATA__*/null", blob)
-    with open(os.path.join(HERE, "docket.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(page)
     with open(os.path.join(HERE, f"docket_{today.isoformat()}.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["owner", "rank", "constituent_id", "priority", "channel", "reason", "last_contact",
@@ -536,6 +532,43 @@ def main():
                 lt = r["last_touch"]
                 w.writerow([who, i, r["id"], r["priority"], r["channel"], r["reason"],
                             f"{lt['type']} {lt['date']}" if lt else "", r["ask"] or "", r["cap_score"], "yes" if r["dns"] else "no"])
+    outreach_dir = os.path.join(HERE, "..", "outreach")
+    with open(os.path.join(outreach_dir, "v1", "queue.json"), encoding="utf-8") as f:
+        queue_data = json.load(f)
+    by_id = {r["id"]: r for r in profiles}
+    weekly_plan = {name: [] for name in PEOPLE}
+    for q in queue_data["queue"]:
+        uid, owner = q["constituent_id"], q["assigned_role"]
+        if uid not in by_id:
+            if today == dt.date(2026, 12, 12):
+                raise ValueError(f"Weekly recommendation {uid} has no donor profile")
+            continue
+        row = dict(by_id[uid])
+        code = q["reason_code"]
+        flag = {"card_failed": "Card failed", "thank": "Not thanked", "renew": "Lapsing"}.get(code, row["flags"][0])
+        if code == "thank":
+            due = d(q["gift_date"]) + dt.timedelta(days=2 if q["amount"] >= RULES["thank_quick"] else 7)
+            due_why = "thank within 48 hours" if q["amount"] >= RULES["thank_quick"] else "thank within a week"
+        elif code == "renew":
+            due, due_why = dt.date(2026, 12, 20), "before year-end giving closes"
+        else:
+            due, due_why = d(row["due"]), row["due_why"]
+        row.update(owner=owner, channel={"phone": "Phone", "email": "Email", "handwritten_note": "Card"}.get(q["suggested_channel"], "Hold"),
+                   flags=[flag] + [f for f in row["flags"] if f != flag], reason=q["one_line_reason"],
+                   reasons=[q["one_line_reason"]] + row["reasons"], due=due.isoformat(), due_why=due_why,
+                   weekly_rank=q["rank"], suggested_day=q["suggested_day"], review_row=q)
+        if code != "renew":
+            row.update(ask=None, ask_note="Stewardship or payment assistance only; no new ask.")
+        weekly_plan[owner].append(row)
+    with open(os.path.join(HERE, "template.html"), encoding="utf-8") as f:
+        page = f.read()
+    for module in ("routing", "review"):
+        with open(os.path.join(outreach_dir, module + ".mjs"), encoding="utf-8") as f:
+            page = page.replace("/*__" + module + "__*/", f.read().replace("export function ", "function "))
+    blob = json.dumps({"meta": meta, "outreach": agenda, "weeklyPlan": weekly_plan, "queueAsOf": queue_data["as_of"], "dash": dash, "weeks": weeks}).replace("</", "<\\/")
+    page = page.replace("/*__DATA__*/null", blob)
+    with open(os.path.join(HERE, "docket.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
     for who in PEOPLE:
         print(f"{who}: outreach {len(agenda[who])} of {pool[who]}; channels {Counter(r['channel'] for r in agenda[who])}; overdue {sum(r['due'] < today.isoformat() for r in agenda[who])}")
     print("week", weeks[0]["label"], weeks[0]["count"], "gifts", weeks[0]["total"])

@@ -6,8 +6,7 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
 
 ## Four tabs
 
-1. **Today:** a schedule of the top 10 contacts for one person (Scott's are all
-   phone calls), each with a suggested time and a one-line reason. Tap a row for
+1. **Today:** a schedule of the top 10 contacts for one person (subject to contact permissions), each with a suggested time and a one-line reason. Tap a row for
    the donor's full profile:
    - a "before you call" brief
    - last contact (date, channel, who) and first gift (date, channel)
@@ -15,7 +14,7 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
    - every past contact and email
    - do-not-solicit and phone/email-on-file flags
    - a suggested ask in meals, a capacity score with its reasons, and talking points
-   - a note to copy into Raiser's Edge
+   - an editable proposal and approval receipt for simulated CRM, history and welcome updates
 2. **Dashboard:**
    - raised, gifts, donors and retention against the same date last year
    - follow-ups waiting: unthanked gifts, failed cards, tour requests not booked, open year-end pledges, first-time donors, quiet large donors
@@ -26,9 +25,9 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
    - who gave this week and how much, by appeal
    - every gift, plus the thank-yous still owed and who sends them, with a checkbox each
    - a "Copy as email" summary for leadership
-4. **Outreach:** the Monday outreach lists for the week, by donor ID:
+4. **Outreach:** a 20-donor team-wide weekly plan plus a separate exploratory candidate pool, by donor ID:
    - call ($10K–$50K given since 2024), email (under $10K) and over $50K (to the assigned officer)
-   - failed monthly cards, do-not-contact donors (flagged, never routed) and donors held back this week
+   - failed monthly cards, do-not-solicit donors (held for review) and donors held back this week
    - where outreach goes by channel, who is due now, and a behavior score (no income data)
    - a searchable table; click a row for the full profile
    - reads `outreach_data.js`, made by the scripts in `outreach_tools/` (see its README)
@@ -37,17 +36,17 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
 ## What Scott sees
 
 - **A morning briefing:** when he opens the app it says "Good morning / afternoon, Scott", gives the date, the number of calls and thank-yous owed, and his **top 3 priorities**. It shows once a day per person; the ☀ button replays it.
-- **Today:** full-color cards, one per donor, in **30-minute slots** from 9:00 with lunch from 12 to 1. The first call is introduced in a written paragraph with the key numbers highlighted (ZIP-area income, months as a donor, total given, usual gift date, volunteer hours, tours).
-- **Post-call debrief:** whether he reached them, how it went, any gift and amount, tour interest, next step and date, and notes. It's saved on his device, checks off the card, and copies a summary for Raiser's Edge.
+- **Today:** full-color cards, one per donor, in **30-minute slots** from 9:00 with lunch from 12 to 1. The first call is introduced in a written paragraph with the key numbers highlighted (months as a donor, total given, usual gift date, volunteer hours, tours).
+- **Post-call debrief:** whether he reached them, how it went, any gift and amount, tour interest, next step and date, and notes. It's saved on his device. Contact outcomes and approvals are recorded separately.
 - **Tour invite email:** his Calendly link plus an editable email template (`{calendly}` marks where the link goes), saved on his device. "Copy email" puts the text on the clipboard; he adds the donor's name from Raiser's Edge and sends it from his own inbox. Donor Compass never sends anything.
-- **Outreach tab (the week's plan):** each person's next 24–30 contacts, laid out Monday to Friday (Lisa Tuesday to Thursday) at up to 8, 6 or 10 a day. Each row shows a time, the donor, the action (call, email or card), the reason, a 0–100 score, the due date with why, and a status: **Overdue · N days**, due today, due this week, upcoming or done. Overdue items come first. Follow-ups set in a post-call debrief appear automatically. Due-date rules:
+- **Outreach tab (the week's plan):** 20 unique prioritized donors across the team, laid out Monday to Friday (Lisa Tuesday to Thursday) at up to 8, 6 or 10 a day. Each row shows a time, the donor, the action (call, email or card), the reason, a 0–100 score, the due date with why, and a status: **Overdue · N days**, due today, due this week, upcoming or done. Overdue items come first. Follow-ups set in a post-call debrief appear automatically. Due-date rules:
   - Thank-yous: 48 hours for $250+, otherwise a week.
   - Failed cards: a month after the last successful gift.
   - New donors: a welcome within 2 weeks of the first gift.
   - Tour requests: booked within 2 weeks.
   - Once-a-year donors: their usual date.
   - Quiet large and DAF donors: by Dec 20.
-- **Age and gender:** in the profile stats, with older donors suggested for a call and younger donors for email. These come from `sample_demographics_INVENTED.csv`: **invented, random values**, never inferred from names. Swap in the real Raiser's Edge fields only if MCFB's data rules allow.
+- **Age and gender:** in the profile stats, for illustrative display only, not for channel selection or scoring. These come from `sample_demographics_INVENTED.csv`: **invented, random values**, never inferred from names. Swap in the real Raiser's Edge fields only if MCFB's data rules allow.
 
 Design: MCFB's logo, a palette of lemon `#FAFFBF`, olive `#B6BB7A`, cream `#FFFEF4`, khaki `#CCCAAB` and coral `#D55A55`, and Fraunces headings with Inter body text.
 
@@ -59,7 +58,7 @@ Design: MCFB's logo, a palette of lemon `#FAFFBF`, olive `#B6BB7A`, cream `#FFFE
 | Mid-tier | **Courtney** | $500–$2,499 |
 | Smaller donors | **Lisa** | under $500, and **every failed monthly card (by email)** |
 
-Thank-you rules: a $10k+ gift gets a personal call from Scott. A $250+ gift gets a call or personal note within 48 hours. A $100+ gift, a first gift or a new monthly donor gets a handwritten card. Smaller gifts get an email.
+First observed gifts get a welcome email after history and opt-in checks. Flag $10K+ for Scott’s personal follow-up as well. For returning donors, prioritize personal calls at $10K+ and prompt thanks at $250+. Reserve handwritten notes for a verified preference and address. See the [review workflow](../outreach/INTEGRATION.md).
 
 Contact-log staff roles are mapped to people in `ROLE_TO_PERSON` at the top of the
 script (Donor Relations = Scott, Development Director = Courtney, Development
@@ -73,7 +72,7 @@ python3 docket/build_docket.py --date 2026-12-12
 ```
 
 Open `docket/docket.html`. A matching spreadsheet is written to
-`docket/docket_<date>.csv`. Python 3 only, no installs.
+`docket/docket_<date>.csv`. Python 3 for the static build; Node 18+ for rebuilding and testing the outreach queue. See the [integration guide](../outreach/INTEGRATION.md).
 
 **In:** `data/p2_constituents.csv`, `p2_gifts.csv`, `p2_contact_log.csv`
 (swap in this week's Raiser's Edge exports with the same columns), plus
@@ -99,13 +98,12 @@ Skip, notes, "Export today's decisions") and `docket_<date>.csv`.
   - a monthly gift recently ended
   - a volunteer who hasn't given (tour invite)
 - **Low:** gave last fiscal year, not yet this one
-- **Channel:** Scott's agenda is phone calls. Others get a phone call for $1k+ when a phone is on file, an email for $250+, otherwise a card. A failed card is always an email. Each profile notes the last few touches, so the channel can be varied.
+- **Channel:** Shared routing checks restrictions, recent activity, available channels and confirmed preferences. Failed cards require permitted email; handwritten notes require confirmed preference and address.
 - **Left out of every agenda:** do-not-solicit donors, and anyone the team called, met or toured in the last 30 days.
 
 **Capacity score (0–100):** built only from the donor's own record: best year or
 largest gift, DAF or stock gifts, giving society, gala attendance, giving two
-years running, volunteer hours and email opens. The ZIP's neighborhood tier is
-also added. Every point shows on the card under "Why the score is…".
+years running and volunteer hours. Synthetic opens and ZIP income do not add score points. Every point shows on the card under "Why the score is…".
 
 **Suggested ask:** a starting point for the conversation. Renewals are the best
 year plus 10%. Upgrades are about twice the best year. Failed cards restart the
@@ -127,8 +125,7 @@ opened 2 of 3 emails). Replace it with the real export when that link exists.
 
 ## What a person still decides
 
-Who actually gets contacted, what to say and ask, and what gets recorded. Notes
-are copied into Raiser's Edge by hand. Nothing is sent and nothing is written back.
+Who actually gets contacted, what to say and ask, and what gets recorded. Staff review the proposed edits and approve or reject them together. Only simulated destinations change.
 
 **Proposed owner:** Scott (donor stewardship). He runs it each morning, and Courtney and Lisa use their own tabs.
 

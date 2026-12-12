@@ -42,7 +42,7 @@ function bars(rows, opts = {}){
     <span><b style="width:${Math.max(1.5, r.v / max * 100)}%"></b></span><em>${esc(r.text ?? num(r.v))}</em></div>`).join("")}</div>`;
 }
 const pill = (t, cls = "") => `<span class="pill ${cls}">${esc(t)}</span>`;
-const statusPill = r => r.status && r.status !== "OK" ? pill("DO NOT CONTACT", "red") : pill("OK", "green");
+const statusPill = r => r.status && r.status !== "OK" ? pill("DO NOT SOLICIT", "red") : pill("Review permission", "green");
 const timingPill = t => !t ? "" : pill(t, /failed/i.test(t) ? "red" : /overdue/i.test(t) ? "amber" : "");
 const score = s => `<span class="ox-score" ${tip(`Behavior score ${s}/100`)}><i><b style="width:${s}%"></b></i>${s}</span>`;
 
@@ -143,7 +143,7 @@ function table(rows){
   if (S.list === "card") {
     return `<table class="ox-t"><thead><tr><th>ID</th><th class="n">Monthly</th><th class="n">Yearly at risk</th><th>Last gift</th><th class="n">Days since</th><th>Reach by</th><th>Last contact</th><th>Status</th></tr></thead><tbody>${
       shown.map(r => tr(r, `<td class="ox-id">${esc(r.id)}</td><td class="n">${money(r.monthlyAmt)}</td><td class="n">${money(r.monthlyAmt * 12)}</td><td>${fmtD(r.last)}</td><td class="n">${num(r.daysSince)}</td>
-        <td>${r.status !== "OK" ? pill("DO NOT CONTACT", "red") : r.phone === "yes" ? pill("Call", "dark") : r.email === "yes" ? pill("Email") : pill("Mail")}</td>
+        <td>${r.status !== "OK" ? pill("DO NOT SOLICIT", "red") : r.phone === "yes" ? pill("Call", "dark") : r.email === "yes" ? pill("Email") : pill("Mail")}</td>
         <td>${esc(r.lastContact || "—")}</td><td>${/Updated card/.test(r.lastContact || "") ? pill("Check first", "amber") : r.daysSince <= 30 ? pill("Verify, recently charged", "amber") : pill("Failed", "red")}</td>`, 8)).join("")}</tbody></table>`;
   }
   const showList = S.list === "dnc";

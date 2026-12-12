@@ -31,6 +31,12 @@ h1.serif em{display:block;font-style:italic;font-weight:400}
 .btn{background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:600;min-height:44px}
 .btn.coral{background:var(--coral)}.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#review{background:#edf5f1;line-height:1.5}
+#review button,#review select{background:white;border:1px solid #a9bfb7;border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer;margin:5px 4px 4px 0}
+#review button:first-of-type{background:#184e44;color:white}
+#review label,#review small{display:block;margin:8px 0}
+#review button:disabled{opacity:.45}
+#review textarea{width:100%;font:inherit}
 </style>
 </head>
 <body class="today">
@@ -346,7 +352,7 @@ function bars(rows, opts = {}){
     <span><b style="width:${Math.max(1.5, r.v / max * 100)}%"></b></span><em>${esc(r.text ?? num(r.v))}</em></div>`).join("")}</div>`;
 }
 const pill = (t, cls = "") => `<span class="pill ${cls}">${esc(t)}</span>`;
-const statusPill = r => r.status && r.status !== "OK" ? pill("DO NOT CONTACT", "red") : pill("OK", "green");
+const statusPill = r => r.status && r.status !== "OK" ? pill("DO NOT SOLICIT", "red") : pill("Review permission", "green");
 const timingPill = t => !t ? "" : pill(t, /failed/i.test(t) ? "red" : /overdue/i.test(t) ? "amber" : "");
 const score = s => `<span class="ox-score" ${tip(`Behavior score ${s}/100`)}><i><b style="width:${s}%"></b></i>${s}</span>`;
 
@@ -447,7 +453,7 @@ function table(rows){
   if (S.list === "card") {
     return `<table class="ox-t"><thead><tr><th>ID</th><th class="n">Monthly</th><th class="n">Yearly at risk</th><th>Last gift</th><th class="n">Days since</th><th>Reach by</th><th>Last contact</th><th>Status</th></tr></thead><tbody>${
       shown.map(r => tr(r, `<td class="ox-id">${esc(r.id)}</td><td class="n">${money(r.monthlyAmt)}</td><td class="n">${money(r.monthlyAmt * 12)}</td><td>${fmtD(r.last)}</td><td class="n">${num(r.daysSince)}</td>
-        <td>${r.status !== "OK" ? pill("DO NOT CONTACT", "red") : r.phone === "yes" ? pill("Call", "dark") : r.email === "yes" ? pill("Email") : pill("Mail")}</td>
+        <td>${r.status !== "OK" ? pill("DO NOT SOLICIT", "red") : r.phone === "yes" ? pill("Call", "dark") : r.email === "yes" ? pill("Email") : pill("Mail")}</td>
         <td>${esc(r.lastContact || "—")}</td><td>${/Updated card/.test(r.lastContact || "") ? pill("Check first", "amber") : r.daysSince <= 30 ? pill("Verify, recently charged", "amber") : pill("Failed", "red")}</td>`, 8)).join("")}</tbody></table>`;
   }
   const showList = S.list === "dnc";
@@ -464,7 +470,28 @@ return {outreach};
 <script>
 {
 const DATA = /*__DATA__*/null;
-const {meta, outreach, dash, weeks} = DATA;
+const {meta, outreach, weeklyPlan, queueAsOf, dash, weeks} = DATA;
+const compass=(()=>{
+/*__routing__*/
+/*__review__*/
+return {route,record,reviewPanel,reviewState};
+})();
+const allWeekly=Object.values(weeklyPlan).flat();
+const weeklyById=Object.fromEntries(allWeekly.map(r=>[r.id,r]));
+function rowFor(r){
+  if(r.review_row||weeklyById[r.id])return r.review_row||weeklyById[r.id].review_row;
+  const lastBy={};
+  for(const c of r.contacts)if(!lastBy[c.type])lastBy[c.type]=c.date;
+  return {constituent_id:r.id,assigned_role:r.owner,do_not_solicit:r.dns,do_not_contact:null,
+    has_phone:r.has_phone,has_email:r.has_email,has_address:null,preferred_channel:null,
+    history_complete:false,prior_email:null,intro_sent:null,last_by_channel:lastBy,
+    first_observed_gift:r.welcome,reason_code:r.flags.includes("Card failed")?"card_failed":r.flags[0]==="Not thanked"?"thank":"docket",
+    amount:r.last_amount,last_contact:r.last_touch?.date,channel:r.channel};
+}
+const decision=r=>compass.route(rowFor(r),compass.reviewState().events,meta.date);
+const channelFor=r=>({phone:"Phone",email:"Email",handwritten_note:"Card"})[decision(r).suggested_channel]||"Hold";
+const recorded=r=>compass.reviewState().events.some(e=>e.constituent_id===r.id&&e.kind==="sent");
+const pendingReview=r=>Object.values(compass.reviewState().pending).some(p=>p.row.constituent_id===r.id);
 const agenda = Object.fromEntries(Object.entries(outreach).map(([k, v]) => [k, v.slice(0, 10)]));
 const KEY = "compass-" + meta.date, SET = "compass-settings";
 let st = {}, cfg = {};
@@ -511,8 +538,7 @@ function slots(n){
 const ageText = r => r.age_band ? `${r.gender && r.gender !== "Not recorded" ? r.gender.toLowerCase() + ", " : ""}age ${r.age_band.replace("-", "–")}` : "";
 function introPara(r, opener){
   const m = s => `<mark>${esc(s)}</mark>`;
-  const parts = [`${opener} ${m(r.id)}${r.age_band ? `, ${esc(r.type === "Individual" ? "an individual donor" : r.type.toLowerCase())} (${esc(ageText(r))})` : `, ${esc(r.type.toLowerCase())}`}.`];
-  if (r.area_tier !== "Unknown") parts.push(`They live in ZIP ${m(r.zip)}, ${r.area_tier === "High" ? "a high" : r.area_tier === "Above average" ? "an above-average" : "a typical"}-income area with an estimated median household income of ${m(short(r.area_income))}.`);
+  const parts = [`${opener} ${m(r.id)}, ${esc(r.type.toLowerCase())}.`];
   parts.push(`They've been a donor for ${m(r.tenure + " months")}, totaling ${m(money(r.lifetime))}.`);
   if (r.usual) parts.push(`They usually donate around ${m(r.usual)}, which is ${r.dtu >= 0 ? m(r.dtu + (r.dtu === 1 ? " day" : " days")) + " away" : m(-r.dtu + (r.dtu === -1 ? " day" : " days")) + " past, and nothing has come in yet"}.`);
   else if (r.last_gift) parts.push(`Their last gift was ${m(money(r.last_amount))} on ${esc(fmtDs(r.last_gift))}.`);
@@ -521,38 +547,38 @@ function introPara(r, opener){
   return parts.join(" ");
 }
 function today(){
-  const L = agenda[who], T = slots(L.length);
-  const done = L.filter(r => (st[r.id] || {}).status).length;
+  const L = agenda[who].map(raw=>{const r=weeklyById[raw.id]||raw; const channel=channelFor(r); return {...r,channel,ask:channel==="Hold"||decision(r).email_template==="welcome_email"?null:r.ask};}), T = slots(L.length);
+  const done = L.filter(recorded).length;
   const asks = L.reduce((a, r) => a + (r.ask && r.flags[0] !== "Card failed" ? r.ask : 0), 0);
-  const first = L.find(r => !(st[r.id] || {}).status) || L[0];
+  const first = L.find(r => !recorded(r)&&r.channel!=="Hold") || L[0];
   const word = who === "Scott" ? "Calls" : "Contacts";
   let cards = "";
   L.forEach((r, i) => {
     if (i > 0 && T[i - 1].mins < 12 * 60 && T[i].mins >= 13 * 60) cards += `<div class="lunch">Lunch, 12–1</div>`;
-    const s = (st[r.id] || {}).status;
+    const s = recorded(r);
     cards += `<button class="dc ${s ? "done" : ""}" data-id="${r.id}" aria-label="${esc(r.id)} at ${T[i].label}, open profile">
       <i class="dot ${r.priority}"></i>
-      <span class="tp"><span class="t">${T[i].label}</span><span class="ck ${s ? "on" : ""}" data-ck="${r.id}" role="checkbox" aria-checked="${!!s}" aria-label="Mark done" tabindex="0">${s ? "✓" : ""}</span></span>
+      <span class="tp"><span class="t">${T[i].label}</span><span class="ck ${s ? "on" : ""}" data-ck="${r.id}" role="checkbox" aria-checked="${!!s}" aria-label="Review outreach outcome" tabindex="0">${s ? "✓" : ""}</span></span>
       <span class="id">${esc(r.id)}</span>
       <span class="why">${esc(LABEL[r.flags[0]] || r.flags[0])}</span>
-      <span class="ft"><span>${r.channel}</span>${r.ask && r.flags[0] !== "Card failed" ? `<span>· ask <b>${short(r.ask)}</b></span>` : ""}${r.last_touch ? `<span>· last touch ${esc(r.last_touch.ago)}</span>` : `<span>· first contact</span>`}</span>
+      <span class="ft"><span>${pendingReview(r)?"Review pending":recorded(r)?"Recorded":r.channel}</span>${r.ask && r.flags[0] !== "Card failed" ? `<span>· ask <b>${short(r.ask)}</b></span>` : ""}${r.last_touch ? `<span>· last touch ${esc(r.last_touch.ago)}</span>` : `<span>· first contact</span>`}</span>
     </button>`;
   });
   const deb = L.filter(r => (st[r.id] || {}).debrief);
   $("#v-today").innerHTML = `<div class="hero">
       <div><h1 class="serif">Today's<em>${word}</em></h1><div class="date">${esc(meta.date_long)} · ${esc(meta.people[who])}</div>
         <div class="meta"><span>${done} of ${L.length} done</span>${asks ? `<span>${short(asks)} in suggested asks</span>` : ""}<span>${L.filter(r => !r.toured).length} haven't toured</span></div></div>
-      <div>${first ? `<p class="lede">${esc(greet)}, ${esc(who)}. ${introPara(first, done ? "Your next call is" : "Today's first call is")} Would you like to book the call?</p>
-        <div class="qa"><button class="btn" data-open="${first.id}">Open profile</button><button class="btn coral" data-tour="${first.id}">Send tour invite</button></div>` : ""}</div>
+      <div>${first ? `<p class="lede">${esc(greet)}, ${esc(who)}. ${introPara(first, done ? "Your next call is" : "Today's first call is")} Verify permission and review the suggested action before reaching out.</p>
+        <div class="qa"><button class="btn" data-open="${first.id}">Open profile</button><button class="btn coral" data-tour="${first.id}">Draft tour invite</button></div>` : ""}</div>
     </div>
     <div class="cards">${cards}</div>
     ${deb.length ? `<div class="debriefs"><h2>Today's debriefs</h2><div class="dlist">${deb.map(r => { const d = st[r.id].debrief;
       return `<div class="card"><b>${esc(r.id)}</b> · ${esc(d.reached)}${d.mood ? " · " + esc(d.mood) : ""}<br>${d.gift && d.gift !== "None" ? esc(d.gift) + (d.amount ? " " + money(d.amount) : "") + " · " : ""}${d.tour === "Yes" ? "Wants a tour · " : ""}${d.next ? "Next: " + esc(d.next) + (d.nextDate ? " on " + esc(fmtDs(d.nextDate)) : "") : ""}<br><span class="mute">${esc(d.notes || "")}</span></div>`; }).join("")}</div>
       <div style="margin-top:12px"><button class="btn ghost" id="expdeb">Copy all debriefs for Raiser's Edge</button></div></div>` : ""}
-    <p class="under">Calls are 30 minutes apart from 9:00am, with lunch from 12 to 1. Tap a card for the profile, or the circle when you're done. Do-not-solicit donors, and anyone the team spoke with in the last 30 days, are left out.</p>`;
+    <p class="under">Calls are 30 minutes apart from 9:00am, with lunch from 12 to 1. Tap a card or its circle to review permission and record an outcome. The daily docket and weekly shortlist overlap; do not add their totals. Do-not-solicit donors, and anyone the team spoke with in the last 30 days, are left out.</p>`;
   document.querySelectorAll(".dc").forEach(el => el.onclick = e => { if (e.target.closest("[data-ck]")) return; openDr(el.dataset.id); });
   document.querySelectorAll("[data-ck]").forEach(b => { const tog = e => { e.stopPropagation(); const id = b.dataset.ck;
-      if ((st[id] || {}).status) { st[id].status = ""; save(); today(); } else openDebrief(id); };
+      openDr(id); };
     b.onclick = tog; b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(e); } }; });
   document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDr(b.dataset.open));
   document.querySelectorAll("[data-tour]").forEach(b => b.onclick = () => openTour(b.dataset.tour));
@@ -561,7 +587,7 @@ function today(){
 }
 
 // ---------- drawer (profile / debrief / tour) ----------
-const find = id => outreach[who].find(x => x.id === id) || Object.values(outreach).flat().find(x => x.id === id);
+const find = id => weeklyById[id] || outreach[who].find(x => x.id === id) || Object.values(outreach).flat().find(x => x.id === id);
 function showDr(html){ $("#dr").innerHTML = `<button class="x" id="x" aria-label="Close">✕</button>` + html;
   $("#dr").classList.add("on"); $("#ov").classList.add("on"); $("#dr").setAttribute("aria-hidden", "false"); $("#dr").scrollTop = 0; $("#x").onclick = closeDr; $("#x").focus(); }
 function closeDr(){ $("#dr").classList.remove("on"); $("#ov").classList.remove("on"); $("#dr").setAttribute("aria-hidden", "true"); }
@@ -578,14 +604,15 @@ function openDr(id){
   showDr(`<div class="lab">${esc(who)}'s ${who === "Scott" ? "call" : "contact"} · ${esc(LABEL[r.flags[0]] || r.flags[0])}</div>
     <h3>${esc(r.id)}</h3>
     <div class="mute" style="font-size:13px">${esc(r.type)}${r.age_band ? " · " + esc(ageText(r)) : ""}${r.daf ? " · gives through a DAF" : ""} · Raiser's Edge owner: ${esc(r.rm)}</div>
-    <div class="chips"><span class="pill ${r.priority === "High" ? "red" : r.priority === "Medium" ? "amber" : "green"}">${r.priority}</span><span class="pill dark">${r.channel}</span>
-      ${r.dns ? `<span class="pill red">Do not solicit</span>` : `<span class="pill green">OK to contact</span>`}
+    <div class="chips"><span class="pill ${r.priority === "High" ? "red" : r.priority === "Medium" ? "amber" : "green"}">${r.priority}</span><span class="pill dark">${channelFor(r)}</span>
+      ${decision(r).restriction ? `<span class="pill red">${esc(decision(r).restriction.replaceAll("_"," "))}</span>` : `<span class="pill amber">Verify permission</span>`}
       <span class="pill">${r.has_phone ? "Phone on file" : "No phone"}</span><span class="pill">${r.has_email ? "Email on file" : "No email"}</span>
       ${r.monthly ? `<span class="pill">Monthly: ${esc(r.monthly)}</span>` : ""}</div>
     <div class="intro">${introPara(r, "This is")}<small>${esc(r.reasons.join(" "))}</small><small>${esc(r.variety)}</small></div>
-    <div class="qa"><button class="btn" id="deb">Post-call debrief</button><button class="btn coral" id="tour">Send tour invite</button></div>
+    <div class="sec card" id="review"></div>
+    <div class="qa"><button class="btn" id="deb">Save debrief notes</button><button class="btn coral" id="tour">Draft tour invite</button></div>
     <div class="facts">
-      <div class="card"><small>Age</small><b>${r.age_band ? esc(r.age_band.replace("-", "–")) : "—"}</b><small>${esc(r.gender || (r.type === "Individual" ? "Not recorded" : r.type))}</small></div>
+      <div class="card"><small>Age (invented sample)</small><b>${r.age_band ? esc(r.age_band.replace("-", "–")) : "—"}</b><small>${esc(r.gender || (r.type === "Individual" ? "Not recorded" : r.type))}</small></div>
       <div class="card"><small>Last contact</small><b>${lt ? esc(lt.type) : "None yet"}</b><small>${lt ? esc(lt.ago) + " · " + esc(lt.person) : ""}</small></div>
       <div class="card"><small>First gift</small><b>${r.first_gift ? fmtD(r.first_gift) : "—"}</b><small>${esc(r.first_channel || "")}</small></div>
       <div class="card"><small>Last gift</small><b>${r.last_gift ? money(r.last_amount) : "—"}</b><small>${r.last_gift ? fmtD(r.last_gift) : ""}</small></div>
@@ -604,8 +631,16 @@ function openDr(id){
     <div class="sec card"><h4>Giving, last 24 months</h4><div class="tl">${dots}</div><div class="tll">${mlab}</div>
       <div class="scroll" style="margin-top:12px"><table class="g stack"><thead><tr><th>Date</th><th class="n">Amount</th><th>How</th><th>Appeal</th><th>Thanked</th></tr></thead>
       <tbody>${r.gifts.map(g => `<tr><td>${fmtD(g.date)}</td><td class="n">${money(g.amount)}</td><td>${esc(g.method)}</td><td>${esc(g.appeal)}</td><td>${g.thanked ? "Yes" : `<span class="pill red">Not yet</span>`}</td></tr>`).join("")}</tbody></table></div></div>
-    <div class="sec card"><h4>Contact history</h4><ul class="hist">${r.contacts.length ? "" : `<li><span>—</span><span>No contact from the team yet. No intro or welcome on record.</span></li>`}${r.contacts.map(c => `<li><span>${fmtDs(c.date)}<br><small>${c.date.slice(0, 4)}</small></span><span><b>${esc(c.type)}</b> · ${esc(c.person)}<br><small>${esc(c.outcome)}</small></span></li>`).join("")}</ul>
+    <div class="sec card"><h4>Contact history</h4><ul class="hist">${r.contacts.length ? "" : `<li><span>—</span><span>No contact in this export. Earlier introductions and welcome history are unknown.</span></li>`}${r.contacts.map(c => `<li><span>${fmtDs(c.date)}<br><small>${c.date.slice(0, 4)}</small></span><span><b>${esc(c.type)}</b> · ${esc(c.person)}<br><small>${esc(c.outcome)}</small></span></li>`).join("")}</ul>
       ${r.emails.length ? `<h4 style="margin-top:14px">Recent emails <span class="mute" style="font-weight:400;font-size:12px">(invented sample)</span></h4><ul class="hist">${r.emails.map(e => `<li><span>${fmtDs(e.date)}</span><span>${esc(e.campaign)}<br><small>${e.opened ? (e.clicked ? "Opened and clicked" : "Opened") : "Not opened"}</small></span></li>`).join("")}</ul>` : ""}</div>`);
+  compass.reviewPanel($("#review"),rowFor(r),meta.date,()=>{
+    if(location.hash==="#outreach"&&outreachMode==="plan")outreachView();else today();
+    openDr(id);
+  },compass.route,compass.record);
+  if(channelFor(r)==="Hold"||decision(r).email_template==="welcome_email"){
+    const ask=$("#dr .askrow");if(ask){ask.hidden=true;ask.style.display="none";}
+    const talk=$("#dr .talk");if(talk)talk.parentElement.hidden=true;
+  }
   $("#deb").onclick = () => openDebrief(id);
   $("#tour").onclick = () => openTour(id);
 }
@@ -631,8 +666,8 @@ function openDebrief(id){
     <p class="note" id="debMsg"></p></div>`);
   const read = () => { const g = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || "";
     return {reached: g("reached"), mood: g("mood"), gift: g("gift"), amount: $("#amount").value, tour: g("tour"), next: $("#next").value, nextDate: $("#nextDate").value, notes: $("#notes").value}; };
-  $("#saveDeb").onclick = () => { const v = read(); st[id] = st[id] || {}; st[id].debrief = v; st[id].status = v.reached === "Spoke with them" ? "called" : v.reached ? "attempted" : "done"; save(); today();
-    if (v.tour === "Yes" || v.next === "Send tour invite") { openTour(id); } else { $("#debMsg").textContent = "Saved. The card is checked off."; } };
+  $("#saveDeb").onclick = () => { const v = read(); st[id] = st[id] || {}; st[id].debrief = v; save(); today();
+    if (v.tour === "Yes" || v.next === "Send tour invite") { openTour(id); } else { $("#debMsg").textContent = "Saved. Return to the profile to record the outcome and review proposed updates."; } };
   $("#cpDeb").onclick = () => { st[id] = st[id] || {}; st[id].debrief = read(); save(); try { navigator.clipboard.writeText(debText(id)).then(() => $("#debMsg").textContent = "Copied. Paste it into the Raiser's Edge action.", () => {}); } catch (e) {} };
   $("#toProfile").onclick = () => openDr(id);
 }
@@ -640,16 +675,22 @@ function openDebrief(id){
 // ---------- tour invite email ----------
 function openTour(id){
   const r = find(id); if (!r) return;
+  if(decision(r).restriction||!r.has_email){
+    showDr(`<div class="form"><h3>Tour invitation on hold</h3><p>Review donor contact permission and an available email before copying a draft.</p><button class="btn" id="toProfile">Back to profile</button></div>`);
+    $("#toProfile").onclick=()=>openDr(id);return;
+  }
   const link = cfg.calendly || "";
   const fill = () => (cfg.template || DEFAULT_TPL).replace(/\{calendly\}/g, cfg.calendly || "[your Calendly link]");
   showDr(`<div class="form"><div class="lab">Tour invite · ${esc(id)}</div><h3>Invite them to the warehouse</h3>
     <div class="mute" style="font-size:13px">${r.toured ? "They toured on " + esc(fmtDs(r.toured)) + ". Maybe invite them back with a friend." : "They haven't toured yet. Tours turn into gifts more often than calls."} Donor Compass never sends anything: copy the email, add their name from Raiser's Edge, and send it from your own inbox.</div>
     <div class="fld"><span>Your Calendly link</span><input type="url" id="cal" placeholder="https://calendly.com/your-name/warehouse-tour" value="${esc(link)}"></div>
     <div class="emailbox"><textarea id="body" aria-label="Email text">${esc(fill())}</textarea></div>
-    <div class="qa"><button class="btn coral" id="cpMail">Copy email</button><button class="btn ghost" id="saveTpl">Save as my template</button><button class="btn ghost" id="resetTpl">Reset template</button><button class="btn ghost" id="toProfile">Back to profile</button></div>
+    <label><input type="checkbox" id="tourPermission"> I verified permission to send this email.</label>
+    <div class="qa"><button class="btn coral" id="cpMail" disabled>Copy email draft</button><button class="btn ghost" id="saveTpl">Save as my template</button><button class="btn ghost" id="resetTpl">Reset template</button><button class="btn ghost" id="toProfile">Back to profile</button></div>
     <p class="note" id="mailMsg">Use {calendly} in your template where the booking link should go.</p></div>`);
   $("#cal").onchange = () => { cfg.calendly = $("#cal").value.trim(); saveCfg(); const t = $("#body").value; $("#body").value = t.replace(/\[your Calendly link\]/g, cfg.calendly || "[your Calendly link]"); };
-  $("#cpMail").onclick = () => { st[id] = st[id] || {}; st[id].tourInvite = meta.date; save();
+  $("#tourPermission").onchange=()=>{$("#cpMail").disabled=!$("#tourPermission").checked;};
+  $("#cpMail").onclick = () => { if(!$("#tourPermission").checked||decision(r).restriction)return; st[id] = st[id] || {}; st[id].tourDraft = meta.date; save();
     try { navigator.clipboard.writeText($("#body").value).then(() => $("#mailMsg").textContent = "Copied. Paste it into a new email to this donor.", () => {}); } catch (e) {} };
   $("#saveTpl").onclick = () => { const link2 = cfg.calendly; let t = $("#body").value; if (link2) t = t.split(link2).join("{calendly}"); cfg.template = t; saveCfg(); $("#mailMsg").textContent = "Saved as your template on this device."; };
   $("#resetTpl").onclick = () => { delete cfg.template; saveCfg(); $("#body").value = fill(); };
@@ -682,30 +723,33 @@ const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); retu
 const tlab = m => `${(Math.floor(m / 60) - 1) % 12 + 1}:${String(m % 60).padStart(2, "0")}${m < 720 ? "am" : "pm"}`;
 let oStatus = "All", oChan = "All", outreachMode = "plan";
 function statusOf(item){
-  if ((st[item.id] || {}).status && !item.followup) return "Done";
+  if(recorded(item)&&!item.followup)return "Done";
+  if(channelFor(item)==="Hold")return "Hold";
   if (item.followup && (st[item.id] || {}).fuDone) return "Done";
   const t = meta.date;
   if (item.due < t) return "Overdue";
   if (item.due === t) return "Today";
   return item.due <= iso(addD(pd(t), 7)) ? "Week" : "Upcoming";
 }
-const SLABEL = {Overdue: "Overdue", Today: "Due today", Week: "Due this week", Upcoming: "Upcoming", Done: "Done"};
+const SLABEL = {Overdue: "Overdue", Today: "Due today", Week: "Due this week", Upcoming: "Upcoming", Hold: "Needs review", Done: "Recorded"};
 function planWeek(){
   const today0 = pd(meta.date), wd = today0.getDay();
   const monday = wd === 6 ? addD(today0, 2) : wd === 0 ? addD(today0, 1) : addD(today0, 1 - wd);
   let days = [0, 1, 2, 3, 4].map(i => addD(monday, i)).filter(d => iso(d) >= meta.date || wd === 6 || wd === 0).filter(d => DAYS[who].includes(d.getDay()));
   if (!days.length) days = DAYS[who].map(d => addD(monday, 7 + d - 1));
   // follow-ups Scott (or anyone) promised in a debrief
-  const fus = outreach[who].filter(r => { const d = (st[r.id] || {}).debrief; return d && d.next && d.next !== "No follow-up"; })
+  const fus = [...new Map([...weeklyPlan[who], ...outreach[who]].map(r=>[r.id,r])).values()].filter(r => { const d = (st[r.id] || {}).debrief; return d && d.next && d.next !== "No follow-up"; })
     .map(r => { const d = st[r.id].debrief; const ch = /email|invite/i.test(d.next) ? "Email" : /card/i.test(d.next) ? "Card" : "Phone";
       return {...r, followup: true, channel: ch, reason: "Follow-up from your debrief: " + d.next.toLowerCase() + ".", due: d.nextDate || iso(addD(today0, 3)), due_why: "promised in the debrief"}; });
-  const items = [...fus, ...outreach[who]];
-  const rank = {Overdue: 0, Today: 1, Week: 2, Upcoming: 3, Done: 4};
+  const items = [...fus, ...weeklyPlan[who]].map(r=>({...r,channel:recorded(r)&&!r.followup?r.channel:channelFor(r)}));
+  const rank = {Overdue: 0, Today: 1, Week: 2, Upcoming: 3, Hold: 4, Done: 5};
   items.sort((a, b) => rank[statusOf(a)] - rank[statusOf(b)] || a.due.localeCompare(b.due) || b.score100 - a.score100);
   const load = days.map(() => ({calls: 0, other: 0, n: 0}));
   const anyCalls = items.some(x => x.channel === "Phone");
   items.forEach(it => {
-    let k = days.findIndex((d, i) => load[i].n < CAP[who] && (statusOf(it) === "Overdue" || iso(d) <= it.due || i === days.length - 1));
+    if(statusOf(it)==="Hold"){it.day="";it.slot=null;return;}
+    const preferred=days.findIndex((d,i)=>d.toLocaleDateString("en-US",{weekday:"long"})===it.suggested_day&&load[i].n<CAP[who]);
+    let k = preferred>=0?preferred:days.findIndex((d, i) => load[i].n < CAP[who] && (statusOf(it) === "Overdue" || iso(d) <= it.due || i === days.length - 1));
     if (k < 0) k = load.findIndex(l => l.n < CAP[who]);
     if (k < 0) { it.day = ""; it.slot = null; return; }
     const L = load[k]; L.n++;
@@ -729,26 +773,26 @@ function outreachView(){
       <span class="wy">${esc(LABEL[it.flags[0]] && !it.followup ? LABEL[it.flags[0]] : "Follow-up")}<small>${esc(it.followup ? it.reason : it.reason)}</small></span>
       <span class="sc"><span class="track"><span class="fill" style="width:${it.score100}%"></span></span><b>${it.score100}</b></span>
       <span class="due">${esc(it.due.slice(0, 4) === meta.date.slice(0, 4) ? fmtDs(it.due) : fmtD(it.due))}<small>${esc(it.due_why)}</small><span class="st ${s}">${s === "Overdue" ? "Overdue · " + Math.round((pd(meta.date) - pd(it.due)) / 864e5) + "d" : SLABEL[s]}</span></span>
-      <button class="okc ${s === "Done" ? "on" : ""}" data-done="${it.id}" data-fu="${it.followup ? 1 : ""}" aria-label="Mark ${esc(it.id)} done">${s === "Done" ? "✓" : ""}</button></div>`; };
+      <button class="okc ${s === "Done" ? "on" : ""}" data-done="${it.id}" data-fu="${it.followup ? 1 : ""}" aria-label="Review ${esc(it.id)} outcome">${s === "Done" ? "✓" : ""}</button></div>`; };
   const head = `<div class="orow head"><span>Time</span><span>Donor</span><span>Action</span><span>Why</span><span>Score</span><span>Due</span><span></span></div>`;
   const groups = days.map(d => { const L = show.filter(it => it.day === iso(d)).sort((a, b) => a.slot - b.slot);
     if (!L.length) return "";
     const calls = L.filter(x => x.channel === "Phone").length;
     return `<div class="oday"><h3>${esc(fmtDay(d))}<small>${calls} calls · ${L.length - calls} emails and cards</small></h3><div class="otab">${head}${L.map(row).join("")}</div></div>`; }).join("");
   const wk = days.length ? `${fmtDs(iso(days[0]))} – ${fmtDs(iso(days[days.length - 1]))}` : "";
-  $("#v-outreach-plan").innerHTML = `<div class="dh"><div><h1 class="serif">Weekly<em>Outreach</em></h1><div class="date">${esc(who)} · ${esc(wk)} · ${who === "Lisa" ? "Tuesday to Thursday" : "Monday to Friday"}, up to ${CAP[who]} contacts a day</div></div></div>
+  $("#v-outreach-plan").innerHTML = `<div class="dh"><div><h1 class="serif">Weekly<em>Outreach</em></h1><div class="date">${esc(who)} · ${esc(wk)} · ${who === "Lisa" ? "Tuesday to Thursday" : "Monday to Friday"}, up to ${CAP[who]} contacts a day</div><p class="sub">${allWeekly.length} priority donors across the team; ${weeklyPlan[who].length} assigned to ${esc(who)}. Sample snapshot ${esc(queueAsOf)}. Verify permission before outreach.</p></div></div>
     <div class="osum"><div class="od"><b>${count("Overdue")}</b><span>Overdue</span></div><div><b>${count("Today") + count("Week")}</b><span>Due this week</span></div>
       <div><b>${items.filter(x => x.channel === "Phone").length}</b><span>Calls</span></div><div><b>${items.filter(x => x.channel === "Email").length}</b><span>Emails</span></div>
       <div><b>${items.filter(x => x.channel === "Card").length}</b><span>Cards</span></div><div><b>${count("Done")}</b><span>Done</span></div></div>
-    <div class="ofil">${["All", "Overdue", "Today", "Week", "Upcoming", "Done"].map(k => `<button class="${oStatus === k ? "on" : ""}" data-os="${k}">${k === "All" ? "All statuses" : SLABEL[k]}</button>`).join("")}
-      <span class="sep"></span>${["All", "Phone", "Email", "Card"].map(k => `<button class="${oChan === k ? "on" : ""}" data-oc="${k}">${k === "All" ? "All channels" : k === "Phone" ? "Calls" : k + "s"}</button>`).join("")}</div>
-    ${groups}${show.some(it => !it.day) ? `<div class="oday"><h3>Unscheduled <small>Beyond available capacity</small></h3><div class="otab">${head}${show.filter(it => !it.day).map(row).join("")}</div></div>` : ""}${show.length ? "" : `<p class="mute">Nothing matches these filters.</p>`}
-    <p class="under" style="color:var(--mute)">Overdue items come first, then by due date and score. The score (0–100) ranks everyone needing a contact, from the reason, giving capacity and timing. Follow-ups you set in a post-call debrief show up here automatically.</p>`;
+    <div class="ofil">${["All", "Overdue", "Today", "Week", "Upcoming", "Hold", "Done"].map(k => `<button class="${oStatus === k ? "on" : ""}" data-os="${k}">${k === "All" ? "All statuses" : SLABEL[k]}</button>`).join("")}
+      <span class="sep"></span>${["All", "Phone", "Email", "Card", "Hold"].map(k => `<button class="${oChan === k ? "on" : ""}" data-oc="${k}">${k === "All" ? "All channels" : k === "Phone" ? "Calls" : k + "s"}</button>`).join("")}</div>
+    ${groups}${show.some(it => !it.day) ? `<div class="oday"><h3>Unscheduled <small>Held for review or beyond available capacity</small></h3><div class="otab">${head}${show.filter(it => !it.day).map(row).join("")}</div></div>` : ""}${show.length ? "" : `<p class="mute">Nothing matches these filters.</p>`}
+    <p class="under" style="color:var(--mute)">Overdue items come first, then by due date and score. The shortlist is selected by the shared outreach rules. The Docket score reflects giving history and timing, not invented demographics or ZIP-income estimates. Follow-ups you set in a post-call debrief show up here automatically.</p>`;
   document.querySelectorAll("[data-os]").forEach(b => b.onclick = () => { oStatus = b.dataset.os; outreachView(); });
   document.querySelectorAll("[data-oc]").forEach(b => b.onclick = () => { oChan = b.dataset.oc; outreachView(); });
   document.querySelectorAll("#v-outreach-plan [data-open]").forEach(b => b.onclick = () => openDr(b.dataset.open));
   document.querySelectorAll("[data-done]").forEach(b => b.onclick = () => { const id = b.dataset.done; st[id] = st[id] || {};
-    if (b.dataset.fu) st[id].fuDone = !st[id].fuDone; else st[id].status = st[id].status ? "" : "done"; save(); outreachView(); });
+    openDr(id); });
 }
 
 // ---------- Dashboard ----------
@@ -759,8 +803,8 @@ function dashboard(){
   const mx = Math.max(...D.fy_months, ...D.ly_months, 1);
   const n = Math.max(D.ly_months.length, D.fy_months.length);
   const bars = Array.from({length: n}, (_, i) => `<div><i style="height:${100 * (D.ly_months[i] || 0) / mx}%" title="Last year ${money(D.ly_months[i] || 0)}"></i><i class="now" style="height:${100 * (D.fy_months[i] || 0) / mx}%" title="This year ${money(D.fy_months[i] || 0)}"></i></div>`).join("");
-  const progress = p => { const L = agenda[p]; return `${L.filter(r => (st[r.id] || {}).status).length}/${L.length}`; };
-  const tours = p => agenda[p].filter(r => (st[r.id] || {}).tourInvite).length;
+  const progress = p => { const L = agenda[p]; return `${L.filter(recorded).length}/${L.length}`; };
+  const tours = p => agenda[p].filter(r => (st[r.id] || {}).tourDraft).length;
   const tmax = Math.max(...Object.values(D.touches_by).flat(), 1);
   const teamRows = Object.keys(meta.people).map(p => { const tm = D.this_month[p] || {};
     return `<tr><td><b>${p}</b></td><td>${tm["Phone call"] || 0}</td><td>${(tm["Meeting"] || 0) + (tm["Warehouse tour"] || 0)}</td><td>${tm["Thank-you card"] || 0}</td>
@@ -813,7 +857,7 @@ function weekly(){
       <div class="card"><div class="lab">Thank-yous owed</div><div class="big">${owed.length}</div><small>${allOwed.length} across the last 6 weeks</small></div>
     </div>
     <div class="grid2">
-      <div class="card"><h2>Thank-yous to send</h2><p class="sub">$10k+ is a personal call · $250+ within 48 hours · $100+, first gifts and new monthly donors get a handwritten card</p>
+      <div class="card"><h2>Thank-yous to send</h2><p class="sub">$10k+ is a personal call · $250+ within 48 hours · First observed gifts: verify opt-in and history for a welcome email. Handwritten notes require verified preference and address.</p>
         ${owed.length ? owed.map(tyRow).join("") : `<p class="mute" style="font-size:13px">Everyone who gave this week has been thanked.</p>`}
         ${allOwed.length > owed.length ? `<h2 style="margin-top:18px;font-size:14px">Still owed from earlier weeks</h2>${allOwed.filter(x => !owed.includes(x)).map(tyRow).join("")}` : ""}</div>
       <div class="card"><h2>Where it came from</h2><p class="sub">This week's gifts by appeal</p>
