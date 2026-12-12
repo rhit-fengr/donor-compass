@@ -59,7 +59,7 @@ The Donor Relations Coordinator (or a Development staff member designated by the
 
 ## Team
 
-- [Vessel/ @studiovessel](https://github.com/studiovessel) — Docket workflow and Donor Compass interface.
+- [Amina Blyden-Guillory / @studiovessel](https://github.com/studiovessel) — Docket workflow and Donor Compass interface.
 - Mohammad Mia — staff-approved outreach prototype, integrated in [PR #2](https://github.com/rhit-fengr/donor-compass/pull/2).
 - Neva Gezicioglu/ @nevaelif07](https://github.com/nevaelif07) — contributed UI and data improvements.
 - [Fahaad Potrik/ @mfpotrik](https://github.com/mfpotrik) — spoke with food bank staff to identify and confirm their practical workflow needs.
