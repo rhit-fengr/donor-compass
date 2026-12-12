@@ -48,7 +48,7 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
   - Quiet large and DAF donors: by Dec 20.
 - **Age and gender:** in the profile stats, for illustrative display only, not for channel selection or scoring. These come from `sample_demographics_INVENTED.csv`: **invented, random values**, never inferred from names. Swap in the real Raiser's Edge fields only if MCFB's data rules allow.
 
-Design: MCFB's logo, a palette of lemon `#FAFFBF`, olive `#B6BB7A`, cream `#FFFEF4`, khaki `#CCCAAB` and coral `#D55A55`, and Fraunces headings with Inter body text.
+Design: MCFB's logo, a palette of lemon `#FAFFBF`, olive `#B6BB7A`, cream `#FFFEF4`, khaki `#CCCAAB` and coral `#D55A55`, and Fraunces headings with Albert Sans body text.
 
 ## Who owns what (from the team)
 
