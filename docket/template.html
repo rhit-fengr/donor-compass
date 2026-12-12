@@ -47,17 +47,45 @@ body.today .bar{background:color-mix(in srgb,var(--lemon) 88%,transparent)}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
 .logo{background:var(--coral);border-radius:14px;padding:7px 12px;display:flex}
 .logo img{height:30px;width:auto;display:block}
-.brand b{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;letter-spacing:-.02em}
+.dclogo[hidden],.brand b[hidden]{display:none}.dclogo{height:30px;width:auto;display:block}.brand .logo{margin-left:4px}.brand b{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;letter-spacing:-.02em}
 .tabs,.who{display:flex;background:var(--cream);border-radius:999px;padding:4px;box-shadow:var(--sh)}
 .tabs a,.who button{padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--mute);text-decoration:none;min-height:40px;display:flex;align-items:center}
 .tabs a.on{background:var(--ink);color:#fff}
 .who button.on{background:var(--coral);color:#fff}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 24px 60px}
+.upbtn{background:var(--coral);color:#fff;border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:700;min-height:44px;box-shadow:0 6px 16px rgba(213,90,85,.35)}
+.upbtn:hover{background:var(--deepcoral)}
+.upm{position:fixed;inset:0;z-index:50;background:rgba(35,37,26,.4);display:flex;align-items:center;justify-content:center;padding:20px}
+.upm[hidden]{display:none}
+.upc{background:var(--cream);border-radius:30px;max-width:560px;width:100%;padding:34px 34px 28px;box-shadow:0 30px 80px rgba(35,37,26,.3);position:relative;max-height:92vh;overflow:auto}
+.upc h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:40px;letter-spacing:-.025em;line-height:1.05;margin:0 0 10px}
+.upc h2 em{font-weight:400}
+.upc p.lead{font-size:16.5px;line-height:1.55;margin:0 0 22px}
+.drop{border:2px dashed var(--khaki);border-radius:22px;background:var(--lemon);padding:26px 20px;text-align:center;transition:background .15s}
+.drop.over{background:#f1f7a8;border-color:var(--olive)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.pick{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border-radius:999px;padding:12px 24px;font-weight:700;font-size:15px;cursor:pointer;min-height:48px}
+.pick:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.drop small{display:block;margin-top:10px;color:var(--mute);font-size:12.5px}
+.need{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.need li{background:#fff;border-radius:14px;padding:9px 12px;font-size:13px;display:flex;gap:8px;align-items:center}
+.need li i{width:20px;height:20px;border-radius:50%;border:2px solid var(--khaki);flex:none;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff}
+.need li.ok i{background:var(--olivedk);border-color:var(--olivedk)}
+.need li small{display:block;color:var(--mute);font-size:11.5px}
+.steps{list-style:none;margin:18px 0 0;padding:0}
+.steps li{padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;display:flex;gap:10px}
+.steps li:first-child{border-top:0}
+.steps b{width:22px;flex:none}
+.priv{font-size:12px;color:var(--mute);margin:16px 0 0;line-height:1.5}
+.nm{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.25;margin-top:2px}
+.dc .id .nm{font-size:16px}
+.idb .nm{font-size:13.5px;font-family:Inter,sans-serif;font-weight:500;text-decoration:none}
 </style>
 <header class="bar"><div class="barin">
-  <div class="brand"><span class="logo" id="logo"></span><b>Donor Compass</b></div>
+  <div class="brand"><img id="dclogo" class="dclogo" alt="Donor Compass" hidden><b id="dcname">Donor Compass</b><span class="logo" id="logo" title="Montgomery County Food Bank"></span></div>
   <nav class="tabs" aria-label="Views"><a href="#today" data-t="today">Today</a><a href="#outreach" data-t="outreach">Outreach</a><a href="#dashboard" data-t="dashboard">Dashboard</a><a href="#weekly" data-t="weekly">Weekly report</a></nav>
   <div class="who" id="who" aria-label="Whose list"></div>
+  <button class="upbtn" id="upBtn" aria-haspopup="dialog"><span aria-hidden="true">↑</span> <span id="upLbl">Upload</span></button>
 </div></header>
 
 <main class="wrap">
@@ -307,6 +335,20 @@ textarea{min-height:110px;resize:vertical}
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" aria-label="Donor profile" aria-hidden="true"></aside>
 <div class="splash" id="splash" hidden role="dialog" aria-label="Morning briefing"></div>
+<div class="upm" id="upm" hidden role="dialog" aria-modal="true" aria-labelledby="upTitle">
+  <div class="upc">
+    <button class="x" id="upX" aria-label="Close">✕</button>
+    <h2 id="upTitle">New <em>data?</em></h2>
+    <p class="lead">Upload your latest data from Raiser's Edge and we'll take care of the rest.</p>
+    <div class="drop" id="drop">
+      <label class="pick"><input type="file" id="upFiles" accept=".csv,text/csv" multiple><span aria-hidden="true">↑</span> Upload</label>
+      <small>Choose or drop your CSV exports. Select several at once.</small>
+    </div>
+    <ul class="need" id="need"></ul>
+    <ul class="steps" id="steps"></ul>
+    <p class="priv">Files are read on this computer only. Nothing is uploaded to a server, saved, or written back to Raiser's Edge. Names show in this tab until you close it.</p>
+  </div>
+</div>
 
 <!-- OUTREACH-SCRIPT:BEGIN (added by mcfb_outreach\Install-DocketTabs.ps1) -->
 <script src="outreach_data.js"></script>
@@ -470,7 +512,7 @@ return {outreach};
 <script>
 {
 const DATA = /*__DATA__*/null;
-const {meta, outreach, weeklyPlan, queueAsOf, dash, weeks} = DATA;
+let {meta, outreach, weeklyPlan, queueAsOf, dash, weeks} = DATA;
 const compass=(()=>{
 /*__routing__*/
 /*__review__*/
@@ -492,7 +534,8 @@ const decision=r=>compass.route(rowFor(r),compass.reviewState().events,meta.date
 const channelFor=r=>({phone:"Phone",email:"Email",handwritten_note:"Card"})[decision(r).suggested_channel]||"Hold";
 const recorded=r=>compass.reviewState().events.some(e=>e.constituent_id===r.id&&e.kind==="sent");
 const pendingReview=r=>Object.values(compass.reviewState().pending).some(p=>p.row.constituent_id===r.id);
-const agenda = Object.fromEntries(Object.entries(outreach).map(([k, v]) => [k, v.slice(0, 10)]));
+const deriveAgenda = () => Object.fromEntries(Object.entries(outreach).map(([k, v]) => [k, v.slice(0, 10)]));
+let agenda = deriveAgenda();
 const KEY = "compass-" + meta.date, SET = "compass-settings";
 let st = {}, cfg = {};
 try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
@@ -523,8 +566,24 @@ Coffee's on me. Looking forward to it.
 Scott
 Montgomery County Food Bank`;
 let who = "Scott", wi = 0;
+// Names live in memory only, from a file Scott picks on his own computer. Never saved, never sent.
+let NAMES = {};
+const nm = id => NAMES[id] || "";
+const nmTag = id => nm(id) ? `<span class="nm">${esc(nm(id))}</span>` : "";
+const idName = id => nm(id) ? `${nm(id)} (${id})` : id;
+function parseCSV(text){
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c; }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
 const hour = new Date().getHours();
 const greet = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+if (meta.dc_logo) { const d = $("#dclogo"); d.src = meta.dc_logo; d.hidden = false; $("#dcname").hidden = true; }
 if (meta.logo) { const im = new Image(); im.src = meta.logo; im.alt = "Montgomery County Food Bank"; $("#logo").appendChild(im); }
 
 // ---------- schedule ----------
@@ -538,7 +597,8 @@ function slots(n){
 const ageText = r => r.age_band ? `${r.gender && r.gender !== "Not recorded" ? r.gender.toLowerCase() + ", " : ""}age ${r.age_band.replace("-", "–")}` : "";
 function introPara(r, opener){
   const m = s => `<mark>${esc(s)}</mark>`;
-  const parts = [`${opener} ${m(r.id)}, ${esc(r.type.toLowerCase())}.`];
+  const parts = [`${opener} ${nm(r.id) ? esc(nm(r.id)) + " " + m(r.id) : m(r.id)}${r.age_band ? `, ${esc(r.type === "Individual" ? "an individual donor" : r.type.toLowerCase())} (${esc(ageText(r))})` : `, ${esc(r.type.toLowerCase())}`}.`];
+  if (r.area_tier !== "Unknown") parts.push(`They live in ZIP ${m(r.zip)}, ${r.area_tier === "High" ? "a high" : r.area_tier === "Above average" ? "an above-average" : "a typical"}-income area with an estimated median household income of ${m(short(r.area_income))}.`);
   parts.push(`They've been a donor for ${m(r.tenure + " months")}, totaling ${m(money(r.lifetime))}.`);
   if (r.usual) parts.push(`They usually donate around ${m(r.usual)}, which is ${r.dtu >= 0 ? m(r.dtu + (r.dtu === 1 ? " day" : " days")) + " away" : m(-r.dtu + (r.dtu === -1 ? " day" : " days")) + " past, and nothing has come in yet"}.`);
   else if (r.last_gift) parts.push(`Their last gift was ${m(money(r.last_amount))} on ${esc(fmtDs(r.last_gift))}.`);
@@ -559,7 +619,7 @@ function today(){
     cards += `<button class="dc ${s ? "done" : ""}" data-id="${r.id}" aria-label="${esc(r.id)} at ${T[i].label}, open profile">
       <i class="dot ${r.priority}"></i>
       <span class="tp"><span class="t">${T[i].label}</span><span class="ck ${s ? "on" : ""}" data-ck="${r.id}" role="checkbox" aria-checked="${!!s}" aria-label="Review outreach outcome" tabindex="0">${s ? "✓" : ""}</span></span>
-      <span class="id">${esc(r.id)}</span>
+      <span class="id">${esc(r.id)}${nmTag(r.id)}</span>
       <span class="why">${esc(LABEL[r.flags[0]] || r.flags[0])}</span>
       <span class="ft"><span>${pendingReview(r)?"Review pending":recorded(r)?"Recorded":r.channel}</span>${r.ask && r.flags[0] !== "Card failed" ? `<span>· ask <b>${short(r.ask)}</b></span>` : ""}${r.last_touch ? `<span>· last touch ${esc(r.last_touch.ago)}</span>` : `<span>· first contact</span>`}</span>
     </button>`;
@@ -602,7 +662,7 @@ function openDr(id){
   const mlab = Array.from({length: 24}, (_, i) => `<span>${i % 4 === 0 || i === 23 ? new Date(yy, mm - 1 - (23 - i), 1).toLocaleDateString("en-US", {month: "short"}) : ""}</span>`).join("");
   const lt = r.last_touch;
   showDr(`<div class="lab">${esc(who)}'s ${who === "Scott" ? "call" : "contact"} · ${esc(LABEL[r.flags[0]] || r.flags[0])}</div>
-    <h3>${esc(r.id)}</h3>
+    <h3>${esc(nm(r.id) || r.id)}</h3>${nm(r.id) ? `<div class="lab">${esc(r.id)}</div>` : ""}
     <div class="mute" style="font-size:13px">${esc(r.type)}${r.age_band ? " · " + esc(ageText(r)) : ""}${r.daf ? " · gives through a DAF" : ""} · Raiser's Edge owner: ${esc(r.rm)}</div>
     <div class="chips"><span class="pill ${r.priority === "High" ? "red" : r.priority === "Medium" ? "amber" : "green"}">${r.priority}</span><span class="pill dark">${channelFor(r)}</span>
       ${decision(r).restriction ? `<span class="pill red">${esc(decision(r).restriction.replaceAll("_"," "))}</span>` : `<span class="pill amber">Verify permission</span>`}
@@ -648,11 +708,11 @@ function openDr(id){
 // ---------- post-call debrief ----------
 const seg = (name, opts, val) => `<div class="seg" role="radiogroup">${opts.map(o => `<label><input type="radio" name="${name}" value="${esc(o)}" ${o === val ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>`;
 function debText(id){ const d = (st[id] || {}).debrief || {};
-  return [`${meta.date} · ${id} · ${d.reached || ""} · ${who}`, d.mood ? `Tone: ${d.mood}` : "", d.gift && d.gift !== "None" ? `Gift: ${d.gift}${d.amount ? " " + money(d.amount) : ""}` : "",
+  return [`${meta.date} · ${idName(id)} · ${d.reached || ""} · ${who}`, d.mood ? `Tone: ${d.mood}` : "", d.gift && d.gift !== "None" ? `Gift: ${d.gift}${d.amount ? " " + money(d.amount) : ""}` : "",
     d.tour ? `Tour interest: ${d.tour}` : "", d.next ? `Next step: ${d.next}${d.nextDate ? " on " + d.nextDate : ""}` : "", d.notes ? `Notes: ${d.notes}` : ""].filter(Boolean).join("\n"); }
 function openDebrief(id){
   const r = find(id); if (!r) return; const d = (st[id] || {}).debrief || {};
-  showDr(`<div class="form"><div class="lab">Post-call debrief</div><h3>${esc(id)}</h3>
+  showDr(`<div class="form"><div class="lab">Post-call debrief${nm(id) ? " · " + esc(id) : ""}</div><h3>${esc(nm(id) || id)}</h3>
     <div class="mute" style="font-size:13px">${esc(LABEL[r.flags[0]] || r.flags[0])}${r.ask ? " · suggested ask " + money(r.ask) : ""}. Saved on this device; copy it into Raiser's Edge when you're done.</div>
     <div class="fld"><span>Did you reach them?</span>${seg("reached", ["Spoke with them", "Left voicemail", "No answer", "Wrong number"], d.reached)}</div>
     <div class="fld"><span>How did it go?</span>${seg("mood", ["Warm", "Neutral", "Cool"], d.mood)}</div>
@@ -680,9 +740,10 @@ function openTour(id){
     $("#toProfile").onclick=()=>openDr(id);return;
   }
   const link = cfg.calendly || "";
-  const fill = () => (cfg.template || DEFAULT_TPL).replace(/\{calendly\}/g, cfg.calendly || "[your Calendly link]");
-  showDr(`<div class="form"><div class="lab">Tour invite · ${esc(id)}</div><h3>Invite them to the warehouse</h3>
-    <div class="mute" style="font-size:13px">${r.toured ? "They toured on " + esc(fmtDs(r.toured)) + ". Maybe invite them back with a friend." : "They haven't toured yet. Tours turn into gifts more often than calls."} Donor Compass never sends anything: copy the email, add their name from Raiser's Edge, and send it from your own inbox.</div>
+  const hello = nm(id) ? (r.type === "Individual" ? nm(id).split(" ")[0] : nm(id)) : "";
+  const fill = () => (cfg.template || DEFAULT_TPL).replace(/\{calendly\}/g, cfg.calendly || "[your Calendly link]").replace(/\[Donor name\]/g, hello || "[Donor name]");
+  showDr(`<div class="form"><div class="lab">Tour invite · ${esc(idName(id))}</div><h3>Invite them to the warehouse</h3>
+    <div class="mute" style="font-size:13px">${r.toured ? "They toured on " + esc(fmtDs(r.toured)) + ". Maybe invite them back with a friend." : "They haven't toured yet. Tours turn into gifts more often than calls."} Donor Compass never sends anything: copy the email${nm(id) ? "" : ", add their name from Raiser's Edge"}, and send it from your own inbox.</div>
     <div class="fld"><span>Your Calendly link</span><input type="url" id="cal" placeholder="https://calendly.com/your-name/warehouse-tour" value="${esc(link)}"></div>
     <div class="emailbox"><textarea id="body" aria-label="Email text">${esc(fill())}</textarea></div>
     <label><input type="checkbox" id="tourPermission"> I verified permission to send this email.</label>
@@ -704,11 +765,12 @@ function splash(force){
   const L = agenda[who].slice(0, 3);
   const owed = weeks[0].items.filter(x => !x.thanked).length;
   $("#splash").innerHTML = `<div class="sp">
-    ${meta.logo ? `<span class="logo fade"><img src="${meta.logo}" alt="Montgomery County Food Bank" style="height:34px"></span>` : ""}
+    ${meta.dc_logo ? `<img class="fade dclogo" src="${meta.dc_logo}" alt="Donor Compass" style="height:44px;margin-bottom:10px">` : ""}
+    ${meta.logo ? `<div><span class="logo fade"><img src="${meta.logo}" alt="Montgomery County Food Bank" style="height:34px"></span></div>` : ""}
     <h1 class="fade" style="animation-delay:.1s">${esc(greet)},<em>${esc(who)}.</em></h1>
     <div class="date fade" style="animation-delay:.3s">${esc(meta.date_long)} · ${agenda[who].length} ${who === "Scott" ? "calls" : "contacts"} today${owed ? ` · ${owed} thank-yous owed this week` : ""}</div>
     <p class="lab2 fade" style="animation-delay:.5s">YOUR TOP 3 TODAY</p>
-    <ol>${L.map((r, i) => `<li class="fade" style="animation-delay:${.7 + i * .25}s"><span class="n">${i + 1}</span><div><b>${esc(r.id)} · ${esc(LABEL[r.flags[0]] || r.flags[0])}</b><span>${esc(r.reason)}</span></div></li>`).join("")}</ol>
+    <ol>${L.map((r, i) => `<li class="fade" style="animation-delay:${.7 + i * .25}s"><span class="n">${i + 1}</span><div><b>${esc(idName(r.id))} · ${esc(LABEL[r.flags[0]] || r.flags[0])}</b><span>${esc(r.reason)}</span></div></li>`).join("")}</ol>
     <button class="btn coral go fade" id="start" style="animation-delay:1.6s">Start my day</button></div>`;
   $("#splash").hidden = false; $("#start").focus();
   $("#start").onclick = () => { $("#splash").hidden = true; try { localStorage.setItem("compass-intro", meta.date + who); } catch (e) {} };
@@ -768,7 +830,7 @@ function outreachView(){
   const row = it => { const s = statusOf(it);
     return `<div class="orow ${s === "Done" ? "isdone" : ""}">
       <span class="tm">${it.slot == null ? "Unscheduled" : tlab(it.slot)}</span>
-      <button class="idb" data-open="${it.id}">${esc(it.id)}</button>
+      <button class="idb" data-open="${it.id}">${esc(it.id)}${nmTag(it.id)}</button>
       <span><span class="act ${it.channel}">${it.channel === "Phone" ? "Call" : it.channel}</span></span>
       <span class="wy">${esc(LABEL[it.flags[0]] && !it.followup ? LABEL[it.flags[0]] : "Follow-up")}<small>${esc(it.followup ? it.reason : it.reason)}</small></span>
       <span class="sc"><span class="track"><span class="fill" style="width:${it.score100}%"></span></span><b>${it.score100}</b></span>
@@ -830,7 +892,7 @@ function dashboard(){
     </div>
     <div class="grid2">
       <div class="card"><h2>Team activity</h2><p class="sub">Latest calls, tours, meetings and cards</p>
-        <ul class="feed">${D.feed.map(f => `<li><span class="mute">${fmtDs(f.date)}</span><b>${esc(f.person)}</b><span>${esc(f.type)} · ${esc(f.id)}<br><small class="mute">${esc(f.outcome)}</small></span></li>`).join("")}</ul></div>
+        <ul class="feed">${D.feed.map(f => `<li><span class="mute">${fmtDs(f.date)}</span><b>${esc(f.person)}</b><span>${esc(f.type)} · ${esc(idName(f.id))}<br><small class="mute">${esc(f.outcome)}</small></span></li>`).join("")}</ul></div>
       <div class="card"><h2>Portfolios</h2><p class="sub">Donors who need a contact, by owner</p>
         ${Object.keys(meta.people).map(p => `<div class="abar" style="grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 50px;padding:9px 0"><span><b>${p}</b><br><small class="mute">${esc(meta.people[p])}</small></span><span class="track"><span class="fill" style="width:${100 * D.portfolio[p] / pmax}%"></span></span><b style="text-align:right">${D.portfolio[p]}</b></div>`).join("")}
         <p class="sub" style="margin-top:14px">${D.dns} donors are marked do-not-solicit and never appear on a list.</p></div>
@@ -847,7 +909,7 @@ function weekly(){
   const amax = Math.max(...W.by_appeal.map(a => a[1]), 1);
   const tkey = x => "ty-" + x.id + "-" + x.date + "-" + x.amount;
   const tyRow = x => `<label class="ty ${st[tkey(x)] ? "done" : ""}"><input type="checkbox" data-ty="${tkey(x)}" ${st[tkey(x)] ? "checked" : ""}>
-    <span class="what"><b>${esc(x.id)}</b> · ${money(x.amount)} on ${fmtDs(x.date)}${x.first ? " · first gift" : ""}${x.new_monthly ? " · new monthly" : ""}<br><small class="mute">${esc(x.how)}</small></span><span class="pill">${esc(x.who)}</span></label>`;
+    <span class="what"><b>${esc(idName(x.id))}</b> · ${money(x.amount)} on ${fmtDs(x.date)}${x.first ? " · first gift" : ""}${x.new_monthly ? " · new monthly" : ""}<br><small class="mute">${esc(x.how)}</small></span><span class="pill">${esc(x.who)}</span></label>`;
   $("#v-weekly").innerHTML = `<div class="dh"><div><h1 class="serif">Weekly<em>Report</em></h1><div class="date">${esc(W.label)}${W.partial ? " · so far, gifts through " + fmtDs(W.through) : ""}</div></div>
       <div class="wk"><button class="arr" id="wp" aria-label="Previous week" ${wi >= weeks.length - 1 ? "disabled" : ""}>‹</button><span>${esc(W.label)}</span><button class="arr" id="wn" aria-label="Next week" ${wi === 0 ? "disabled" : ""}>›</button><button class="btn" id="cpw">Copy as email</button></div></div>
     <div class="kpis">
@@ -865,7 +927,7 @@ function weekly(){
     </div>
     <div class="card" style="margin-top:14px"><h2>Every gift this week</h2><p class="sub">Largest first · donor IDs only</p>
       <div class="scroll"><table class="g stack"><thead><tr><th>Donor</th><th>Date</th><th class="n">Amount</th><th>How</th><th>Appeal</th><th>Note</th><th>Thanked</th></tr></thead><tbody>
-      ${W.items.map(x => `<tr><td><b>${esc(x.id)}</b><br><small class="mute">${esc(x.type)}</small></td><td>${fmtDs(x.date)}</td><td class="n">${money(x.amount)}</td><td>${esc(x.method)}</td><td>${esc(x.appeal)}</td><td>${x.first ? "First gift" : x.new_monthly ? "New monthly" : ""}</td><td>${x.thanked ? fmtDs(x.thanked_on) : `<span class="pill red">Owed</span>`}</td></tr>`).join("")}
+      ${W.items.map(x => `<tr><td><b>${esc(x.id)}</b>${nmTag(x.id)}<small class="mute">${esc(x.type)}</small></td><td>${fmtDs(x.date)}</td><td class="n">${money(x.amount)}</td><td>${esc(x.method)}</td><td>${esc(x.appeal)}</td><td>${x.first ? "First gift" : x.new_monthly ? "New monthly" : ""}</td><td>${x.thanked ? fmtDs(x.thanked_on) : `<span class="pill red">Owed</span>`}</td></tr>`).join("")}
       </tbody></table></div></div>`;
   $("#wp").onclick = () => { wi = Math.min(weeks.length - 1, wi + 1); weekly(); };
   $("#wn").onclick = () => { wi = Math.max(0, wi - 1); weekly(); };
@@ -881,9 +943,8 @@ function weekly(){
 
 // ---------- shell ----------
 function whoBar(){
-  $("#who").innerHTML = Object.keys(meta.people).map(p => `<button class="${p === who ? "on" : ""}" data-p="${p}">${p}</button>`).join("") + `<button data-brief aria-label="Show the morning briefing" title="Morning briefing">☀</button>`;
+  $("#who").innerHTML = Object.keys(meta.people).map(p => `<button class="${p === who ? "on" : ""}" data-p="${p}">${p}</button>`).join("");
   document.querySelectorAll("#who [data-p]").forEach(b => b.onclick = () => { who = b.dataset.p; whoBar(); route(); splash(false); });
-  $("#who [data-brief]").onclick = () => splash(true);
 }
 function route(){
   const V = ["today", "outreach", "dashboard", "weekly"];
@@ -899,9 +960,78 @@ function route(){
   ({today, outreach: () => outreachMode === "plan" ? outreachView() : window.OX.outreach(), dashboard, weekly})[t]();
   window.scrollTo(0, 0);
 }
-$("#foot").textContent = "Donor Compass reads Raiser's Edge exports by donor ID. Look names up in Raiser's Edge; nothing here is sent or written back. "
+$("#foot").textContent = "Donor Compass reads Raiser's Edge exports by donor ID. Names appear only after you upload a Raiser's Edge export: they stay in this browser tab, are never saved or sent, and disappear when you close it. Nothing is written back to Raiser's Edge. "
   + "Contact-log roles are mapped to people (" + Object.entries(meta.role_map).map(([k, v]) => k + " = " + v).join(", ") + "). "
   + (meta.has_email_sample ? "Email opens" : "") + (meta.has_demo_sample ? ", age and gender" : "") + " are invented samples.";
+// ---------- upload new Raiser's Edge data ----------
+const KINDS = [
+  {k: "constituents", label: "Constituents", file: "p2_constituents.csv", need: ["constituent_id", "constituent_type", "gave_fy26"], req: true},
+  {k: "gifts", label: "Gifts", file: "p2_gifts.csv", need: ["gift_id", "constituent_id", "amount"], req: true},
+  {k: "contacts", label: "Contact log", file: "p2_contact_log.csv", need: ["constituent_id", "staff_role", "contact_type"], req: true},
+  {k: "appeals", label: "Appeals", file: "p2_appeals.csv", need: ["appeal_code", "appeal_name"], req: true},
+];
+let UP = {};
+const PYO = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+let PY = null;
+function needList(){
+  $("#need").innerHTML = KINDS.map(k => { const u = UP[k.k];
+    return `<li class="${u ? "ok" : ""}"><i>${u ? "✓" : ""}</i><span>${k.label}<small>${u ? esc(u.name) + " · " + u.rows.toLocaleString() + " rows" : "Raiser's Edge export"}</small></span></li>`; }).join("");
+}
+const stepsEl = () => $("#steps");
+function step(txt, state){ const li = document.createElement("li"); li.innerHTML = `<b>${state === "ok" ? "✓" : state === "warn" ? "!" : "…"}</b><span>${esc(txt)}</span>`; stepsEl().appendChild(li); return li; }
+function done(li, txt, state = "ok"){ li.innerHTML = `<b>${state === "ok" ? "✓" : "!"}</b><span>${esc(txt)}</span>`; }
+async function getPy(){
+  if (PY) return PY;
+  if (!window.loadPyodide) await new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = PYO + "pyodide.js"; sc.onload = res; sc.onerror = () => rej(new Error("blocked")); document.head.appendChild(sc); });
+  PY = await loadPyodide({indexURL: PYO});
+  PY.FS.mkdirTree("/app/docket"); PY.FS.mkdirTree("/app/data");
+  PY.FS.writeFile("/app/docket/build_docket.py", DATA.src.py);
+  PY.FS.writeFile("/app/docket/zip_area_tier.csv", DATA.src.zip);
+  return PY;
+}
+async function handleFiles(list){
+  stepsEl().innerHTML = "";
+  const read = step("Reading your files");
+  for (const f of list) {
+    const text = await f.text(); const rows = parseCSV(text); const head = (rows[0] || []).map(x => x.trim().toLowerCase());
+    const kind = KINDS.find(k => k.need.every(c => head.includes(c)));
+    if (kind) UP[kind.k] = {name: f.name, text, rows: rows.filter(r => r.length > 1).length - 1, head, data: rows};
+    else step(`${f.name}: not a file Donor Compass recognizes, so it was skipped`, "warn");
+  }
+  needList(); done(read, `Read ${list.length} file${list.length === 1 ? "" : "s"}`);
+  // names: only in this tab
+  const c = UP.constituents;
+  if (c) { const ci = c.head.indexOf("constituent_id"); const ni = ["display_name", "name", "full name", "addressee", "preferred name"].map(x => c.head.indexOf(x)).find(i => i >= 0);
+    if (ni !== undefined) { NAMES = {}; c.data.slice(1).forEach(r => { if (r[ci] && r[ni]) NAMES[r[ci].trim()] = r[ni].trim(); });
+      step(`Names ready for ${Object.keys(NAMES).length.toLocaleString()} donors (this tab only)`, "ok"); } }
+  if (UP.gifts) { const gi = UP.gifts.head.indexOf("gift_date"); const last = UP.gifts.data.slice(1).map(r => r[gi]).filter(Boolean).sort().pop();
+    if (last) step(`Gifts run through ${fmtD(last)}`, "ok"); }
+  const missing = KINDS.filter(k => k.req && !UP[k.k]);
+  if (missing.length) { step(`To rebuild the lists, also add: ${missing.map(k => k.label).join(", ")}`, "warn"); route(); return; }
+  const rb = step("Rebuilding today's calls, outreach, dashboard and weekly report");
+  try {
+    const py = await getPy();
+    for (const k of KINDS) py.FS.writeFile("/app/data/" + k.file, UP[k.k].text);
+    const asOf = iso(new Date());
+    const out = py.runPython(`import sys, json, importlib, datetime as dt\nsys.path.insert(0, '/app/docket')\nimport build_docket as b\nimportlib.reload(b)\njson.dumps(b.payload(dt.date.fromisoformat('${asOf}'))[0])`);
+    const next = JSON.parse(out); const logo = meta.logo, dcl = meta.dc_logo;
+    meta = next.meta; meta.logo = logo; meta.dc_logo = dcl; outreach = next.outreach; dash = next.dash; weeks = next.weeks; agenda = deriveAgenda(); wi = 0;
+    done(rb, `Rebuilt for ${meta.date_long}: ${Object.values(outreach).reduce((a, v) => a + v.length, 0)} contacts across the team`);
+    $("#upLbl").textContent = "Updated";
+  } catch (e) {
+    done(rb, "Couldn't rebuild in this window (it may block Python in the browser). Names and checks are loaded. To refresh the lists, run: python3 docket/build_docket.py", "warn");
+  }
+  route();
+}
+$("#upBtn").onclick = () => { $("#upm").hidden = false; needList(); $("#upX").focus(); };
+$("#upX").onclick = () => { $("#upm").hidden = true; };
+$("#upm").onclick = e => { if (e.target.id === "upm") $("#upm").hidden = true; };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#upm").hidden = true; });
+$("#upFiles").onchange = e => { if (e.target.files.length) handleFiles([...e.target.files]); e.target.value = ""; };
+const dz = $("#drop");
+dz.ondragover = e => { e.preventDefault(); dz.classList.add("over"); };
+dz.ondragleave = () => dz.classList.remove("over");
+dz.ondrop = e => { e.preventDefault(); dz.classList.remove("over"); if (e.dataTransfer.files.length) handleFiles([...e.dataTransfer.files]); };
 window.addEventListener("hashchange", route);
 whoBar(); route(); splash(false);
 }

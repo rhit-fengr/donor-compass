@@ -134,3 +134,10 @@ Who actually gets contacted, what to say and ask, and what gets recorded. Staff 
 Raiser's Edge's enterprise license can append home value, employer and giving to
 other organizations. Once the food bank approves that, export those fields by
 constituent ID and add them to the capacity score. Claude never looks anyone up itself.
+
+## Upload popup and names (added Dec 12)
+
+- **Upload button (top right):** opens "New data? Upload your latest data from Raiser's Edge." Pick the four exports (constituents, gifts, contact log, appeals); the page detects each by its columns and rebuilds Today, Outreach candidate pool, Dashboard and Weekly report in the browser (Pyodide runs the same `build_docket.py`). The staff-approved weekly plan from `outreach/` is not recomputed in the browser. Needs internet for the Pyodide download (cdn.jsdelivr.net).
+- **Names:** if the constituents export has names, they show next to IDs in this browser tab only. They are never written into the page, the repo or any file.
+- Nothing is uploaded, saved or written back to Raiser's Edge.
+- **Logo:** `donor_compass_logo.png` is embedded in the header and intro screen.

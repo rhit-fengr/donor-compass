@@ -510,17 +510,35 @@ def logo_uri():
     return "data:image/png;base64," + base64.b64encode(open(p, "rb").read()).decode() if os.path.exists(p) else ""
 
 
+def dc_logo_uri():
+    import base64
+    p = os.path.join(HERE, "donor_compass_logo.png")
+    if not os.path.exists(p):
+        return ""
+    return "data:image/png;base64," + base64.b64encode(open(p, "rb").read()).decode()
+
+
+def payload(today):
+    """Everything the page needs from the exports, as one dict. Also called from the browser (Pyodide) after an upload."""
+    agenda, pool, dash, weeks, through, profiles = build(today)
+    meta = {"date": today.isoformat(), "date_long": today.strftime("%A, %B %-d"), "people": PEOPLE, "pool": pool,
+            "proof": PROOF, "data_through": through, "role_map": ROLE_TO_PERSON,
+            "has_email_sample": os.path.exists(os.path.join(HERE, "sample_mailchimp_INVENTED.csv")),
+            "has_demo_sample": os.path.exists(os.path.join(HERE, "sample_demographics_INVENTED.csv")),
+            "logo": ""}
+    return {"meta": meta, "outreach": agenda, "dash": dash, "weeks": weeks}, pool, profiles
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=dt.date.today().isoformat())
     a = ap.parse_args()
     today = d(a.date)
-    agenda, pool, dash, weeks, through, profiles = build(today)
-    meta = {"date": today.isoformat(), "date_long": today.strftime("%A, %B %d"), "people": PEOPLE, "pool": pool,
-            "proof": PROOF, "data_through": through, "role_map": ROLE_TO_PERSON,
-            "has_email_sample": os.path.exists(os.path.join(HERE, "sample_mailchimp_INVENTED.csv")),
-            "has_demo_sample": os.path.exists(os.path.join(HERE, "sample_demographics_INVENTED.csv")),
-            "logo": logo_uri()}
+    data, pool, profiles = payload(today)
+    agenda = data["outreach"]
+    meta = data["meta"]
+    meta["logo"] = logo_uri()
+    meta["dc_logo"] = dc_logo_uri()
     with open(os.path.join(HERE, f"docket_{today.isoformat()}.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["owner", "rank", "constituent_id", "priority", "channel", "reason", "last_contact",
@@ -565,13 +583,16 @@ def main():
     for module in ("routing", "review"):
         with open(os.path.join(outreach_dir, module + ".mjs"), encoding="utf-8") as f:
             page = page.replace("/*__" + module + "__*/", f.read().replace("export function ", "function "))
-    blob = json.dumps({"meta": meta, "outreach": agenda, "weeklyPlan": weekly_plan, "queueAsOf": queue_data["as_of"], "dash": dash, "weeks": weeks}).replace("</", "<\\/")
+    data["weeklyPlan"], data["queueAsOf"] = weekly_plan, queue_data["as_of"]
+    # the page carries its own rules, so an upload can be rebuilt in the browser with the same logic
+    data["src"] = {"py": open(os.path.abspath(__file__)).read(), "zip": open(os.path.join(HERE, "zip_area_tier.csv")).read()}
+    blob = json.dumps(data).replace("</", "<\\/")
     page = page.replace("/*__DATA__*/null", blob)
     with open(os.path.join(HERE, "docket.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
     for who in PEOPLE:
         print(f"{who}: outreach {len(agenda[who])} of {pool[who]}; channels {Counter(r['channel'] for r in agenda[who])}; overdue {sum(r['due'] < today.isoformat() for r in agenda[who])}")
-    print("week", weeks[0]["label"], weeks[0]["count"], "gifts", weeks[0]["total"])
+    print("week", data["weeks"][0]["label"], data["weeks"][0]["count"], "gifts", data["weeks"][0]["total"])
 
 
 if __name__ == "__main__":
