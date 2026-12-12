@@ -1,51 +1,68 @@
-# Donor Compass — Donors to Call
+# Donor Compass
 
-A privacy-first donor outreach decision-support prototype for the **Montgomery County Food Bank (MCFB)**, built at the Houston Claude Code Impact Lab on December 12, 2026.
+**Team:** Donor Compass project team
+**Problem:** [Donors to Call (Problem 2)](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/problems/2-donors-to-call.md)
+**Built at:** Houston Claude Code Impact Lab, December 12, 2026
 
-## Goal
-Help the Development team identify 15–25 appropriate donor follow-ups each week, explain why each action is recommended, and organize work for a coordinator working Tuesday–Thursday.
+## In one line
 
-## Team collaboration
-This repository is the shared workspace for our five-person team. The implementation is intentionally left to the team; no framework or starter code is imposed.
+Donor Compass helps Montgomery County Food Bank’s Development team turn Raiser's Edge exports into a prioritized list of donor follow-ups that staff can review before acting.
 
-- Read [PROJECT_GUIDE.md](PROJECT_GUIDE.md) for suggested scope, requirements, questions, and integration ideas.
-- Official challenge: [Problem 2 — Donors to call](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/problems/2-donors-to-call.md)
-- [Sample data and dictionary](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/data/README.md)
-- [Judging](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/JUDGING.md) · [Submission instructions](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/SUBMITTING.md)
+## Who it's for
 
-## Non-negotiable boundaries
-Synthetic sample data only. Use donor IDs, not names or contact details. Do not write to Raiser's Edge, automatically contact donors, or commit secrets. Staff review every recommendation.
+The primary user is the food bank’s part-time Donor Relations Coordinator. During the year-end rush, the coordinator has to piece together gifts, contact history, and outstanding thank-yous from separate reports. Donor Compass puts the suggested next action and the records behind it on one screen. The challenge asks for a manageable 15–25 follow-ups per week; the demo’s per-person daily views are not a validated weekly staffing plan.
 
-## Working together
-Keep main demo-ready; use short-lived feature branches and pull requests. Coordinate file ownership before editing overlapping files. Merge only after a teammate reviews the change.
+## What it does
 
-## Submission
-Deadline: **3:30 PM Central, December 12, 2026**. Public repository, README, and an approximately 90-second demo video (maximum two minutes). Update this README with the final team members, actual implementation, setup steps, real vs. simulated features, and next steps before submission.
+**Today** shows a daily briefing and suggested calls, emails, or cards, with a reason for each recommendation. A donor profile shows the sample gift and contact history behind that recommendation and lets staff record an outcome and copy a note. **Outreach** includes a draft weekly schedule with due dates, filters, and debrief follow-ups, plus a separate ranked candidate pool. **Dashboard** summarizes giving and follow-ups, while **Weekly report** shows gifts and thank-yous that still need review. Nothing is sent or written back automatically.
 
-## Implementation: Donor Compass (`docket/`)
-A second brain for the development team that sits beside Raiser's Edge. One HTML page with three tabs:
+## How to try it
 
-- **Today:** opens with a good-morning briefing and the top 3 priorities. Then the day's 10 contacts appear as cards in 30-minute slots (Scott's are phone calls). Each card opens a profile with a written introduction, giving and contact history, a suggested ask, a tour-invite email (Calendly link) and a post-call debrief form.
-- **Outreach:** the week's plan for each person, with calls, emails and cards by day and time, a 0–100 score, due dates, and overdue, due-this-week and done status. Follow-ups from post-call debriefs appear automatically.
-- **Dashboard:** follow-ups waiting, giving compared with last year, team calls and cards, and which touches lead to gifts.
-- **Weekly report:** the week's gifts, the thank-yous still owed and who sends each, and a copy-as-email summary.
+1. Open the [live Donor Compass demo](https://rhit-fengr.github.io/donor-compass/docket/docket.html). No sign-in or setup is needed for the sample.
+2. In **Today**, select a staff view and open a donor ID. Read the reason for the suggested contact and check it against the sample history.
+3. Try recording an outcome and copying a note, then open **Weekly report** to see the draft summary. Use **Outreach** to switch between the weekly planning view and the wider candidate pool. Decisions stay in that browser; a row marked done in the demo can include a deferral, not just a completed contact.
 
-Run it (Python 3, no installs):
+To rebuild from the repository root with Python 3:
 
-```
+```sh
 python3 docket/build_docket.py --date 2026-12-12
-open docket/docket.html
 ```
 
-**What's real:** rules-based ranking over the four Raiser's Edge sample exports in `data/`, by donor ID only.
+Open `docket/docket.html` in a browser. The build also writes `docket/docket_2026-12-12.csv`. See the [implementation README](docket/README.md) for the input files and sample generators.
 
-**What's simulated:**
-- `docket/sample_mailchimp_INVENTED.csv`, which stands in for email opens.
-- `docket/sample_demographics_INVENTED.csv`, which holds random age bands and genders.
-- The contact-log role-to-person mapping, which needs confirming with staff.
+## What's real and what's faked
 
-**What's public:** `docket/zip_area_tier.csv` holds Census median income by ZIP, an area signal, not an individual one.
+**Works today:**
+- Weekly scheduling respects the proposed staff workdays and daily capacity; unscheduled items remain visible for review. The candidate pool is not a 15–25-person approved queue.
+- A deterministic Python build reads sample exports, joins records by donor ID, and generates the static dashboard and a draft CSV.
+- Staff can review reasons and histories, record outcomes locally, and copy a note or an email draft. The demo neither contacts donors nor changes Raiser's Edge.
+- The displayed dashboard summaries come from the sample data. The contact-to-gift chart is descriptive and uses unequal follow-up windows; it does not measure fundraising uplift or prove one channel works better.
 
-Rules, owners and next steps are in [docket/README.md](docket/README.md).
+**Faked or stubbed for the demo:**
+- Email engagement and age/gender values are invented. Proposed staff assignments, suggested asks, contact rules, and any use of demographic or neighborhood signals need staff review before operational use.
+- There is no live Claude inference, Raiser's Edge or Mailchimp integration, shared decision history, or automatic outreach in the published static demo.
 
-Status: working prototype on branch `feature/docket`, for review before merging to main.
+**Data:** The [organizer's synthetic sample exports](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/data/README.md#problem-2) are in [`data/`](data/). The generated email and demographic samples are in [`docket/`](docket/). The ZIP-level Census sample is an area-level statistic, not an individual donor attribute. Never put real donor exports into the public repository or GitHub Pages build.
+
+## How it works
+
+[`docket/build_docket.py`](docket/build_docket.py) joins donor, gift, and contact records by constituent ID. It uses explicit rules to flag follow-ups, select suggested actions, and explain why each appears. Claude Code helped build the prototype; the published app runs on the generated HTML and browser-local state, not on model calls.
+
+## What the food bank would need to use this
+
+The Donor Relations Coordinator (or a Development staff member designated by the food bank) would run the tool from approved Raiser's Edge constituent, gift, and contact exports. Start with a weekly refresh and have staff review the resulting list before contacting anyone. The team would need to confirm export columns, who owns each queue, weekly capacity, contact restrictions, and what data is permitted. Use an approved private environment for any real data. Staff would still approve outreach and record outcomes in Raiser's Edge themselves.
+
+## What we'd build next
+
+1. Validate the weekly queue with Development staff: agree on capacity, distinguish monetary lapse from in-kind giving, and flag ambiguous thank-you matches instead of sending another card.
+2. Split deferred, completed, and needs-review outcomes so staff can carry follow-ups forward without counting a deferral as a contact.
+
+## Team
+
+- [Steven Feng / @rhit-fengr](https://github.com/rhit-fengr) — repository setup and demo handoff.
+- [@studiovessel](https://github.com/studiovessel) — Docket workflow and Donor Compass interface.
+- [@mmia1001](https://github.com/mmia1001) — staff-approved outreach prototype, tracked separately in [PR #2](https://github.com/rhit-fengr/donor-compass/pull/2).
+- [@nevaelif07](https://github.com/nevaelif07) — contributed UI and data improvements.
+- [@mfpotrik](https://github.com/mfpotrik) — spoke with food bank staff to identify and confirm their practical workflow needs.
+
+[Project guide](PROJECT_GUIDE.md) · [Implementation notes](docket/README.md) · [Judging](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/JUDGING.md) · [Submission instructions](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/SUBMITTING.md)

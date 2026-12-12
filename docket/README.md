@@ -4,7 +4,7 @@ A friendlier view that sits beside Raiser's Edge. It reads the exports staff
 already pull and gives each person one page instead of five-plus Raiser's Edge
 tabs. Donor IDs only: nothing is sent and nothing is written back.
 
-## Three tabs
+## Four tabs
 
 1. **Today:** a schedule of the top 10 contacts for one person (Scott's are all
    phone calls), each with a suggested time and a one-line reason. Tap a row for
@@ -26,6 +26,12 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
    - who gave this week and how much, by appeal
    - every gift, plus the thank-yous still owed and who sends them, with a checkbox each
    - a "Copy as email" summary for leadership
+4. **Outreach:** the Monday outreach lists for the week, by donor ID:
+   - call ($10K–$50K given since 2024), email (under $10K) and over $50K (to the assigned officer)
+   - failed monthly cards, do-not-contact donors (flagged, never routed) and donors held back this week
+   - where outreach goes by channel, who is due now, and a behavior score (no income data)
+   - a searchable table; click a row for the full profile
+   - reads `outreach_data.js`, made by the scripts in `outreach_tools/` (see its README)
 
 
 ## What Scott sees
