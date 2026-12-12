@@ -50,7 +50,7 @@ body.today .bar{background:color-mix(in srgb,var(--lemon) 88%,transparent)}
 </style>
 <header class="bar"><div class="barin">
   <div class="brand"><span class="logo" id="logo"></span><b>Donor Compass</b></div>
-  <nav class="tabs" aria-label="Views"><a href="#today" data-t="today">Today</a><a href="#dashboard" data-t="dashboard">Dashboard</a><a href="#weekly" data-t="weekly">Weekly report</a></nav>
+  <nav class="tabs" aria-label="Views"><a href="#today" data-t="today">Today</a><a href="#dashboard" data-t="dashboard">Dashboard</a><a href="#weekly" data-t="weekly">Weekly report</a><a href="#outreach" data-t="outreach">Outreach</a></nav>
   <div class="who" id="who" aria-label="Whose list"></div>
 </div></header>
 
@@ -139,6 +139,59 @@ table.g td.n,table.g th.n{text-align:right}table.g td.n{font-weight:600}
 @media (max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;text-align:left!important}}
 </style>
 <section id="v-weekly" hidden></section>
+<!-- OUTREACH-SECTIONS:BEGIN (added by mcfb_outreach\Install-DocketTabs.ps1) -->
+<style>
+.ox-seg{display:flex;flex-wrap:wrap;gap:4px;background:#fff;border-radius:22px;padding:4px;box-shadow:var(--sh);width:max-content;max-width:100%}
+.ox-seg button{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--mute);min-height:40px}
+.ox-seg button.on{background:var(--ink);color:#fff}
+.ox-seg button b{font-weight:600;margin-left:6px;opacity:.65}
+.ox-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+.ox-tools input,.ox-tools select{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;min-height:40px}
+.ox-tools input,.ox-tools select{width:auto;flex:0 0 auto;margin:0}
+.ox-tools .mute{font-size:12.5px;margin-left:auto}
+button.ox-kpi{text-align:left;width:100%}
+button.ox-kpi.on{outline:2px solid var(--ink);outline-offset:-2px}
+.ox-kpi small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+table.ox-t{width:100%;border-collapse:collapse;font-size:13px}
+table.ox-t th{font-size:11px;color:var(--mute);font-weight:600;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.ox-t th.s{cursor:pointer;user-select:none}
+table.ox-t th.s:hover{color:var(--ink)}
+table.ox-t td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.ox-t .n{text-align:right;white-space:nowrap}
+table.ox-t tr.r{cursor:pointer}
+table.ox-t tr.r:hover td,table.ox-t tr.r:focus-visible td{background:#f6f7f9}
+table.ox-t tr.r:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+table.ox-t tr.dnc td{color:var(--mute)}
+table.ox-t tr.det>td{background:#f6f7f9;padding:16px 14px}
+.ox-id{font-weight:600;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.ox-det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ox-det h3{font-size:12px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.ox-det dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:12.5px}
+.ox-det dt{color:var(--mute)}.ox-det dd{margin:0;font-weight:500}
+.ox-talk{grid-column:1/-1;background:#fff;border-radius:14px;padding:10px 14px;font-size:13px}
+.ox-score{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.ox-score i{display:block;width:44px;height:6px;border-radius:4px;background:#e2e5ea;position:relative;overflow:hidden}
+.ox-score i b{position:absolute;top:0;bottom:0;left:0;background:var(--ink);border-radius:4px}
+.ox-bars{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.ox-bar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr) 76px;gap:10px;align-items:center;font-size:12.5px;padding:5px 0;border-radius:8px}
+.ox-bar:hover{background:#f6f7f9}
+.ox-bar .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ox-bar b{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--red);min-width:3px}
+.ox-bar.ink b{background:var(--ink)}
+.ox-bar em{font-style:normal;text-align:right;font-weight:600}
+.ox-syn{border:2px dashed #e7c27a}
+.ox-flag{font-size:11px;font-weight:600;color:#7a4b00;margin-left:6px}
+.ox-tip{position:fixed;z-index:60;background:var(--ink);color:#fff;font-size:12px;padding:8px 10px;border-radius:10px;pointer-events:none;max-width:280px;line-height:1.45;box-shadow:var(--sh)}
+.ox-more{margin:14px auto 0;display:block}
+.ox-note{font-size:12px;color:var(--mute);margin:10px 0 0}
+.ox-script{font-family:"Libre Baskerville",Georgia,serif;font-size:14px;line-height:1.6;margin:6px 0 0}
+.ox-rep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.ox-rep .fu small{white-space:normal}
+@media (max-width:900px){.ox-det{grid-template-columns:1fr}.ox-rep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="v-outreach" hidden></section>
+
+<!-- OUTREACH-SECTIONS:END -->
 <p class="under" id="foot"></p>
 </main>
 
@@ -214,6 +267,165 @@ textarea{min-height:110px;resize:vertical}
 <aside class="dr" id="dr" aria-label="Donor profile" aria-hidden="true"></aside>
 <div class="splash" id="splash" hidden role="dialog" aria-label="Morning briefing"></div>
 
+<!-- OUTREACH-SCRIPT:BEGIN (added by mcfb_outreach\Install-DocketTabs.ps1) -->
+<script src="outreach_data.js"></script>
+<script>
+window.OX = (() => {
+const D = window.OUTREACH || null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Math.round(n || 0).toLocaleString("en-US");
+const num = n => Math.round(n || 0).toLocaleString("en-US");
+const fmtD = s => { if (!s) return "—"; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}); };
+const PAGE = 50;
+const S = {list: "call", q: "", band: "All", shown: PAGE, open: null};
+
+// fiscal-year labels (MCFB FY starts July 1)
+let FY = {p: "Last FY", c: "This FY"};
+if (D) { const [y, m] = D.meta.week.split("-").map(Number); const cur = m >= 7 ? y + 1 : y; FY = {p: "FY" + String(cur - 1).slice(2), c: "FY" + String(cur).slice(2) + " YTD"}; }
+
+// ---------- shared hover tooltip ----------
+function tipInit(){
+  if ($("#oxTip")) return;
+  const t = document.createElement("div"); t.id = "oxTip"; t.className = "ox-tip"; t.hidden = true; t.setAttribute("role", "tooltip");
+  document.body.appendChild(t);
+  const place = (x, y) => { t.style.left = Math.max(8, Math.min(x + 14, innerWidth - t.offsetWidth - 8)) + "px"; t.style.top = Math.min(y + 14, innerHeight - t.offsetHeight - 8) + "px"; };
+  document.addEventListener("mouseover", e => { const el = e.target.closest("[data-tip]"); if (!el) { t.hidden = true; return; } t.innerHTML = el.dataset.tip; t.hidden = false; place(e.clientX, e.clientY); });
+  document.addEventListener("mousemove", e => { if (!t.hidden) place(e.clientX, e.clientY); });
+  document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); if (!el) { t.hidden = true; return; } const r = el.getBoundingClientRect(); t.innerHTML = el.dataset.tip; t.hidden = false; place(r.left, r.bottom); });
+  addEventListener("scroll", () => { t.hidden = true; }, {passive: true});
+}
+const tip = html => `data-tip="${esc(html)}"`;
+
+function missing(el){
+  el.innerHTML = `<div class="dh"><div><h1 class="serif">No outreach data yet</h1></div></div>
+  <div class="card"><p>This tab reads <b>outreach_data.js</b> next to docket.html. Make it with:</p>
+  <pre style="white-space:pre-wrap;font-size:12.5px">powershell -ExecutionPolicy Bypass -File Build-WeeklyOutreach.ps1 -DataDir &lt;export folder&gt;
+powershell -ExecutionPolicy Bypass -File Export-DocketData.ps1 -DocketDir &lt;docket folder&gt;</pre></div>`;
+}
+
+function bars(rows, opts = {}){
+  const max = Math.max(1, ...rows.map(r => r.v));
+  return `<div class="ox-bars">${rows.map(r => `<div class="ox-bar ${opts.ink ? "ink" : ""}" tabindex="0" ${tip(r.tip || `${esc(r.label)}: ${esc(r.text ?? num(r.v))}`)}>
+    <span class="lbl">${esc(r.label)}${r.flag ? `<span class="ox-flag">${esc(r.flag)}</span>` : ""}</span>
+    <span><b style="width:${Math.max(1.5, r.v / max * 100)}%"></b></span><em>${esc(r.text ?? num(r.v))}</em></div>`).join("")}</div>`;
+}
+const pill = (t, cls = "") => `<span class="pill ${cls}">${esc(t)}</span>`;
+const statusPill = r => r.status && r.status !== "OK" ? pill("DO NOT CONTACT", "red") : pill("OK", "green");
+const timingPill = t => !t ? "" : pill(t, /failed/i.test(t) ? "red" : /overdue/i.test(t) ? "amber" : "");
+const score = s => `<span class="ox-score" ${tip(`Behavior score ${s}/100`)}><i><b style="width:${s}%"></b></i>${s}</span>`;
+
+// ---------- donor detail ----------
+function detail(r, cols){
+  const dl = pairs => `<dl>${pairs.filter(p => p[1] !== "" && p[1] != null).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>`;
+  const talk = r.zipPartners ? `Talking point: ${r.zipPartners} partner agenc${r.zipPartners === 1 ? "y" : "ies"} in ZIP ${esc(r.zip)} serve about ${num(r.zipFamilies)} families a week.` : `ZIP ${esc(r.zip)} has no partner agency on file.`;
+  const notes = [];
+  if (r.status && r.status !== "OK") notes.push("<b>Donor asked not to be solicited.</b> Do not call, email or mail an ask.");
+  if (/Updated card/.test(r.lastContact || "") && r.monthly === "Card failed") notes.push("Contact log says the card was updated but it still shows failed. Check the payment system first.");
+  if (r.monthly === "Card failed" && r.daysSince <= 30) notes.push("Charged in the last 30 days. Confirm the failure is current before reaching out.");
+  return `<tr class="det"><td colspan="${cols}"><div class="ox-det">
+    <div><h3>Giving</h3>${dl([["Since 2024", money(r.lifetime)], ["Largest gift", money(r.largest)], ["Gifts", r.gifts], ["First gift", fmtD(r.first)], ["Last gift", `${fmtD(r.last)} · ${money(r.lastAmt)}`], ["Days since", num(r.daysSince)],
+      ["FY" + (Number(FY.p.slice(2)) - 1), money(r.fyPrev2)], [FY.p, money(r.fyPrev)], [FY.c, money(r.fyCur)]])}</div>
+    <div><h3>Pattern</h3>${dl([["Typical gap", r.cadence ? r.cadence + " days" : "one gift"], ["Usually gives", esc(r.months)], ["Next expected", r.next ? fmtD(r.next) : "—"], ["Monthly", esc(r.monthly ? `${r.monthly}${r.monthlyAmt ? " · " + money(r.monthlyAmt) : ""}` : "—")],
+      ["Society FY26", esc(r.society || "—")], ["Food drive", r.lbs ? num(r.lbs) + " lb" : "—"], ["Top appeals", esc(r.appeals)]])}</div>
+    <div><h3>Relationship</h3>${dl([["Last contact", r.lastContactDate ? `${fmtD(r.lastContactDate)} · ${esc(r.lastContact)}` : "none logged"], ["Events", esc(r.events || "—")], ["Volunteer hrs (12 mo)", num(r.vol)],
+      ["Phone on file", esc(r.phone)], ["Email on file", esc(r.email)], ["Owner", esc(r.owner || "unassigned")], ["Type · ZIP", `${esc(r.type)} · ${esc(r.zip)}`]])}</div>
+    <div class="ox-talk">${notes.map(n => `<p style="margin:0 0 6px">${n}</p>`).join("")}${talk} Look up the name and contact details in Raiser's Edge by ID.</div>
+  </div></td></tr>`;
+}
+
+// ---------- Outreach tab ----------
+function outreach(){
+  const el = $("#v-outreach"); if (!D) return missing(el); tipInit();
+  const L = D.lists, all = [...L.call, ...L.email, ...L.major];
+  const ok = a => a.filter(r => r.status === "OK"), dnc = all.filter(r => r.status !== "OK");
+  const sum = a => a.reduce((s, r) => s + (r.lifetime || 0), 0);
+  const views = {
+    call:  {label: "Call · $10K–$50K", rows: L.call},
+    email: {label: "Email · under $10K", rows: L.email},
+    major: {label: "Over $50K", rows: L.major},
+    card:  {label: "Failed cards", rows: D.cardFailed},
+    dnc:   {label: "Do not contact", rows: dnc},
+    held:  {label: "Held back", rows: D.excluded}};
+  const kpi = (key, lab, n, small) => `<button class="card ox-kpi ${S.list === key ? "on" : ""}" data-l="${key}"><div class="lab">${esc(lab)}</div><div class="big">${num(n)}</div><small>${small}</small></button>`;
+
+  // route mix (OK donors only) and score bands for the email list
+  const routeCount = {}; ok(all).forEach(r => { routeCount[r.route] = (routeCount[r.route] || 0) + 1; });
+  const routeRows = Object.entries(routeCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({label: k, v, tip: `${esc(k)}<br><b>${v}</b> donors this week`}));
+  const bandRows = ["High", "Medium", "Low"].map(b => { const rs = ok(L.email).filter(r => r.band === b); return {label: b + " score", v: rs.length, tip: `${b} behavior score<br><b>${rs.length}</b> donors · ${money(sum(rs))} since 2024`}; });
+  const timingRows = [["Due/overdue", "Due or overdue"], ["Due soon", "Due in 2 weeks"], ["Card failed - recover", "Card failed"]].map(([k, lab]) => { const n = ok(all).filter(r => r.timing === k).length; return {label: lab, v: n}; });
+
+  const V = views[S.list];
+  let rows = V.rows;
+  if (S.q) rows = rows.filter(r => r.id.toLowerCase().includes(S.q.toLowerCase()));
+  if (S.band !== "All" && !["held"].includes(S.list)) rows = rows.filter(r => r.band === S.band);
+
+  el.innerHTML = `
+  <div class="dh"><div><h1 class="serif">Monday outreach<em>week of ${fmtD(D.meta.week)}</em></h1>
+    <div class="date mute">Donor IDs and totals only · built ${esc(D.meta.built)}</div></div></div>
+  <div class="kpis">
+    ${kpi("call", "Call · $10K–$50K", ok(L.call).length, `${money(sum(ok(L.call)))} given since 2024`)}
+    ${kpi("email", "Email · under $10K", ok(L.email).length, `${money(sum(ok(L.email)))} given since 2024`)}
+    ${kpi("major", "Over $50K · to assigned officer", ok(L.major).length, `${money(sum(ok(L.major)))} given since 2024`)}
+    ${kpi("dnc", "Do not contact", dnc.length, "kept on the lists, flagged, never routed")}
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Where this week's outreach goes</h2><p class="sub">Donors OK to contact, by how to reach them</p>${bars(routeRows)}</div>
+    <div class="card"><h2>Timing and score</h2><p class="sub">Who is due now, and how the email list scores</p>${bars(timingRows, {ink: true})}<div style="height:8px"></div>${bars(bandRows)}</div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="ox-seg" role="tablist">${Object.entries(views).map(([k, v]) => `<button role="tab" aria-selected="${S.list === k}" class="${S.list === k ? "on" : ""}" data-l="${k}">${esc(v.label)}<b>${v.rows.length}</b></button>`).join("")}</div>
+    <div class="ox-tools">
+      <input id="oxQ" type="search" placeholder="Find a donor ID" value="${esc(S.q)}" aria-label="Find a donor ID">
+      ${S.list !== "held" ? `<select id="oxBand" aria-label="Score">${["All", "High", "Medium", "Low"].map(b => `<option ${S.band === b ? "selected" : ""}>${b}</option>`).join("")}</select>` : ""}
+      <span class="mute">${rows.length} shown · click a row for the full profile</span>
+    </div>
+    ${S.list === "card" ? cardIntro() : ""}
+    <div class="scroll">${table(rows)}</div>
+    ${rows.length > S.shown ? `<button class="copy ox-more" id="oxMore">Show ${Math.min(PAGE, rows.length - S.shown)} more of ${rows.length - S.shown}</button>` : ""}
+    <p class="ox-note">${esc(D.meta.rules)} ${esc(D.meta.score)}</p>
+  </div>`;
+
+  el.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { S.list = b.dataset.l; S.shown = PAGE; S.open = null; outreach(); });
+  const q = $("#oxQ"); q.oninput = () => { S.q = q.value; S.shown = PAGE; const pos = q.selectionStart; outreach(); const n = $("#oxQ"); n.focus(); n.setSelectionRange(pos, pos); };
+  const bd = $("#oxBand"); if (bd) bd.onchange = () => { S.band = bd.value; S.shown = PAGE; outreach(); };
+  const more = $("#oxMore"); if (more) more.onclick = () => { S.shown += PAGE; outreach(); };
+  el.querySelectorAll("tr.r").forEach(tr => {
+    const go = () => { S.open = S.open === tr.dataset.id ? null : tr.dataset.id; outreach(); const t = el.querySelector(`tr.r[data-id="${tr.dataset.id}"]`); if (t) t.focus(); };
+    tr.onclick = go; tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+  });
+}
+
+function cardIntro(){
+  return `<div class="fu" style="margin:6px 0 12px"><div class="lab">Failed monthly card · call script</div>
+  <p class="ox-script">"Hi, this is [name] from Montgomery County Food Bank. Thank you for being a monthly donor. Your $[amount] monthly gift didn't go through, usually just an expired card. Would you like to update it now, or should I send you a secure link?"</p>
+  <p class="ox-note" style="margin-top:6px">Send a secure link rather than taking card numbers by phone unless your payment process allows it. No phone on file means email. Docket's own rule sends failed cards to Lisa by email.</p></div>`;
+}
+
+function table(rows){
+  const shown = rows.slice(0, S.shown);
+  const tr = (r, cells, cols) => `<tr class="r ${r.status && r.status !== "OK" ? "dnc" : ""}" tabindex="0" data-id="${esc(r.id)}" aria-expanded="${S.open === r.id}">${cells}</tr>${S.open === r.id ? detail(r, cols) : ""}`;
+  if (S.list === "held") {
+    return `<table class="ox-t"><thead><tr><th>ID</th><th class="n">Since 2024</th><th>Why held back this week</th></tr></thead><tbody>${
+      shown.map(r => `<tr><td class="ox-id">${esc(r.id)}</td><td class="n">${money(r.lifetime)}</td><td>${esc(r.reason)}</td></tr>`).join("")}</tbody></table>`;
+  }
+  if (S.list === "card") {
+    return `<table class="ox-t"><thead><tr><th>ID</th><th class="n">Monthly</th><th class="n">Yearly at risk</th><th>Last gift</th><th class="n">Days since</th><th>Reach by</th><th>Last contact</th><th>Status</th></tr></thead><tbody>${
+      shown.map(r => tr(r, `<td class="ox-id">${esc(r.id)}</td><td class="n">${money(r.monthlyAmt)}</td><td class="n">${money(r.monthlyAmt * 12)}</td><td>${fmtD(r.last)}</td><td class="n">${num(r.daysSince)}</td>
+        <td>${r.status !== "OK" ? pill("DO NOT CONTACT", "red") : r.phone === "yes" ? pill("Call", "dark") : r.email === "yes" ? pill("Email") : pill("Mail")}</td>
+        <td>${esc(r.lastContact || "—")}</td><td>${/Updated card/.test(r.lastContact || "") ? pill("Check first", "amber") : r.daysSince <= 30 ? pill("Verify, recently charged", "amber") : pill("Failed", "red")}</td>`, 8)).join("")}</tbody></table>`;
+  }
+  const showList = S.list === "dnc";
+  const cols = showList ? 11 : 10;
+  return `<table class="ox-t"><thead><tr><th>ID</th><th>Status</th>${showList ? "<th>List</th>" : ""}<th>Type</th><th class="n">Since 2024</th><th class="n">${FY.p}</th><th class="n">${FY.c}</th><th>Last gift</th><th>Score</th><th>Timing</th><th>Route</th></tr></thead><tbody>${
+    shown.map(r => tr(r, `<td class="ox-id">${esc(r.id)}</td><td>${statusPill(r)}</td>${showList ? `<td>${esc({call: "Call", email: "Email", major: "Over $50K"}[r.list])}</td>` : ""}<td>${esc(r.type)}</td>
+      <td class="n">${money(r.lifetime)}</td><td class="n">${money(r.fyPrev)}</td><td class="n">${money(r.fyCur)}</td><td>${fmtD(r.last)}</td><td>${score(r.score)}</td><td>${timingPill(r.timing)}</td><td>${esc(r.route)}</td>`, cols)).join("")}</tbody></table>`;
+}
+
+return {outreach};
+})();
+</script>
+<!-- OUTREACH-SCRIPT:END -->
 <script>
 {
 const DATA = /*__DATA__*/null;
@@ -516,13 +728,13 @@ function whoBar(){
   $("#who [data-brief]").onclick = () => splash(true);
 }
 function route(){
-  const t = ["today", "dashboard", "weekly"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "today";
-  ["today", "dashboard", "weekly"].forEach(v => { $("#v-" + v).hidden = v !== t; });
+  const t = ["today", "dashboard", "weekly", "outreach"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "today";
+  ["today", "dashboard", "weekly", "outreach"].forEach(v => { $("#v-" + v).hidden = v !== t; });
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.t === t));
   document.body.classList.toggle("today", t === "today");
   $("#who").style.visibility = t === "today" ? "visible" : "hidden";
   closeDr();
-  ({today, dashboard, weekly})[t]();
+  ({today, dashboard, weekly, outreach: () => window.OX.outreach()})[t]();
   window.scrollTo(0, 0);
 }
 $("#foot").textContent = "Donor Compass reads Raiser's Edge exports by donor ID. Look names up in Raiser's Edge; nothing here is sent or written back. "
