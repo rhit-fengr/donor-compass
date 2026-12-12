@@ -64,7 +64,11 @@ body.today .btn.ghost{background:none;color:var(--ink)}
 body.today .btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
 body.today .cards{gap:0;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
 body.today .dc{background:var(--cream);border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:18px 0 20px;min-height:0;gap:8px;overflow:hidden}
-body.today .dc:hover{transform:none;box-shadow:none;background:#fff}
+body.today .dc:hover{transform:none;box-shadow:none;filter:brightness(.96)}
+body.today .dc:nth-of-type(4n+1){background:#fffef4}
+body.today .dc:nth-of-type(4n+2){background:#e8ebc3}
+body.today .dc:nth-of-type(4n+3){background:#f6d9d3}
+body.today .dc:nth-of-type(4n){background:#e4e2c8}
 body.today .dc .tp,body.today .dc .id,body.today .dc .why,body.today .dc .ft{padding:0 18px}
 body.today .dc .tp{flex-direction:row-reverse;margin-top:4px}
 body.today .dc .t{background:none;padding:0;border-radius:0;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
@@ -74,7 +78,7 @@ body.today .dc .id{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:
 body.today .dc .why{font-size:13.5px;line-height:1.5}
 body.today .dc .ft{margin-top:12px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
 body.today .dc .dot{display:none}
-body.today .lunch{grid-column:1/-1;font-size:10.5px;margin:0;padding:14px 18px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);justify-content:center;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--ink);background:var(--cream)}
+body.today .lunch{grid-column:1/-1;font-size:10.5px;margin:0;padding:14px 18px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);justify-content:center;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--ink);background:var(--olive);font-weight:600}
 body.today .lunch::before,body.today .lunch::after{display:none}
 body.today .debriefs{margin-top:56px}
 .who select{appearance:none;-webkit-appearance:none;width:auto;min-height:40px;border:0;border-radius:999px;padding:8px 38px 8px 16px;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center;color:#fff;font:600 13.5px/1.2 "Albert Sans",sans-serif;cursor:pointer}
