@@ -22,10 +22,10 @@ Keep main demo-ready; use short-lived feature branches and pull requests. Coordi
 ## Submission
 Deadline: **3:30 PM Central, December 12, 2026**. Public repository, README, and an approximately 90-second demo video (maximum two minutes). Update this README with the final team members, actual implementation, setup steps, real vs. simulated features, and next steps before submission.
 
-## Implementation: Docket (`docket/`)
+## Implementation: Donor Compass (`docket/`)
 A second brain for the development team that sits beside Raiser's Edge. One HTML page with three tabs:
 
-- **Today:** a timed list of the top 10 contacts for one person (Scott's are phone calls). Each opens a donor profile with giving and contact history, call context, a suggested ask and talking points.
+- **Today:** opens with a good-morning briefing and the top 3 priorities. Then the day's 10 contacts appear as cards in 30-minute slots (Scott's are phone calls). Each card opens a profile with a written introduction, giving and contact history, a suggested ask, a tour-invite email (Calendly link) and a post-call debrief form.
 - **Dashboard:** follow-ups waiting, giving compared with last year, team calls and cards, and which touches lead to gifts.
 - **Weekly report:** the week's gifts, the thank-yous still owed and who sends each, and a copy-as-email summary.
 
@@ -40,6 +40,7 @@ open docket/docket.html
 
 **What's simulated:**
 - `docket/sample_mailchimp_INVENTED.csv`, which stands in for email opens.
+- `docket/sample_demographics_INVENTED.csv`, which holds random age bands and genders.
 - The contact-log role-to-person mapping, which needs confirming with staff.
 
 **What's public:** `docket/zip_area_tier.csv` holds Census median income by ZIP, an area signal, not an individual one.

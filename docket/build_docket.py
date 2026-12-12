@@ -93,6 +93,10 @@ def build(today):
         for r in load(mc):
             email[r["constituent_id"]].append(r)
     con = {c["constituent_id"]: c for c in cons}
+    demo = {}
+    dp = os.path.join(HERE, "sample_demographics_INVENTED.csv")
+    if os.path.exists(dp):
+        demo = {r["constituent_id"]: r for r in load(dp)}
 
     by_donor = defaultdict(list)
     for g in gifts:
@@ -242,8 +246,15 @@ def build(today):
         else:
             owner = "Lisa"
 
+        dm = demo.get(cid, {})
+        age_band, gender = dm.get("age_band", ""), dm.get("gender", "")
+        age_lo = int(age_band.split("-")[0]) if age_band else None
         if "Card failed" in flags:
             channel = "Email" if c["has_email"] == "yes" else "Card"
+        elif age_lo is not None and age_lo >= 65 and c["has_phone"] == "yes" and capacity >= 250:
+            channel = "Phone"
+        elif age_lo is not None and age_lo < 45 and c["has_email"] == "yes" and owner != "Scott":
+            channel = "Email"
         elif c["has_phone"] == "yes" and (owner == "Scott" or capacity >= 1000 or flags[0] in ("Year-end pledge", "Asked for a tour")):
             channel = "Phone"
         elif c["has_email"] == "yes" and capacity >= 250:
@@ -252,6 +263,8 @@ def build(today):
             channel = "Card"
 
         last_touch = tl[-1] if tl else None
+        age_note = ("Age " + age_band + ": by the team's rule of thumb, older donors prefer a call. " if age_lo and age_lo >= 65
+                    else "Age " + age_band + ": by the team's rule of thumb, younger donors prefer email. " if age_lo and age_lo < 45 else "")
         last3 = [t["contact_type"] for t in tl[-3:]]
         if last_touch and last_touch["contact_type"] == "Phone call" and (today - last_touch["_date"]).days <= 90:
             variety = f"Last touch was a phone call {ago((today - last_touch['_date']).days)}. Keep this one short, or switch to a note."
@@ -261,6 +274,7 @@ def build(today):
             variety = "No one on the team has contacted them yet. This is the first personal touch."
         else:
             variety = f"Recent touches: {', '.join(x.lower() for x in last3)}."
+        variety = age_note + variety
 
         ask, ask_note = None, ""
         if flags[0] == "Card failed":
@@ -308,6 +322,7 @@ def build(today):
 
         rows.append({
             "id": cid, "type": c["constituent_type"], "zip": c["zip"], "area_tier": area_tier,
+            "age_band": age_band, "gender": gender, "tours_n": len(tours),
             "area_income": int(area["median_household_income"]) if area else None,
             "owner": owner, "rm": c["assigned_to"] or "Unassigned", "dns": dns, "recent_convo": bool(recent_convo),
             "has_phone": c["has_phone"] == "yes", "has_email": c["has_email"] == "yes",
@@ -457,6 +472,12 @@ def build(today):
     return agenda, pool, dash, weeks, data_through
 
 
+def logo_uri():
+    import base64
+    p = os.path.join(HERE, "mcfb_logo_white.png")
+    return "data:image/png;base64," + base64.b64encode(open(p, "rb").read()).decode() if os.path.exists(p) else ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=dt.date.today().isoformat())
@@ -465,7 +486,9 @@ def main():
     agenda, pool, dash, weeks, through = build(today)
     meta = {"date": today.isoformat(), "date_long": today.strftime("%A, %B %-d"), "people": PEOPLE, "pool": pool,
             "proof": PROOF, "data_through": through, "role_map": ROLE_TO_PERSON,
-            "has_email_sample": os.path.exists(os.path.join(HERE, "sample_mailchimp_INVENTED.csv"))}
+            "has_email_sample": os.path.exists(os.path.join(HERE, "sample_mailchimp_INVENTED.csv")),
+            "has_demo_sample": os.path.exists(os.path.join(HERE, "sample_demographics_INVENTED.csv")),
+            "logo": logo_uri()}
     with open(os.path.join(HERE, "template.html")) as f:
         page = f.read()
     blob = json.dumps({"meta": meta, "agenda": agenda, "dash": dash, "weeks": weeks}).replace("</", "<\\/")
