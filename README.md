@@ -59,10 +59,10 @@ The Donor Relations Coordinator (or a Development staff member designated by the
 
 ## Team
 
-- [Steven Feng / @rhit-fengr](https://github.com/rhit-fengr) — repository setup and demo handoff.
-- [@studiovessel](https://github.com/studiovessel) — Docket workflow and Donor Compass interface.
-- [@mmia1001](https://github.com/mmia1001) — staff-approved outreach prototype, integrated in [PR #2](https://github.com/rhit-fengr/donor-compass/pull/2).
-- [@nevaelif07](https://github.com/nevaelif07) — contributed UI and data improvements.
-- [@mfpotrik](https://github.com/mfpotrik) — spoke with food bank staff to identify and confirm their practical workflow needs.
+- [Vessel/ @studiovessel](https://github.com/studiovessel) — Docket workflow and Donor Compass interface.
+- Mohammad Mia — staff-approved outreach prototype, integrated in [PR #2](https://github.com/rhit-fengr/donor-compass/pull/2).
+- [Nevael/ @nevaelif07](https://github.com/nevaelif07) — contributed UI and data improvements.
+- [Fahaad Potrik/ @mfpotrik](https://github.com/mfpotrik) — spoke with food bank staff to identify and confirm their practical workflow needs.
+- [Ruixin Feng/ @rhit-fengr](https://github.com/rhit-fengr) — repository setup and demo handoff, merge repositories.
 
 [Project guide](PROJECT_GUIDE.md) · [Implementation notes](docket/README.md) · [Judging](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/JUDGING.md) · [Submission instructions](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/SUBMITTING.md)
