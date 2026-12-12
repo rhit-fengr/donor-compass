@@ -1,0 +1,2197 @@
+constituent_id,campaign,sent_date,opened,clicked
+C104206,Holiday email 1,2026-11-18,no,no
+C104206,Giving Tuesday,2026-12-01,yes,yes
+C104206,Holiday email 2,2026-12-08,yes,no
+C104213,Holiday email 1,2026-11-18,no,no
+C104213,Giving Tuesday,2026-12-01,no,no
+C104213,Holiday email 2,2026-12-08,no,no
+C104214,Holiday email 1,2026-11-18,yes,no
+C104214,Giving Tuesday,2026-12-01,yes,no
+C104214,Holiday email 2,2026-12-08,yes,no
+C104220,Holiday email 1,2026-11-18,no,no
+C104220,Giving Tuesday,2026-12-01,no,no
+C104220,Holiday email 2,2026-12-08,yes,no
+C104222,Holiday email 1,2026-11-18,yes,no
+C104222,Giving Tuesday,2026-12-01,no,no
+C104222,Holiday email 2,2026-12-08,no,no
+C104226,Holiday email 1,2026-11-18,yes,yes
+C104226,Giving Tuesday,2026-12-01,no,no
+C104226,Holiday email 2,2026-12-08,yes,no
+C104238,Holiday email 1,2026-11-18,no,no
+C104238,Giving Tuesday,2026-12-01,yes,no
+C104238,Holiday email 2,2026-12-08,no,no
+C104243,Holiday email 1,2026-11-18,yes,no
+C104243,Giving Tuesday,2026-12-01,no,no
+C104243,Holiday email 2,2026-12-08,no,no
+C104247,Holiday email 1,2026-11-18,no,no
+C104247,Giving Tuesday,2026-12-01,no,no
+C104247,Holiday email 2,2026-12-08,no,no
+C104250,Holiday email 1,2026-11-18,yes,no
+C104250,Giving Tuesday,2026-12-01,yes,no
+C104250,Holiday email 2,2026-12-08,no,no
+C104260,Holiday email 1,2026-11-18,no,no
+C104260,Giving Tuesday,2026-12-01,no,no
+C104260,Holiday email 2,2026-12-08,yes,no
+C104261,Holiday email 1,2026-11-18,no,no
+C104261,Giving Tuesday,2026-12-01,yes,yes
+C104261,Holiday email 2,2026-12-08,no,no
+C104262,Holiday email 1,2026-11-18,no,no
+C104262,Giving Tuesday,2026-12-01,no,no
+C104262,Holiday email 2,2026-12-08,yes,yes
+C104264,Holiday email 1,2026-11-18,no,no
+C104264,Giving Tuesday,2026-12-01,no,no
+C104264,Holiday email 2,2026-12-08,no,no
+C104268,Holiday email 1,2026-11-18,yes,yes
+C104268,Giving Tuesday,2026-12-01,yes,no
+C104268,Holiday email 2,2026-12-08,yes,no
+C104269,Holiday email 1,2026-11-18,no,no
+C104269,Giving Tuesday,2026-12-01,no,no
+C104269,Holiday email 2,2026-12-08,no,no
+C104274,Holiday email 1,2026-11-18,no,no
+C104274,Giving Tuesday,2026-12-01,no,no
+C104274,Holiday email 2,2026-12-08,no,no
+C104275,Holiday email 1,2026-11-18,no,no
+C104275,Giving Tuesday,2026-12-01,no,no
+C104275,Holiday email 2,2026-12-08,no,no
+C104285,Holiday email 1,2026-11-18,no,no
+C104285,Giving Tuesday,2026-12-01,no,no
+C104285,Holiday email 2,2026-12-08,no,no
+C104294,Holiday email 1,2026-11-18,no,no
+C104294,Giving Tuesday,2026-12-01,no,no
+C104294,Holiday email 2,2026-12-08,yes,no
+C104299,Holiday email 1,2026-11-18,yes,no
+C104299,Giving Tuesday,2026-12-01,no,no
+C104299,Holiday email 2,2026-12-08,no,no
+C104301,Holiday email 1,2026-11-18,yes,no
+C104301,Giving Tuesday,2026-12-01,yes,yes
+C104301,Holiday email 2,2026-12-08,no,no
+C104308,Holiday email 1,2026-11-18,yes,no
+C104308,Giving Tuesday,2026-12-01,yes,no
+C104308,Holiday email 2,2026-12-08,yes,yes
+C104311,Holiday email 1,2026-11-18,yes,yes
+C104311,Giving Tuesday,2026-12-01,yes,yes
+C104311,Holiday email 2,2026-12-08,no,no
+C104326,Holiday email 1,2026-11-18,no,no
+C104326,Giving Tuesday,2026-12-01,no,no
+C104326,Holiday email 2,2026-12-08,yes,no
+C104328,Holiday email 1,2026-11-18,yes,no
+C104328,Giving Tuesday,2026-12-01,yes,no
+C104328,Holiday email 2,2026-12-08,no,no
+C104332,Holiday email 1,2026-11-18,yes,no
+C104332,Giving Tuesday,2026-12-01,no,no
+C104332,Holiday email 2,2026-12-08,no,no
+C104333,Holiday email 1,2026-11-18,no,no
+C104333,Giving Tuesday,2026-12-01,yes,no
+C104333,Holiday email 2,2026-12-08,no,no
+C104341,Holiday email 1,2026-11-18,yes,no
+C104341,Giving Tuesday,2026-12-01,no,no
+C104341,Holiday email 2,2026-12-08,yes,no
+C104346,Holiday email 1,2026-11-18,no,no
+C104346,Giving Tuesday,2026-12-01,yes,no
+C104346,Holiday email 2,2026-12-08,no,no
+C104352,Holiday email 1,2026-11-18,no,no
+C104352,Giving Tuesday,2026-12-01,no,no
+C104352,Holiday email 2,2026-12-08,yes,no
+C104357,Holiday email 1,2026-11-18,yes,no
+C104357,Giving Tuesday,2026-12-01,no,no
+C104357,Holiday email 2,2026-12-08,yes,no
+C104362,Holiday email 1,2026-11-18,no,no
+C104362,Giving Tuesday,2026-12-01,no,no
+C104362,Holiday email 2,2026-12-08,no,no
+C104369,Holiday email 1,2026-11-18,no,no
+C104369,Giving Tuesday,2026-12-01,no,no
+C104369,Holiday email 2,2026-12-08,no,no
+C104373,Holiday email 1,2026-11-18,no,no
+C104373,Giving Tuesday,2026-12-01,no,no
+C104373,Holiday email 2,2026-12-08,no,no
+C104380,Holiday email 1,2026-11-18,yes,no
+C104380,Giving Tuesday,2026-12-01,no,no
+C104380,Holiday email 2,2026-12-08,no,no
+C104386,Holiday email 1,2026-11-18,no,no
+C104386,Giving Tuesday,2026-12-01,no,no
+C104386,Holiday email 2,2026-12-08,yes,no
+C104392,Holiday email 1,2026-11-18,yes,no
+C104392,Giving Tuesday,2026-12-01,no,no
+C104392,Holiday email 2,2026-12-08,no,no
+C104401,Holiday email 1,2026-11-18,yes,no
+C104401,Giving Tuesday,2026-12-01,no,no
+C104401,Holiday email 2,2026-12-08,no,no
+C104405,Holiday email 1,2026-11-18,no,no
+C104405,Giving Tuesday,2026-12-01,no,no
+C104405,Holiday email 2,2026-12-08,no,no
+C104410,Holiday email 1,2026-11-18,yes,no
+C104410,Giving Tuesday,2026-12-01,yes,yes
+C104410,Holiday email 2,2026-12-08,no,no
+C104413,Holiday email 1,2026-11-18,yes,no
+C104413,Giving Tuesday,2026-12-01,no,no
+C104413,Holiday email 2,2026-12-08,no,no
+C104417,Holiday email 1,2026-11-18,no,no
+C104417,Giving Tuesday,2026-12-01,yes,yes
+C104417,Holiday email 2,2026-12-08,yes,no
+C104423,Holiday email 1,2026-11-18,yes,no
+C104423,Giving Tuesday,2026-12-01,yes,no
+C104423,Holiday email 2,2026-12-08,yes,no
+C104430,Holiday email 1,2026-11-18,no,no
+C104430,Giving Tuesday,2026-12-01,no,no
+C104430,Holiday email 2,2026-12-08,no,no
+C104435,Holiday email 1,2026-11-18,no,no
+C104435,Giving Tuesday,2026-12-01,no,no
+C104435,Holiday email 2,2026-12-08,no,no
+C104442,Holiday email 1,2026-11-18,no,no
+C104442,Giving Tuesday,2026-12-01,yes,no
+C104442,Holiday email 2,2026-12-08,no,no
+C104445,Holiday email 1,2026-11-18,no,no
+C104445,Giving Tuesday,2026-12-01,no,no
+C104445,Holiday email 2,2026-12-08,no,no
+C104450,Holiday email 1,2026-11-18,no,no
+C104450,Giving Tuesday,2026-12-01,yes,yes
+C104450,Holiday email 2,2026-12-08,yes,no
+C104455,Holiday email 1,2026-11-18,yes,no
+C104455,Giving Tuesday,2026-12-01,yes,yes
+C104455,Holiday email 2,2026-12-08,no,no
+C104462,Holiday email 1,2026-11-18,yes,yes
+C104462,Giving Tuesday,2026-12-01,no,no
+C104462,Holiday email 2,2026-12-08,no,no
+C104464,Holiday email 1,2026-11-18,yes,yes
+C104464,Giving Tuesday,2026-12-01,no,no
+C104464,Holiday email 2,2026-12-08,no,no
+C104471,Holiday email 1,2026-11-18,no,no
+C104471,Giving Tuesday,2026-12-01,no,no
+C104471,Holiday email 2,2026-12-08,yes,no
+C104483,Holiday email 1,2026-11-18,yes,no
+C104483,Giving Tuesday,2026-12-01,no,no
+C104483,Holiday email 2,2026-12-08,no,no
+C104487,Holiday email 1,2026-11-18,no,no
+C104487,Giving Tuesday,2026-12-01,no,no
+C104487,Holiday email 2,2026-12-08,yes,no
+C104489,Holiday email 1,2026-11-18,no,no
+C104489,Giving Tuesday,2026-12-01,no,no
+C104489,Holiday email 2,2026-12-08,no,no
+C104501,Holiday email 1,2026-11-18,yes,no
+C104501,Giving Tuesday,2026-12-01,no,no
+C104501,Holiday email 2,2026-12-08,no,no
+C104504,Holiday email 1,2026-11-18,yes,no
+C104504,Giving Tuesday,2026-12-01,yes,yes
+C104504,Holiday email 2,2026-12-08,no,no
+C104508,Holiday email 1,2026-11-18,yes,no
+C104508,Giving Tuesday,2026-12-01,no,no
+C104508,Holiday email 2,2026-12-08,yes,yes
+C104517,Holiday email 1,2026-11-18,yes,no
+C104517,Giving Tuesday,2026-12-01,no,no
+C104517,Holiday email 2,2026-12-08,yes,no
+C104518,Holiday email 1,2026-11-18,no,no
+C104518,Giving Tuesday,2026-12-01,no,no
+C104518,Holiday email 2,2026-12-08,no,no
+C104524,Holiday email 1,2026-11-18,no,no
+C104524,Giving Tuesday,2026-12-01,yes,no
+C104524,Holiday email 2,2026-12-08,no,no
+C104525,Holiday email 1,2026-11-18,no,no
+C104525,Giving Tuesday,2026-12-01,yes,no
+C104525,Holiday email 2,2026-12-08,yes,no
+C104531,Holiday email 1,2026-11-18,no,no
+C104531,Giving Tuesday,2026-12-01,no,no
+C104531,Holiday email 2,2026-12-08,yes,no
+C104536,Holiday email 1,2026-11-18,no,no
+C104536,Giving Tuesday,2026-12-01,no,no
+C104536,Holiday email 2,2026-12-08,yes,no
+C104538,Holiday email 1,2026-11-18,no,no
+C104538,Giving Tuesday,2026-12-01,yes,no
+C104538,Holiday email 2,2026-12-08,no,no
+C104550,Holiday email 1,2026-11-18,yes,yes
+C104550,Giving Tuesday,2026-12-01,no,no
+C104550,Holiday email 2,2026-12-08,yes,no
+C104556,Holiday email 1,2026-11-18,yes,no
+C104556,Giving Tuesday,2026-12-01,yes,no
+C104556,Holiday email 2,2026-12-08,no,no
+C104558,Holiday email 1,2026-11-18,no,no
+C104558,Giving Tuesday,2026-12-01,yes,no
+C104558,Holiday email 2,2026-12-08,no,no
+C104565,Holiday email 1,2026-11-18,yes,no
+C104565,Giving Tuesday,2026-12-01,no,no
+C104565,Holiday email 2,2026-12-08,no,no
+C104568,Holiday email 1,2026-11-18,yes,no
+C104568,Giving Tuesday,2026-12-01,no,no
+C104568,Holiday email 2,2026-12-08,yes,no
+C104570,Holiday email 1,2026-11-18,no,no
+C104570,Giving Tuesday,2026-12-01,yes,yes
+C104570,Holiday email 2,2026-12-08,yes,no
+C104576,Holiday email 1,2026-11-18,yes,no
+C104576,Giving Tuesday,2026-12-01,no,no
+C104576,Holiday email 2,2026-12-08,no,no
+C104581,Holiday email 1,2026-11-18,no,no
+C104581,Giving Tuesday,2026-12-01,no,no
+C104581,Holiday email 2,2026-12-08,no,no
+C104587,Holiday email 1,2026-11-18,no,no
+C104587,Giving Tuesday,2026-12-01,yes,yes
+C104587,Holiday email 2,2026-12-08,yes,no
+C104592,Holiday email 1,2026-11-18,no,no
+C104592,Giving Tuesday,2026-12-01,yes,no
+C104592,Holiday email 2,2026-12-08,no,no
+C104600,Holiday email 1,2026-11-18,yes,no
+C104600,Giving Tuesday,2026-12-01,no,no
+C104600,Holiday email 2,2026-12-08,no,no
+C104604,Holiday email 1,2026-11-18,yes,no
+C104604,Giving Tuesday,2026-12-01,yes,no
+C104604,Holiday email 2,2026-12-08,no,no
+C104611,Holiday email 1,2026-11-18,yes,yes
+C104611,Giving Tuesday,2026-12-01,yes,no
+C104611,Holiday email 2,2026-12-08,yes,no
+C104615,Holiday email 1,2026-11-18,yes,no
+C104615,Giving Tuesday,2026-12-01,yes,no
+C104615,Holiday email 2,2026-12-08,yes,no
+C104624,Holiday email 1,2026-11-18,no,no
+C104624,Giving Tuesday,2026-12-01,yes,no
+C104624,Holiday email 2,2026-12-08,no,no
+C104631,Holiday email 1,2026-11-18,no,no
+C104631,Giving Tuesday,2026-12-01,yes,yes
+C104631,Holiday email 2,2026-12-08,yes,no
+C104640,Holiday email 1,2026-11-18,yes,no
+C104640,Giving Tuesday,2026-12-01,no,no
+C104640,Holiday email 2,2026-12-08,yes,no
+C104647,Holiday email 1,2026-11-18,yes,yes
+C104647,Giving Tuesday,2026-12-01,yes,no
+C104647,Holiday email 2,2026-12-08,yes,no
+C104652,Holiday email 1,2026-11-18,no,no
+C104652,Giving Tuesday,2026-12-01,no,no
+C104652,Holiday email 2,2026-12-08,yes,no
+C104662,Holiday email 1,2026-11-18,no,no
+C104662,Giving Tuesday,2026-12-01,no,no
+C104662,Holiday email 2,2026-12-08,no,no
+C104677,Holiday email 1,2026-11-18,yes,no
+C104677,Giving Tuesday,2026-12-01,yes,no
+C104677,Holiday email 2,2026-12-08,no,no
+C104680,Holiday email 1,2026-11-18,no,no
+C104680,Giving Tuesday,2026-12-01,yes,yes
+C104680,Holiday email 2,2026-12-08,yes,no
+C104681,Holiday email 1,2026-11-18,no,no
+C104681,Giving Tuesday,2026-12-01,no,no
+C104681,Holiday email 2,2026-12-08,no,no
+C104686,Holiday email 1,2026-11-18,no,no
+C104686,Giving Tuesday,2026-12-01,yes,no
+C104686,Holiday email 2,2026-12-08,no,no
+C104688,Holiday email 1,2026-11-18,no,no
+C104688,Giving Tuesday,2026-12-01,no,no
+C104688,Holiday email 2,2026-12-08,yes,no
+C104694,Holiday email 1,2026-11-18,no,no
+C104694,Giving Tuesday,2026-12-01,no,no
+C104694,Holiday email 2,2026-12-08,no,no
+C104699,Holiday email 1,2026-11-18,no,no
+C104699,Giving Tuesday,2026-12-01,yes,no
+C104699,Holiday email 2,2026-12-08,yes,no
+C104706,Holiday email 1,2026-11-18,yes,yes
+C104706,Giving Tuesday,2026-12-01,no,no
+C104706,Holiday email 2,2026-12-08,yes,no
+C104710,Holiday email 1,2026-11-18,no,no
+C104710,Giving Tuesday,2026-12-01,yes,yes
+C104710,Holiday email 2,2026-12-08,no,no
+C104712,Holiday email 1,2026-11-18,yes,no
+C104712,Giving Tuesday,2026-12-01,no,no
+C104712,Holiday email 2,2026-12-08,no,no
+C104717,Holiday email 1,2026-11-18,no,no
+C104717,Giving Tuesday,2026-12-01,no,no
+C104717,Holiday email 2,2026-12-08,yes,no
+C104726,Holiday email 1,2026-11-18,yes,no
+C104726,Giving Tuesday,2026-12-01,yes,no
+C104726,Holiday email 2,2026-12-08,no,no
+C104732,Holiday email 1,2026-11-18,no,no
+C104732,Giving Tuesday,2026-12-01,no,no
+C104732,Holiday email 2,2026-12-08,no,no
+C104738,Holiday email 1,2026-11-18,no,no
+C104738,Giving Tuesday,2026-12-01,no,no
+C104738,Holiday email 2,2026-12-08,no,no
+C104745,Holiday email 1,2026-11-18,no,no
+C104745,Giving Tuesday,2026-12-01,yes,no
+C104745,Holiday email 2,2026-12-08,yes,no
+C104751,Holiday email 1,2026-11-18,no,no
+C104751,Giving Tuesday,2026-12-01,no,no
+C104751,Holiday email 2,2026-12-08,yes,no
+C104752,Holiday email 1,2026-11-18,yes,no
+C104752,Giving Tuesday,2026-12-01,yes,no
+C104752,Holiday email 2,2026-12-08,yes,no
+C104759,Holiday email 1,2026-11-18,yes,no
+C104759,Giving Tuesday,2026-12-01,no,no
+C104759,Holiday email 2,2026-12-08,yes,yes
+C104760,Holiday email 1,2026-11-18,yes,yes
+C104760,Giving Tuesday,2026-12-01,no,no
+C104760,Holiday email 2,2026-12-08,no,no
+C104764,Holiday email 1,2026-11-18,no,no
+C104764,Giving Tuesday,2026-12-01,yes,no
+C104764,Holiday email 2,2026-12-08,no,no
+C104771,Holiday email 1,2026-11-18,yes,yes
+C104771,Giving Tuesday,2026-12-01,yes,no
+C104771,Holiday email 2,2026-12-08,yes,no
+C104777,Holiday email 1,2026-11-18,no,no
+C104777,Giving Tuesday,2026-12-01,no,no
+C104777,Holiday email 2,2026-12-08,yes,yes
+C104778,Holiday email 1,2026-11-18,yes,no
+C104778,Giving Tuesday,2026-12-01,yes,no
+C104778,Holiday email 2,2026-12-08,yes,no
+C104790,Holiday email 1,2026-11-18,no,no
+C104790,Giving Tuesday,2026-12-01,no,no
+C104790,Holiday email 2,2026-12-08,no,no
+C104793,Holiday email 1,2026-11-18,no,no
+C104793,Giving Tuesday,2026-12-01,no,no
+C104793,Holiday email 2,2026-12-08,no,no
+C104796,Holiday email 1,2026-11-18,no,no
+C104796,Giving Tuesday,2026-12-01,yes,yes
+C104796,Holiday email 2,2026-12-08,yes,no
+C104800,Holiday email 1,2026-11-18,yes,no
+C104800,Giving Tuesday,2026-12-01,no,no
+C104800,Holiday email 2,2026-12-08,yes,no
+C104807,Holiday email 1,2026-11-18,no,no
+C104807,Giving Tuesday,2026-12-01,no,no
+C104807,Holiday email 2,2026-12-08,no,no
+C104809,Holiday email 1,2026-11-18,yes,yes
+C104809,Giving Tuesday,2026-12-01,no,no
+C104809,Holiday email 2,2026-12-08,no,no
+C104815,Holiday email 1,2026-11-18,yes,no
+C104815,Giving Tuesday,2026-12-01,no,no
+C104815,Holiday email 2,2026-12-08,yes,yes
+C104816,Holiday email 1,2026-11-18,yes,yes
+C104816,Giving Tuesday,2026-12-01,no,no
+C104816,Holiday email 2,2026-12-08,no,no
+C104818,Holiday email 1,2026-11-18,no,no
+C104818,Giving Tuesday,2026-12-01,no,no
+C104818,Holiday email 2,2026-12-08,no,no
+C104819,Holiday email 1,2026-11-18,no,no
+C104819,Giving Tuesday,2026-12-01,no,no
+C104819,Holiday email 2,2026-12-08,no,no
+C104822,Holiday email 1,2026-11-18,yes,no
+C104822,Giving Tuesday,2026-12-01,yes,yes
+C104822,Holiday email 2,2026-12-08,no,no
+C104827,Holiday email 1,2026-11-18,yes,yes
+C104827,Giving Tuesday,2026-12-01,yes,no
+C104827,Holiday email 2,2026-12-08,no,no
+C104828,Holiday email 1,2026-11-18,yes,yes
+C104828,Giving Tuesday,2026-12-01,yes,no
+C104828,Holiday email 2,2026-12-08,no,no
+C104835,Holiday email 1,2026-11-18,no,no
+C104835,Giving Tuesday,2026-12-01,no,no
+C104835,Holiday email 2,2026-12-08,no,no
+C104847,Holiday email 1,2026-11-18,no,no
+C104847,Giving Tuesday,2026-12-01,no,no
+C104847,Holiday email 2,2026-12-08,yes,no
+C104853,Holiday email 1,2026-11-18,no,no
+C104853,Giving Tuesday,2026-12-01,yes,no
+C104853,Holiday email 2,2026-12-08,yes,no
+C104855,Holiday email 1,2026-11-18,no,no
+C104855,Giving Tuesday,2026-12-01,no,no
+C104855,Holiday email 2,2026-12-08,no,no
+C104859,Holiday email 1,2026-11-18,no,no
+C104859,Giving Tuesday,2026-12-01,yes,no
+C104859,Holiday email 2,2026-12-08,no,no
+C104871,Holiday email 1,2026-11-18,no,no
+C104871,Giving Tuesday,2026-12-01,no,no
+C104871,Holiday email 2,2026-12-08,no,no
+C104875,Holiday email 1,2026-11-18,no,no
+C104875,Giving Tuesday,2026-12-01,no,no
+C104875,Holiday email 2,2026-12-08,no,no
+C104885,Holiday email 1,2026-11-18,yes,no
+C104885,Giving Tuesday,2026-12-01,no,no
+C104885,Holiday email 2,2026-12-08,no,no
+C104889,Holiday email 1,2026-11-18,no,no
+C104889,Giving Tuesday,2026-12-01,no,no
+C104889,Holiday email 2,2026-12-08,no,no
+C104894,Holiday email 1,2026-11-18,yes,no
+C104894,Giving Tuesday,2026-12-01,yes,yes
+C104894,Holiday email 2,2026-12-08,no,no
+C104895,Holiday email 1,2026-11-18,yes,no
+C104895,Giving Tuesday,2026-12-01,no,no
+C104895,Holiday email 2,2026-12-08,yes,no
+C104898,Holiday email 1,2026-11-18,no,no
+C104898,Giving Tuesday,2026-12-01,yes,no
+C104898,Holiday email 2,2026-12-08,yes,no
+C104903,Holiday email 1,2026-11-18,no,no
+C104903,Giving Tuesday,2026-12-01,no,no
+C104903,Holiday email 2,2026-12-08,yes,yes
+C104905,Holiday email 1,2026-11-18,no,no
+C104905,Giving Tuesday,2026-12-01,no,no
+C104905,Holiday email 2,2026-12-08,no,no
+C104907,Holiday email 1,2026-11-18,no,no
+C104907,Giving Tuesday,2026-12-01,yes,no
+C104907,Holiday email 2,2026-12-08,yes,no
+C104914,Holiday email 1,2026-11-18,yes,no
+C104914,Giving Tuesday,2026-12-01,yes,no
+C104914,Holiday email 2,2026-12-08,yes,no
+C104920,Holiday email 1,2026-11-18,yes,no
+C104920,Giving Tuesday,2026-12-01,yes,yes
+C104920,Holiday email 2,2026-12-08,no,no
+C104925,Holiday email 1,2026-11-18,no,no
+C104925,Giving Tuesday,2026-12-01,yes,no
+C104925,Holiday email 2,2026-12-08,no,no
+C104933,Holiday email 1,2026-11-18,no,no
+C104933,Giving Tuesday,2026-12-01,no,no
+C104933,Holiday email 2,2026-12-08,yes,yes
+C104935,Holiday email 1,2026-11-18,no,no
+C104935,Giving Tuesday,2026-12-01,no,no
+C104935,Holiday email 2,2026-12-08,yes,no
+C104942,Holiday email 1,2026-11-18,no,no
+C104942,Giving Tuesday,2026-12-01,yes,yes
+C104942,Holiday email 2,2026-12-08,yes,no
+C104947,Holiday email 1,2026-11-18,no,no
+C104947,Giving Tuesday,2026-12-01,no,no
+C104947,Holiday email 2,2026-12-08,no,no
+C104961,Holiday email 1,2026-11-18,no,no
+C104961,Giving Tuesday,2026-12-01,yes,yes
+C104961,Holiday email 2,2026-12-08,yes,yes
+C104967,Holiday email 1,2026-11-18,no,no
+C104967,Giving Tuesday,2026-12-01,yes,no
+C104967,Holiday email 2,2026-12-08,yes,no
+C104974,Holiday email 1,2026-11-18,no,no
+C104974,Giving Tuesday,2026-12-01,no,no
+C104974,Holiday email 2,2026-12-08,yes,no
+C104978,Holiday email 1,2026-11-18,yes,no
+C104978,Giving Tuesday,2026-12-01,yes,yes
+C104978,Holiday email 2,2026-12-08,yes,no
+C104984,Holiday email 1,2026-11-18,yes,no
+C104984,Giving Tuesday,2026-12-01,no,no
+C104984,Holiday email 2,2026-12-08,no,no
+C104987,Holiday email 1,2026-11-18,yes,yes
+C104987,Giving Tuesday,2026-12-01,yes,no
+C104987,Holiday email 2,2026-12-08,yes,no
+C104990,Holiday email 1,2026-11-18,yes,yes
+C104990,Giving Tuesday,2026-12-01,yes,no
+C104990,Holiday email 2,2026-12-08,yes,no
+C104995,Holiday email 1,2026-11-18,no,no
+C104995,Giving Tuesday,2026-12-01,yes,yes
+C104995,Holiday email 2,2026-12-08,yes,no
+C104996,Holiday email 1,2026-11-18,no,no
+C104996,Giving Tuesday,2026-12-01,yes,no
+C104996,Holiday email 2,2026-12-08,no,no
+C105001,Holiday email 1,2026-11-18,yes,no
+C105001,Giving Tuesday,2026-12-01,no,no
+C105001,Holiday email 2,2026-12-08,no,no
+C105008,Holiday email 1,2026-11-18,yes,no
+C105008,Giving Tuesday,2026-12-01,yes,yes
+C105008,Holiday email 2,2026-12-08,no,no
+C105010,Holiday email 1,2026-11-18,yes,no
+C105010,Giving Tuesday,2026-12-01,yes,no
+C105010,Holiday email 2,2026-12-08,yes,no
+C105013,Holiday email 1,2026-11-18,yes,no
+C105013,Giving Tuesday,2026-12-01,no,no
+C105013,Holiday email 2,2026-12-08,no,no
+C105019,Holiday email 1,2026-11-18,no,no
+C105019,Giving Tuesday,2026-12-01,no,no
+C105019,Holiday email 2,2026-12-08,no,no
+C105021,Holiday email 1,2026-11-18,yes,yes
+C105021,Giving Tuesday,2026-12-01,no,no
+C105021,Holiday email 2,2026-12-08,no,no
+C105024,Holiday email 1,2026-11-18,yes,no
+C105024,Giving Tuesday,2026-12-01,no,no
+C105024,Holiday email 2,2026-12-08,no,no
+C105026,Holiday email 1,2026-11-18,no,no
+C105026,Giving Tuesday,2026-12-01,no,no
+C105026,Holiday email 2,2026-12-08,no,no
+C105033,Holiday email 1,2026-11-18,yes,yes
+C105033,Giving Tuesday,2026-12-01,no,no
+C105033,Holiday email 2,2026-12-08,no,no
+C105038,Holiday email 1,2026-11-18,yes,no
+C105038,Giving Tuesday,2026-12-01,no,no
+C105038,Holiday email 2,2026-12-08,yes,yes
+C105045,Holiday email 1,2026-11-18,yes,no
+C105045,Giving Tuesday,2026-12-01,yes,yes
+C105045,Holiday email 2,2026-12-08,no,no
+C105046,Holiday email 1,2026-11-18,no,no
+C105046,Giving Tuesday,2026-12-01,no,no
+C105046,Holiday email 2,2026-12-08,yes,no
+C105052,Holiday email 1,2026-11-18,no,no
+C105052,Giving Tuesday,2026-12-01,no,no
+C105052,Holiday email 2,2026-12-08,yes,yes
+C105060,Holiday email 1,2026-11-18,yes,no
+C105060,Giving Tuesday,2026-12-01,yes,no
+C105060,Holiday email 2,2026-12-08,yes,no
+C105065,Holiday email 1,2026-11-18,no,no
+C105065,Giving Tuesday,2026-12-01,yes,yes
+C105065,Holiday email 2,2026-12-08,no,no
+C105068,Holiday email 1,2026-11-18,no,no
+C105068,Giving Tuesday,2026-12-01,no,no
+C105068,Holiday email 2,2026-12-08,yes,no
+C105075,Holiday email 1,2026-11-18,yes,no
+C105075,Giving Tuesday,2026-12-01,yes,yes
+C105075,Holiday email 2,2026-12-08,no,no
+C105081,Holiday email 1,2026-11-18,yes,no
+C105081,Giving Tuesday,2026-12-01,yes,no
+C105081,Holiday email 2,2026-12-08,yes,no
+C105083,Holiday email 1,2026-11-18,yes,yes
+C105083,Giving Tuesday,2026-12-01,no,no
+C105083,Holiday email 2,2026-12-08,no,no
+C105090,Holiday email 1,2026-11-18,yes,no
+C105090,Giving Tuesday,2026-12-01,no,no
+C105090,Holiday email 2,2026-12-08,no,no
+C105093,Holiday email 1,2026-11-18,no,no
+C105093,Giving Tuesday,2026-12-01,no,no
+C105093,Holiday email 2,2026-12-08,no,no
+C105097,Holiday email 1,2026-11-18,no,no
+C105097,Giving Tuesday,2026-12-01,yes,no
+C105097,Holiday email 2,2026-12-08,no,no
+C105108,Holiday email 1,2026-11-18,yes,no
+C105108,Giving Tuesday,2026-12-01,no,no
+C105108,Holiday email 2,2026-12-08,yes,no
+C105115,Holiday email 1,2026-11-18,no,no
+C105115,Giving Tuesday,2026-12-01,yes,no
+C105115,Holiday email 2,2026-12-08,yes,no
+C105117,Holiday email 1,2026-11-18,yes,no
+C105117,Giving Tuesday,2026-12-01,yes,yes
+C105117,Holiday email 2,2026-12-08,yes,no
+C105122,Holiday email 1,2026-11-18,no,no
+C105122,Giving Tuesday,2026-12-01,no,no
+C105122,Holiday email 2,2026-12-08,no,no
+C105123,Holiday email 1,2026-11-18,no,no
+C105123,Giving Tuesday,2026-12-01,no,no
+C105123,Holiday email 2,2026-12-08,no,no
+C105127,Holiday email 1,2026-11-18,no,no
+C105127,Giving Tuesday,2026-12-01,no,no
+C105127,Holiday email 2,2026-12-08,no,no
+C105131,Holiday email 1,2026-11-18,no,no
+C105131,Giving Tuesday,2026-12-01,no,no
+C105131,Holiday email 2,2026-12-08,yes,no
+C105134,Holiday email 1,2026-11-18,no,no
+C105134,Giving Tuesday,2026-12-01,yes,no
+C105134,Holiday email 2,2026-12-08,no,no
+C105141,Holiday email 1,2026-11-18,yes,yes
+C105141,Giving Tuesday,2026-12-01,no,no
+C105141,Holiday email 2,2026-12-08,no,no
+C105142,Holiday email 1,2026-11-18,yes,no
+C105142,Giving Tuesday,2026-12-01,yes,no
+C105142,Holiday email 2,2026-12-08,no,no
+C105143,Holiday email 1,2026-11-18,no,no
+C105143,Giving Tuesday,2026-12-01,yes,no
+C105143,Holiday email 2,2026-12-08,yes,no
+C105144,Holiday email 1,2026-11-18,no,no
+C105144,Giving Tuesday,2026-12-01,no,no
+C105144,Holiday email 2,2026-12-08,no,no
+C105145,Holiday email 1,2026-11-18,no,no
+C105145,Giving Tuesday,2026-12-01,no,no
+C105145,Holiday email 2,2026-12-08,no,no
+C105146,Holiday email 1,2026-11-18,no,no
+C105146,Giving Tuesday,2026-12-01,no,no
+C105146,Holiday email 2,2026-12-08,no,no
+C105150,Holiday email 1,2026-11-18,no,no
+C105150,Giving Tuesday,2026-12-01,yes,no
+C105150,Holiday email 2,2026-12-08,no,no
+C105152,Holiday email 1,2026-11-18,no,no
+C105152,Giving Tuesday,2026-12-01,yes,no
+C105152,Holiday email 2,2026-12-08,no,no
+C105155,Holiday email 1,2026-11-18,no,no
+C105155,Giving Tuesday,2026-12-01,no,no
+C105155,Holiday email 2,2026-12-08,no,no
+C105161,Holiday email 1,2026-11-18,no,no
+C105161,Giving Tuesday,2026-12-01,no,no
+C105161,Holiday email 2,2026-12-08,yes,yes
+C105163,Holiday email 1,2026-11-18,yes,no
+C105163,Giving Tuesday,2026-12-01,yes,no
+C105163,Holiday email 2,2026-12-08,yes,yes
+C105164,Holiday email 1,2026-11-18,yes,no
+C105164,Giving Tuesday,2026-12-01,no,no
+C105164,Holiday email 2,2026-12-08,no,no
+C105173,Holiday email 1,2026-11-18,no,no
+C105173,Giving Tuesday,2026-12-01,no,no
+C105173,Holiday email 2,2026-12-08,yes,no
+C105177,Holiday email 1,2026-11-18,yes,no
+C105177,Giving Tuesday,2026-12-01,no,no
+C105177,Holiday email 2,2026-12-08,no,no
+C105195,Holiday email 1,2026-11-18,no,no
+C105195,Giving Tuesday,2026-12-01,no,no
+C105195,Holiday email 2,2026-12-08,no,no
+C105200,Holiday email 1,2026-11-18,no,no
+C105200,Giving Tuesday,2026-12-01,no,no
+C105200,Holiday email 2,2026-12-08,no,no
+C105202,Holiday email 1,2026-11-18,no,no
+C105202,Giving Tuesday,2026-12-01,no,no
+C105202,Holiday email 2,2026-12-08,no,no
+C105203,Holiday email 1,2026-11-18,no,no
+C105203,Giving Tuesday,2026-12-01,no,no
+C105203,Holiday email 2,2026-12-08,yes,yes
+C105204,Holiday email 1,2026-11-18,yes,no
+C105204,Giving Tuesday,2026-12-01,no,no
+C105204,Holiday email 2,2026-12-08,yes,no
+C105207,Holiday email 1,2026-11-18,yes,no
+C105207,Giving Tuesday,2026-12-01,yes,no
+C105207,Holiday email 2,2026-12-08,yes,no
+C105214,Holiday email 1,2026-11-18,yes,no
+C105214,Giving Tuesday,2026-12-01,no,no
+C105214,Holiday email 2,2026-12-08,no,no
+C105219,Holiday email 1,2026-11-18,yes,no
+C105219,Giving Tuesday,2026-12-01,yes,no
+C105219,Holiday email 2,2026-12-08,yes,yes
+C105223,Holiday email 1,2026-11-18,yes,no
+C105223,Giving Tuesday,2026-12-01,no,no
+C105223,Holiday email 2,2026-12-08,yes,no
+C105225,Holiday email 1,2026-11-18,no,no
+C105225,Giving Tuesday,2026-12-01,no,no
+C105225,Holiday email 2,2026-12-08,no,no
+C105229,Holiday email 1,2026-11-18,yes,no
+C105229,Giving Tuesday,2026-12-01,yes,no
+C105229,Holiday email 2,2026-12-08,yes,no
+C105235,Holiday email 1,2026-11-18,no,no
+C105235,Giving Tuesday,2026-12-01,no,no
+C105235,Holiday email 2,2026-12-08,yes,no
+C105241,Holiday email 1,2026-11-18,yes,no
+C105241,Giving Tuesday,2026-12-01,no,no
+C105241,Holiday email 2,2026-12-08,no,no
+C105242,Holiday email 1,2026-11-18,no,no
+C105242,Giving Tuesday,2026-12-01,no,no
+C105242,Holiday email 2,2026-12-08,no,no
+C105249,Holiday email 1,2026-11-18,no,no
+C105249,Giving Tuesday,2026-12-01,yes,yes
+C105249,Holiday email 2,2026-12-08,no,no
+C105260,Holiday email 1,2026-11-18,no,no
+C105260,Giving Tuesday,2026-12-01,yes,no
+C105260,Holiday email 2,2026-12-08,no,no
+C105265,Holiday email 1,2026-11-18,yes,yes
+C105265,Giving Tuesday,2026-12-01,no,no
+C105265,Holiday email 2,2026-12-08,yes,no
+C105271,Holiday email 1,2026-11-18,no,no
+C105271,Giving Tuesday,2026-12-01,yes,no
+C105271,Holiday email 2,2026-12-08,no,no
+C105272,Holiday email 1,2026-11-18,no,no
+C105272,Giving Tuesday,2026-12-01,yes,yes
+C105272,Holiday email 2,2026-12-08,yes,no
+C105274,Holiday email 1,2026-11-18,yes,no
+C105274,Giving Tuesday,2026-12-01,no,no
+C105274,Holiday email 2,2026-12-08,no,no
+C105275,Holiday email 1,2026-11-18,no,no
+C105275,Giving Tuesday,2026-12-01,no,no
+C105275,Holiday email 2,2026-12-08,no,no
+C105282,Holiday email 1,2026-11-18,no,no
+C105282,Giving Tuesday,2026-12-01,no,no
+C105282,Holiday email 2,2026-12-08,no,no
+C105302,Holiday email 1,2026-11-18,no,no
+C105302,Giving Tuesday,2026-12-01,no,no
+C105302,Holiday email 2,2026-12-08,no,no
+C105309,Holiday email 1,2026-11-18,no,no
+C105309,Giving Tuesday,2026-12-01,no,no
+C105309,Holiday email 2,2026-12-08,no,no
+C105313,Holiday email 1,2026-11-18,no,no
+C105313,Giving Tuesday,2026-12-01,no,no
+C105313,Holiday email 2,2026-12-08,no,no
+C105318,Holiday email 1,2026-11-18,no,no
+C105318,Giving Tuesday,2026-12-01,no,no
+C105318,Holiday email 2,2026-12-08,no,no
+C105321,Holiday email 1,2026-11-18,no,no
+C105321,Giving Tuesday,2026-12-01,no,no
+C105321,Holiday email 2,2026-12-08,no,no
+C105328,Holiday email 1,2026-11-18,yes,no
+C105328,Giving Tuesday,2026-12-01,yes,no
+C105328,Holiday email 2,2026-12-08,no,no
+C105336,Holiday email 1,2026-11-18,no,no
+C105336,Giving Tuesday,2026-12-01,no,no
+C105336,Holiday email 2,2026-12-08,yes,no
+C105338,Holiday email 1,2026-11-18,no,no
+C105338,Giving Tuesday,2026-12-01,yes,no
+C105338,Holiday email 2,2026-12-08,no,no
+C105340,Holiday email 1,2026-11-18,no,no
+C105340,Giving Tuesday,2026-12-01,yes,no
+C105340,Holiday email 2,2026-12-08,yes,no
+C105342,Holiday email 1,2026-11-18,yes,no
+C105342,Giving Tuesday,2026-12-01,no,no
+C105342,Holiday email 2,2026-12-08,no,no
+C105345,Holiday email 1,2026-11-18,no,no
+C105345,Giving Tuesday,2026-12-01,no,no
+C105345,Holiday email 2,2026-12-08,no,no
+C105350,Holiday email 1,2026-11-18,no,no
+C105350,Giving Tuesday,2026-12-01,no,no
+C105350,Holiday email 2,2026-12-08,no,no
+C105362,Holiday email 1,2026-11-18,yes,yes
+C105362,Giving Tuesday,2026-12-01,yes,yes
+C105362,Holiday email 2,2026-12-08,no,no
+C105363,Holiday email 1,2026-11-18,yes,no
+C105363,Giving Tuesday,2026-12-01,yes,no
+C105363,Holiday email 2,2026-12-08,no,no
+C105366,Holiday email 1,2026-11-18,no,no
+C105366,Giving Tuesday,2026-12-01,yes,yes
+C105366,Holiday email 2,2026-12-08,yes,yes
+C105373,Holiday email 1,2026-11-18,yes,yes
+C105373,Giving Tuesday,2026-12-01,no,no
+C105373,Holiday email 2,2026-12-08,yes,no
+C105380,Holiday email 1,2026-11-18,yes,yes
+C105380,Giving Tuesday,2026-12-01,no,no
+C105380,Holiday email 2,2026-12-08,no,no
+C105381,Holiday email 1,2026-11-18,yes,no
+C105381,Giving Tuesday,2026-12-01,no,no
+C105381,Holiday email 2,2026-12-08,yes,no
+C105383,Holiday email 1,2026-11-18,no,no
+C105383,Giving Tuesday,2026-12-01,yes,no
+C105383,Holiday email 2,2026-12-08,no,no
+C105386,Holiday email 1,2026-11-18,no,no
+C105386,Giving Tuesday,2026-12-01,no,no
+C105386,Holiday email 2,2026-12-08,no,no
+C105387,Holiday email 1,2026-11-18,no,no
+C105387,Giving Tuesday,2026-12-01,yes,no
+C105387,Holiday email 2,2026-12-08,no,no
+C105394,Holiday email 1,2026-11-18,yes,yes
+C105394,Giving Tuesday,2026-12-01,no,no
+C105394,Holiday email 2,2026-12-08,no,no
+C105399,Holiday email 1,2026-11-18,no,no
+C105399,Giving Tuesday,2026-12-01,yes,no
+C105399,Holiday email 2,2026-12-08,yes,no
+C105400,Holiday email 1,2026-11-18,yes,no
+C105400,Giving Tuesday,2026-12-01,no,no
+C105400,Holiday email 2,2026-12-08,yes,no
+C105405,Holiday email 1,2026-11-18,no,no
+C105405,Giving Tuesday,2026-12-01,no,no
+C105405,Holiday email 2,2026-12-08,no,no
+C105411,Holiday email 1,2026-11-18,no,no
+C105411,Giving Tuesday,2026-12-01,no,no
+C105411,Holiday email 2,2026-12-08,yes,no
+C105414,Holiday email 1,2026-11-18,yes,no
+C105414,Giving Tuesday,2026-12-01,no,no
+C105414,Holiday email 2,2026-12-08,yes,no
+C105421,Holiday email 1,2026-11-18,yes,yes
+C105421,Giving Tuesday,2026-12-01,yes,no
+C105421,Holiday email 2,2026-12-08,no,no
+C105428,Holiday email 1,2026-11-18,no,no
+C105428,Giving Tuesday,2026-12-01,no,no
+C105428,Holiday email 2,2026-12-08,no,no
+C105445,Holiday email 1,2026-11-18,no,no
+C105445,Giving Tuesday,2026-12-01,no,no
+C105445,Holiday email 2,2026-12-08,no,no
+C105449,Holiday email 1,2026-11-18,no,no
+C105449,Giving Tuesday,2026-12-01,no,no
+C105449,Holiday email 2,2026-12-08,no,no
+C105450,Holiday email 1,2026-11-18,no,no
+C105450,Giving Tuesday,2026-12-01,no,no
+C105450,Holiday email 2,2026-12-08,no,no
+C105456,Holiday email 1,2026-11-18,no,no
+C105456,Giving Tuesday,2026-12-01,no,no
+C105456,Holiday email 2,2026-12-08,yes,no
+C105469,Holiday email 1,2026-11-18,no,no
+C105469,Giving Tuesday,2026-12-01,yes,no
+C105469,Holiday email 2,2026-12-08,no,no
+C105475,Holiday email 1,2026-11-18,yes,no
+C105475,Giving Tuesday,2026-12-01,no,no
+C105475,Holiday email 2,2026-12-08,no,no
+C105485,Holiday email 1,2026-11-18,no,no
+C105485,Giving Tuesday,2026-12-01,no,no
+C105485,Holiday email 2,2026-12-08,no,no
+C105488,Holiday email 1,2026-11-18,yes,no
+C105488,Giving Tuesday,2026-12-01,yes,no
+C105488,Holiday email 2,2026-12-08,no,no
+C105494,Holiday email 1,2026-11-18,no,no
+C105494,Giving Tuesday,2026-12-01,yes,yes
+C105494,Holiday email 2,2026-12-08,no,no
+C105500,Holiday email 1,2026-11-18,yes,no
+C105500,Giving Tuesday,2026-12-01,yes,yes
+C105500,Holiday email 2,2026-12-08,no,no
+C105504,Holiday email 1,2026-11-18,no,no
+C105504,Giving Tuesday,2026-12-01,no,no
+C105504,Holiday email 2,2026-12-08,no,no
+C105506,Holiday email 1,2026-11-18,yes,no
+C105506,Giving Tuesday,2026-12-01,no,no
+C105506,Holiday email 2,2026-12-08,yes,no
+C105511,Holiday email 1,2026-11-18,no,no
+C105511,Giving Tuesday,2026-12-01,yes,no
+C105511,Holiday email 2,2026-12-08,no,no
+C105518,Holiday email 1,2026-11-18,yes,no
+C105518,Giving Tuesday,2026-12-01,no,no
+C105518,Holiday email 2,2026-12-08,yes,no
+C105519,Holiday email 1,2026-11-18,yes,no
+C105519,Giving Tuesday,2026-12-01,yes,no
+C105519,Holiday email 2,2026-12-08,no,no
+C105523,Holiday email 1,2026-11-18,yes,no
+C105523,Giving Tuesday,2026-12-01,no,no
+C105523,Holiday email 2,2026-12-08,yes,no
+C105529,Holiday email 1,2026-11-18,no,no
+C105529,Giving Tuesday,2026-12-01,no,no
+C105529,Holiday email 2,2026-12-08,yes,no
+C105536,Holiday email 1,2026-11-18,no,no
+C105536,Giving Tuesday,2026-12-01,yes,yes
+C105536,Holiday email 2,2026-12-08,no,no
+C105545,Holiday email 1,2026-11-18,no,no
+C105545,Giving Tuesday,2026-12-01,yes,no
+C105545,Holiday email 2,2026-12-08,no,no
+C105551,Holiday email 1,2026-11-18,no,no
+C105551,Giving Tuesday,2026-12-01,no,no
+C105551,Holiday email 2,2026-12-08,yes,yes
+C105552,Holiday email 1,2026-11-18,no,no
+C105552,Giving Tuesday,2026-12-01,no,no
+C105552,Holiday email 2,2026-12-08,no,no
+C105556,Holiday email 1,2026-11-18,no,no
+C105556,Giving Tuesday,2026-12-01,yes,no
+C105556,Holiday email 2,2026-12-08,no,no
+C105563,Holiday email 1,2026-11-18,no,no
+C105563,Giving Tuesday,2026-12-01,yes,yes
+C105563,Holiday email 2,2026-12-08,yes,no
+C105565,Holiday email 1,2026-11-18,no,no
+C105565,Giving Tuesday,2026-12-01,no,no
+C105565,Holiday email 2,2026-12-08,yes,no
+C105566,Holiday email 1,2026-11-18,yes,no
+C105566,Giving Tuesday,2026-12-01,yes,yes
+C105566,Holiday email 2,2026-12-08,yes,yes
+C105573,Holiday email 1,2026-11-18,no,no
+C105573,Giving Tuesday,2026-12-01,no,no
+C105573,Holiday email 2,2026-12-08,no,no
+C105575,Holiday email 1,2026-11-18,no,no
+C105575,Giving Tuesday,2026-12-01,no,no
+C105575,Holiday email 2,2026-12-08,no,no
+C105576,Holiday email 1,2026-11-18,no,no
+C105576,Giving Tuesday,2026-12-01,yes,yes
+C105576,Holiday email 2,2026-12-08,no,no
+C105583,Holiday email 1,2026-11-18,no,no
+C105583,Giving Tuesday,2026-12-01,no,no
+C105583,Holiday email 2,2026-12-08,yes,no
+C105587,Holiday email 1,2026-11-18,no,no
+C105587,Giving Tuesday,2026-12-01,no,no
+C105587,Holiday email 2,2026-12-08,no,no
+C105590,Holiday email 1,2026-11-18,no,no
+C105590,Giving Tuesday,2026-12-01,no,no
+C105590,Holiday email 2,2026-12-08,yes,yes
+C105593,Holiday email 1,2026-11-18,no,no
+C105593,Giving Tuesday,2026-12-01,no,no
+C105593,Holiday email 2,2026-12-08,no,no
+C105595,Holiday email 1,2026-11-18,no,no
+C105595,Giving Tuesday,2026-12-01,no,no
+C105595,Holiday email 2,2026-12-08,yes,no
+C105598,Holiday email 1,2026-11-18,yes,no
+C105598,Giving Tuesday,2026-12-01,no,no
+C105598,Holiday email 2,2026-12-08,yes,no
+C105609,Holiday email 1,2026-11-18,no,no
+C105609,Giving Tuesday,2026-12-01,no,no
+C105609,Holiday email 2,2026-12-08,yes,yes
+C105613,Holiday email 1,2026-11-18,no,no
+C105613,Giving Tuesday,2026-12-01,yes,yes
+C105613,Holiday email 2,2026-12-08,no,no
+C105619,Holiday email 1,2026-11-18,no,no
+C105619,Giving Tuesday,2026-12-01,no,no
+C105619,Holiday email 2,2026-12-08,no,no
+C105626,Holiday email 1,2026-11-18,no,no
+C105626,Giving Tuesday,2026-12-01,yes,no
+C105626,Holiday email 2,2026-12-08,yes,yes
+C105630,Holiday email 1,2026-11-18,no,no
+C105630,Giving Tuesday,2026-12-01,no,no
+C105630,Holiday email 2,2026-12-08,yes,no
+C105634,Holiday email 1,2026-11-18,yes,yes
+C105634,Giving Tuesday,2026-12-01,yes,no
+C105634,Holiday email 2,2026-12-08,no,no
+C105635,Holiday email 1,2026-11-18,no,no
+C105635,Giving Tuesday,2026-12-01,no,no
+C105635,Holiday email 2,2026-12-08,yes,no
+C105638,Holiday email 1,2026-11-18,yes,no
+C105638,Giving Tuesday,2026-12-01,no,no
+C105638,Holiday email 2,2026-12-08,no,no
+C105645,Holiday email 1,2026-11-18,no,no
+C105645,Giving Tuesday,2026-12-01,no,no
+C105645,Holiday email 2,2026-12-08,yes,no
+C105646,Holiday email 1,2026-11-18,no,no
+C105646,Giving Tuesday,2026-12-01,no,no
+C105646,Holiday email 2,2026-12-08,no,no
+C105649,Holiday email 1,2026-11-18,yes,no
+C105649,Giving Tuesday,2026-12-01,no,no
+C105649,Holiday email 2,2026-12-08,no,no
+C105650,Holiday email 1,2026-11-18,no,no
+C105650,Giving Tuesday,2026-12-01,no,no
+C105650,Holiday email 2,2026-12-08,no,no
+C105658,Holiday email 1,2026-11-18,no,no
+C105658,Giving Tuesday,2026-12-01,yes,yes
+C105658,Holiday email 2,2026-12-08,no,no
+C105670,Holiday email 1,2026-11-18,no,no
+C105670,Giving Tuesday,2026-12-01,yes,yes
+C105670,Holiday email 2,2026-12-08,no,no
+C105672,Holiday email 1,2026-11-18,no,no
+C105672,Giving Tuesday,2026-12-01,yes,yes
+C105672,Holiday email 2,2026-12-08,yes,no
+C105673,Holiday email 1,2026-11-18,yes,no
+C105673,Giving Tuesday,2026-12-01,no,no
+C105673,Holiday email 2,2026-12-08,yes,no
+C105675,Holiday email 1,2026-11-18,no,no
+C105675,Giving Tuesday,2026-12-01,yes,no
+C105675,Holiday email 2,2026-12-08,no,no
+C105681,Holiday email 1,2026-11-18,no,no
+C105681,Giving Tuesday,2026-12-01,no,no
+C105681,Holiday email 2,2026-12-08,no,no
+C105688,Holiday email 1,2026-11-18,yes,no
+C105688,Giving Tuesday,2026-12-01,yes,no
+C105688,Holiday email 2,2026-12-08,no,no
+C105698,Holiday email 1,2026-11-18,no,no
+C105698,Giving Tuesday,2026-12-01,no,no
+C105698,Holiday email 2,2026-12-08,yes,no
+C105703,Holiday email 1,2026-11-18,yes,no
+C105703,Giving Tuesday,2026-12-01,no,no
+C105703,Holiday email 2,2026-12-08,yes,no
+C105710,Holiday email 1,2026-11-18,yes,yes
+C105710,Giving Tuesday,2026-12-01,yes,yes
+C105710,Holiday email 2,2026-12-08,yes,yes
+C105712,Holiday email 1,2026-11-18,yes,yes
+C105712,Giving Tuesday,2026-12-01,no,no
+C105712,Holiday email 2,2026-12-08,no,no
+C105719,Holiday email 1,2026-11-18,no,no
+C105719,Giving Tuesday,2026-12-01,yes,yes
+C105719,Holiday email 2,2026-12-08,yes,no
+C105725,Holiday email 1,2026-11-18,no,no
+C105725,Giving Tuesday,2026-12-01,yes,no
+C105725,Holiday email 2,2026-12-08,no,no
+C105727,Holiday email 1,2026-11-18,no,no
+C105727,Giving Tuesday,2026-12-01,yes,no
+C105727,Holiday email 2,2026-12-08,no,no
+C105737,Holiday email 1,2026-11-18,no,no
+C105737,Giving Tuesday,2026-12-01,no,no
+C105737,Holiday email 2,2026-12-08,yes,no
+C105743,Holiday email 1,2026-11-18,yes,no
+C105743,Giving Tuesday,2026-12-01,yes,yes
+C105743,Holiday email 2,2026-12-08,no,no
+C105745,Holiday email 1,2026-11-18,yes,no
+C105745,Giving Tuesday,2026-12-01,no,no
+C105745,Holiday email 2,2026-12-08,no,no
+C105747,Holiday email 1,2026-11-18,no,no
+C105747,Giving Tuesday,2026-12-01,yes,no
+C105747,Holiday email 2,2026-12-08,no,no
+C105749,Holiday email 1,2026-11-18,yes,no
+C105749,Giving Tuesday,2026-12-01,yes,no
+C105749,Holiday email 2,2026-12-08,yes,yes
+C105758,Holiday email 1,2026-11-18,yes,no
+C105758,Giving Tuesday,2026-12-01,yes,no
+C105758,Holiday email 2,2026-12-08,yes,no
+C105763,Holiday email 1,2026-11-18,yes,yes
+C105763,Giving Tuesday,2026-12-01,no,no
+C105763,Holiday email 2,2026-12-08,yes,no
+C105769,Holiday email 1,2026-11-18,yes,no
+C105769,Giving Tuesday,2026-12-01,yes,yes
+C105769,Holiday email 2,2026-12-08,no,no
+C105774,Holiday email 1,2026-11-18,yes,yes
+C105774,Giving Tuesday,2026-12-01,yes,no
+C105774,Holiday email 2,2026-12-08,no,no
+C105780,Holiday email 1,2026-11-18,yes,yes
+C105780,Giving Tuesday,2026-12-01,yes,no
+C105780,Holiday email 2,2026-12-08,no,no
+C105790,Holiday email 1,2026-11-18,yes,no
+C105790,Giving Tuesday,2026-12-01,yes,no
+C105790,Holiday email 2,2026-12-08,yes,yes
+C105792,Holiday email 1,2026-11-18,yes,no
+C105792,Giving Tuesday,2026-12-01,yes,yes
+C105792,Holiday email 2,2026-12-08,yes,no
+C105793,Holiday email 1,2026-11-18,yes,no
+C105793,Giving Tuesday,2026-12-01,no,no
+C105793,Holiday email 2,2026-12-08,yes,no
+C105798,Holiday email 1,2026-11-18,no,no
+C105798,Giving Tuesday,2026-12-01,yes,no
+C105798,Holiday email 2,2026-12-08,no,no
+C105804,Holiday email 1,2026-11-18,yes,yes
+C105804,Giving Tuesday,2026-12-01,no,no
+C105804,Holiday email 2,2026-12-08,yes,yes
+C105811,Holiday email 1,2026-11-18,yes,no
+C105811,Giving Tuesday,2026-12-01,no,no
+C105811,Holiday email 2,2026-12-08,yes,no
+C105813,Holiday email 1,2026-11-18,yes,yes
+C105813,Giving Tuesday,2026-12-01,no,no
+C105813,Holiday email 2,2026-12-08,no,no
+C105819,Holiday email 1,2026-11-18,yes,no
+C105819,Giving Tuesday,2026-12-01,yes,yes
+C105819,Holiday email 2,2026-12-08,yes,no
+C105824,Holiday email 1,2026-11-18,no,no
+C105824,Giving Tuesday,2026-12-01,no,no
+C105824,Holiday email 2,2026-12-08,no,no
+C105830,Holiday email 1,2026-11-18,no,no
+C105830,Giving Tuesday,2026-12-01,no,no
+C105830,Holiday email 2,2026-12-08,no,no
+C105841,Holiday email 1,2026-11-18,no,no
+C105841,Giving Tuesday,2026-12-01,yes,no
+C105841,Holiday email 2,2026-12-08,no,no
+C105845,Holiday email 1,2026-11-18,yes,yes
+C105845,Giving Tuesday,2026-12-01,yes,no
+C105845,Holiday email 2,2026-12-08,yes,no
+C105850,Holiday email 1,2026-11-18,yes,yes
+C105850,Giving Tuesday,2026-12-01,no,no
+C105850,Holiday email 2,2026-12-08,no,no
+C105851,Holiday email 1,2026-11-18,no,no
+C105851,Giving Tuesday,2026-12-01,no,no
+C105851,Holiday email 2,2026-12-08,yes,no
+C105855,Holiday email 1,2026-11-18,yes,yes
+C105855,Giving Tuesday,2026-12-01,yes,yes
+C105855,Holiday email 2,2026-12-08,yes,yes
+C105856,Holiday email 1,2026-11-18,no,no
+C105856,Giving Tuesday,2026-12-01,yes,no
+C105856,Holiday email 2,2026-12-08,yes,yes
+C105863,Holiday email 1,2026-11-18,yes,no
+C105863,Giving Tuesday,2026-12-01,no,no
+C105863,Holiday email 2,2026-12-08,no,no
+C105866,Holiday email 1,2026-11-18,no,no
+C105866,Giving Tuesday,2026-12-01,no,no
+C105866,Holiday email 2,2026-12-08,yes,yes
+C105867,Holiday email 1,2026-11-18,no,no
+C105867,Giving Tuesday,2026-12-01,yes,no
+C105867,Holiday email 2,2026-12-08,yes,no
+C105872,Holiday email 1,2026-11-18,no,no
+C105872,Giving Tuesday,2026-12-01,yes,no
+C105872,Holiday email 2,2026-12-08,no,no
+C105877,Holiday email 1,2026-11-18,no,no
+C105877,Giving Tuesday,2026-12-01,no,no
+C105877,Holiday email 2,2026-12-08,no,no
+C105884,Holiday email 1,2026-11-18,no,no
+C105884,Giving Tuesday,2026-12-01,yes,no
+C105884,Holiday email 2,2026-12-08,no,no
+C105888,Holiday email 1,2026-11-18,no,no
+C105888,Giving Tuesday,2026-12-01,yes,yes
+C105888,Holiday email 2,2026-12-08,yes,no
+C105891,Holiday email 1,2026-11-18,yes,no
+C105891,Giving Tuesday,2026-12-01,yes,no
+C105891,Holiday email 2,2026-12-08,yes,no
+C105902,Holiday email 1,2026-11-18,yes,no
+C105902,Giving Tuesday,2026-12-01,no,no
+C105902,Holiday email 2,2026-12-08,yes,yes
+C105920,Holiday email 1,2026-11-18,no,no
+C105920,Giving Tuesday,2026-12-01,no,no
+C105920,Holiday email 2,2026-12-08,yes,no
+C105922,Holiday email 1,2026-11-18,no,no
+C105922,Giving Tuesday,2026-12-01,yes,no
+C105922,Holiday email 2,2026-12-08,yes,yes
+C105934,Holiday email 1,2026-11-18,no,no
+C105934,Giving Tuesday,2026-12-01,no,no
+C105934,Holiday email 2,2026-12-08,yes,no
+C105937,Holiday email 1,2026-11-18,yes,no
+C105937,Giving Tuesday,2026-12-01,no,no
+C105937,Holiday email 2,2026-12-08,yes,yes
+C105942,Holiday email 1,2026-11-18,no,no
+C105942,Giving Tuesday,2026-12-01,yes,yes
+C105942,Holiday email 2,2026-12-08,no,no
+C105947,Holiday email 1,2026-11-18,yes,yes
+C105947,Giving Tuesday,2026-12-01,yes,no
+C105947,Holiday email 2,2026-12-08,yes,yes
+C105952,Holiday email 1,2026-11-18,yes,no
+C105952,Giving Tuesday,2026-12-01,yes,no
+C105952,Holiday email 2,2026-12-08,yes,no
+C105959,Holiday email 1,2026-11-18,yes,yes
+C105959,Giving Tuesday,2026-12-01,yes,no
+C105959,Holiday email 2,2026-12-08,yes,yes
+C105961,Holiday email 1,2026-11-18,yes,yes
+C105961,Giving Tuesday,2026-12-01,no,no
+C105961,Holiday email 2,2026-12-08,yes,no
+C105964,Holiday email 1,2026-11-18,no,no
+C105964,Giving Tuesday,2026-12-01,yes,no
+C105964,Holiday email 2,2026-12-08,no,no
+C105969,Holiday email 1,2026-11-18,yes,no
+C105969,Giving Tuesday,2026-12-01,no,no
+C105969,Holiday email 2,2026-12-08,no,no
+C105973,Holiday email 1,2026-11-18,yes,no
+C105973,Giving Tuesday,2026-12-01,no,no
+C105973,Holiday email 2,2026-12-08,yes,no
+C105976,Holiday email 1,2026-11-18,no,no
+C105976,Giving Tuesday,2026-12-01,no,no
+C105976,Holiday email 2,2026-12-08,no,no
+C105979,Holiday email 1,2026-11-18,yes,no
+C105979,Giving Tuesday,2026-12-01,yes,no
+C105979,Holiday email 2,2026-12-08,yes,yes
+C105981,Holiday email 1,2026-11-18,yes,no
+C105981,Giving Tuesday,2026-12-01,yes,no
+C105981,Holiday email 2,2026-12-08,no,no
+C105984,Holiday email 1,2026-11-18,yes,no
+C105984,Giving Tuesday,2026-12-01,yes,yes
+C105984,Holiday email 2,2026-12-08,no,no
+C105988,Holiday email 1,2026-11-18,yes,yes
+C105988,Giving Tuesday,2026-12-01,yes,no
+C105988,Holiday email 2,2026-12-08,no,no
+C105989,Holiday email 1,2026-11-18,no,no
+C105989,Giving Tuesday,2026-12-01,yes,yes
+C105989,Holiday email 2,2026-12-08,no,no
+C105992,Holiday email 1,2026-11-18,no,no
+C105992,Giving Tuesday,2026-12-01,no,no
+C105992,Holiday email 2,2026-12-08,yes,no
+C105993,Holiday email 1,2026-11-18,yes,yes
+C105993,Giving Tuesday,2026-12-01,no,no
+C105993,Holiday email 2,2026-12-08,yes,no
+C105995,Holiday email 1,2026-11-18,yes,no
+C105995,Giving Tuesday,2026-12-01,no,no
+C105995,Holiday email 2,2026-12-08,yes,no
+C105999,Holiday email 1,2026-11-18,yes,yes
+C105999,Giving Tuesday,2026-12-01,yes,no
+C105999,Holiday email 2,2026-12-08,yes,yes
+C106001,Holiday email 1,2026-11-18,no,no
+C106001,Giving Tuesday,2026-12-01,yes,no
+C106001,Holiday email 2,2026-12-08,no,no
+C106004,Holiday email 1,2026-11-18,yes,no
+C106004,Giving Tuesday,2026-12-01,no,no
+C106004,Holiday email 2,2026-12-08,yes,no
+C106005,Holiday email 1,2026-11-18,yes,no
+C106005,Giving Tuesday,2026-12-01,no,no
+C106005,Holiday email 2,2026-12-08,no,no
+C106009,Holiday email 1,2026-11-18,no,no
+C106009,Giving Tuesday,2026-12-01,yes,no
+C106009,Holiday email 2,2026-12-08,no,no
+C106011,Holiday email 1,2026-11-18,yes,yes
+C106011,Giving Tuesday,2026-12-01,yes,yes
+C106011,Holiday email 2,2026-12-08,yes,no
+C106014,Holiday email 1,2026-11-18,no,no
+C106014,Giving Tuesday,2026-12-01,no,no
+C106014,Holiday email 2,2026-12-08,yes,no
+C106015,Holiday email 1,2026-11-18,yes,yes
+C106015,Giving Tuesday,2026-12-01,no,no
+C106015,Holiday email 2,2026-12-08,yes,no
+C106018,Holiday email 1,2026-11-18,yes,yes
+C106018,Giving Tuesday,2026-12-01,no,no
+C106018,Holiday email 2,2026-12-08,yes,no
+C106022,Holiday email 1,2026-11-18,no,no
+C106022,Giving Tuesday,2026-12-01,yes,no
+C106022,Holiday email 2,2026-12-08,yes,no
+C106023,Holiday email 1,2026-11-18,no,no
+C106023,Giving Tuesday,2026-12-01,yes,yes
+C106023,Holiday email 2,2026-12-08,yes,no
+C106041,Holiday email 1,2026-11-18,no,no
+C106041,Giving Tuesday,2026-12-01,no,no
+C106041,Holiday email 2,2026-12-08,yes,no
+C106049,Holiday email 1,2026-11-18,yes,yes
+C106049,Giving Tuesday,2026-12-01,no,no
+C106049,Holiday email 2,2026-12-08,yes,no
+C106052,Holiday email 1,2026-11-18,yes,no
+C106052,Giving Tuesday,2026-12-01,yes,yes
+C106052,Holiday email 2,2026-12-08,yes,yes
+C106056,Holiday email 1,2026-11-18,yes,no
+C106056,Giving Tuesday,2026-12-01,no,no
+C106056,Holiday email 2,2026-12-08,yes,no
+C106058,Holiday email 1,2026-11-18,yes,no
+C106058,Giving Tuesday,2026-12-01,no,no
+C106058,Holiday email 2,2026-12-08,no,no
+C106066,Holiday email 1,2026-11-18,yes,yes
+C106066,Giving Tuesday,2026-12-01,yes,yes
+C106066,Holiday email 2,2026-12-08,yes,no
+C106073,Holiday email 1,2026-11-18,yes,yes
+C106073,Giving Tuesday,2026-12-01,yes,no
+C106073,Holiday email 2,2026-12-08,yes,yes
+C106078,Holiday email 1,2026-11-18,no,no
+C106078,Giving Tuesday,2026-12-01,yes,yes
+C106078,Holiday email 2,2026-12-08,yes,no
+C106079,Holiday email 1,2026-11-18,no,no
+C106079,Giving Tuesday,2026-12-01,yes,no
+C106079,Holiday email 2,2026-12-08,yes,no
+C106092,Holiday email 1,2026-11-18,yes,no
+C106092,Giving Tuesday,2026-12-01,yes,no
+C106092,Holiday email 2,2026-12-08,no,no
+C106095,Holiday email 1,2026-11-18,yes,no
+C106095,Giving Tuesday,2026-12-01,yes,no
+C106095,Holiday email 2,2026-12-08,yes,no
+C106097,Holiday email 1,2026-11-18,yes,yes
+C106097,Giving Tuesday,2026-12-01,yes,no
+C106097,Holiday email 2,2026-12-08,yes,yes
+C106102,Holiday email 1,2026-11-18,yes,no
+C106102,Giving Tuesday,2026-12-01,yes,no
+C106102,Holiday email 2,2026-12-08,yes,no
+C106103,Holiday email 1,2026-11-18,no,no
+C106103,Giving Tuesday,2026-12-01,yes,no
+C106103,Holiday email 2,2026-12-08,yes,no
+C106104,Holiday email 1,2026-11-18,no,no
+C106104,Giving Tuesday,2026-12-01,yes,no
+C106104,Holiday email 2,2026-12-08,yes,no
+C106115,Holiday email 1,2026-11-18,no,no
+C106115,Giving Tuesday,2026-12-01,yes,no
+C106115,Holiday email 2,2026-12-08,yes,yes
+C106117,Holiday email 1,2026-11-18,no,no
+C106117,Giving Tuesday,2026-12-01,yes,no
+C106117,Holiday email 2,2026-12-08,yes,no
+C106120,Holiday email 1,2026-11-18,yes,no
+C106120,Giving Tuesday,2026-12-01,no,no
+C106120,Holiday email 2,2026-12-08,yes,no
+C106125,Holiday email 1,2026-11-18,yes,no
+C106125,Giving Tuesday,2026-12-01,no,no
+C106125,Holiday email 2,2026-12-08,yes,yes
+C106127,Holiday email 1,2026-11-18,yes,yes
+C106127,Giving Tuesday,2026-12-01,no,no
+C106127,Holiday email 2,2026-12-08,yes,no
+C106130,Holiday email 1,2026-11-18,no,no
+C106130,Giving Tuesday,2026-12-01,no,no
+C106130,Holiday email 2,2026-12-08,no,no
+C106137,Holiday email 1,2026-11-18,yes,yes
+C106137,Giving Tuesday,2026-12-01,no,no
+C106137,Holiday email 2,2026-12-08,no,no
+C106143,Holiday email 1,2026-11-18,no,no
+C106143,Giving Tuesday,2026-12-01,yes,yes
+C106143,Holiday email 2,2026-12-08,no,no
+C106146,Holiday email 1,2026-11-18,yes,no
+C106146,Giving Tuesday,2026-12-01,no,no
+C106146,Holiday email 2,2026-12-08,no,no
+C106150,Holiday email 1,2026-11-18,no,no
+C106150,Giving Tuesday,2026-12-01,yes,no
+C106150,Holiday email 2,2026-12-08,yes,no
+C106157,Holiday email 1,2026-11-18,no,no
+C106157,Giving Tuesday,2026-12-01,yes,no
+C106157,Holiday email 2,2026-12-08,no,no
+C106158,Holiday email 1,2026-11-18,yes,yes
+C106158,Giving Tuesday,2026-12-01,yes,no
+C106158,Holiday email 2,2026-12-08,yes,no
+C106165,Holiday email 1,2026-11-18,no,no
+C106165,Giving Tuesday,2026-12-01,no,no
+C106165,Holiday email 2,2026-12-08,yes,yes
+C106166,Holiday email 1,2026-11-18,yes,yes
+C106166,Giving Tuesday,2026-12-01,no,no
+C106166,Holiday email 2,2026-12-08,no,no
+C106170,Holiday email 1,2026-11-18,yes,no
+C106170,Giving Tuesday,2026-12-01,no,no
+C106170,Holiday email 2,2026-12-08,yes,no
+C106175,Holiday email 1,2026-11-18,yes,yes
+C106175,Giving Tuesday,2026-12-01,yes,yes
+C106175,Holiday email 2,2026-12-08,yes,no
+C106180,Holiday email 1,2026-11-18,yes,no
+C106180,Giving Tuesday,2026-12-01,no,no
+C106180,Holiday email 2,2026-12-08,no,no
+C106183,Holiday email 1,2026-11-18,no,no
+C106183,Giving Tuesday,2026-12-01,yes,no
+C106183,Holiday email 2,2026-12-08,no,no
+C106189,Holiday email 1,2026-11-18,yes,no
+C106189,Giving Tuesday,2026-12-01,yes,no
+C106189,Holiday email 2,2026-12-08,yes,no
+C106194,Holiday email 1,2026-11-18,no,no
+C106194,Giving Tuesday,2026-12-01,no,no
+C106194,Holiday email 2,2026-12-08,yes,yes
+C106199,Holiday email 1,2026-11-18,no,no
+C106199,Giving Tuesday,2026-12-01,no,no
+C106199,Holiday email 2,2026-12-08,no,no
+C106201,Holiday email 1,2026-11-18,no,no
+C106201,Giving Tuesday,2026-12-01,no,no
+C106201,Holiday email 2,2026-12-08,no,no
+C106207,Holiday email 1,2026-11-18,yes,no
+C106207,Giving Tuesday,2026-12-01,yes,no
+C106207,Holiday email 2,2026-12-08,yes,yes
+C106211,Holiday email 1,2026-11-18,yes,no
+C106211,Giving Tuesday,2026-12-01,no,no
+C106211,Holiday email 2,2026-12-08,no,no
+C106212,Holiday email 1,2026-11-18,no,no
+C106212,Giving Tuesday,2026-12-01,no,no
+C106212,Holiday email 2,2026-12-08,no,no
+C106215,Holiday email 1,2026-11-18,no,no
+C106215,Giving Tuesday,2026-12-01,yes,no
+C106215,Holiday email 2,2026-12-08,yes,no
+C106223,Holiday email 1,2026-11-18,no,no
+C106223,Giving Tuesday,2026-12-01,yes,yes
+C106223,Holiday email 2,2026-12-08,no,no
+C106224,Holiday email 1,2026-11-18,no,no
+C106224,Giving Tuesday,2026-12-01,yes,no
+C106224,Holiday email 2,2026-12-08,no,no
+C106230,Holiday email 1,2026-11-18,no,no
+C106230,Giving Tuesday,2026-12-01,yes,yes
+C106230,Holiday email 2,2026-12-08,no,no
+C106232,Holiday email 1,2026-11-18,yes,no
+C106232,Giving Tuesday,2026-12-01,yes,yes
+C106232,Holiday email 2,2026-12-08,yes,yes
+C106233,Holiday email 1,2026-11-18,yes,no
+C106233,Giving Tuesday,2026-12-01,no,no
+C106233,Holiday email 2,2026-12-08,yes,yes
+C106236,Holiday email 1,2026-11-18,no,no
+C106236,Giving Tuesday,2026-12-01,no,no
+C106236,Holiday email 2,2026-12-08,yes,no
+C106237,Holiday email 1,2026-11-18,yes,no
+C106237,Giving Tuesday,2026-12-01,yes,yes
+C106237,Holiday email 2,2026-12-08,yes,no
+C106243,Holiday email 1,2026-11-18,no,no
+C106243,Giving Tuesday,2026-12-01,yes,yes
+C106243,Holiday email 2,2026-12-08,yes,no
+C106248,Holiday email 1,2026-11-18,no,no
+C106248,Giving Tuesday,2026-12-01,no,no
+C106248,Holiday email 2,2026-12-08,yes,no
+C106253,Holiday email 1,2026-11-18,no,no
+C106253,Giving Tuesday,2026-12-01,yes,yes
+C106253,Holiday email 2,2026-12-08,no,no
+C106258,Holiday email 1,2026-11-18,yes,no
+C106258,Giving Tuesday,2026-12-01,no,no
+C106258,Holiday email 2,2026-12-08,no,no
+C106264,Holiday email 1,2026-11-18,yes,no
+C106264,Giving Tuesday,2026-12-01,no,no
+C106264,Holiday email 2,2026-12-08,no,no
+C106270,Holiday email 1,2026-11-18,no,no
+C106270,Giving Tuesday,2026-12-01,no,no
+C106270,Holiday email 2,2026-12-08,no,no
+C106276,Holiday email 1,2026-11-18,yes,no
+C106276,Giving Tuesday,2026-12-01,no,no
+C106276,Holiday email 2,2026-12-08,yes,no
+C106277,Holiday email 1,2026-11-18,no,no
+C106277,Giving Tuesday,2026-12-01,no,no
+C106277,Holiday email 2,2026-12-08,no,no
+C106284,Holiday email 1,2026-11-18,yes,no
+C106284,Giving Tuesday,2026-12-01,yes,no
+C106284,Holiday email 2,2026-12-08,no,no
+C106291,Holiday email 1,2026-11-18,no,no
+C106291,Giving Tuesday,2026-12-01,yes,yes
+C106291,Holiday email 2,2026-12-08,yes,no
+C106294,Holiday email 1,2026-11-18,yes,no
+C106294,Giving Tuesday,2026-12-01,no,no
+C106294,Holiday email 2,2026-12-08,yes,no
+C106300,Holiday email 1,2026-11-18,no,no
+C106300,Giving Tuesday,2026-12-01,no,no
+C106300,Holiday email 2,2026-12-08,yes,yes
+C106302,Holiday email 1,2026-11-18,yes,no
+C106302,Giving Tuesday,2026-12-01,no,no
+C106302,Holiday email 2,2026-12-08,no,no
+C106306,Holiday email 1,2026-11-18,yes,no
+C106306,Giving Tuesday,2026-12-01,yes,yes
+C106306,Holiday email 2,2026-12-08,yes,no
+C106311,Holiday email 1,2026-11-18,no,no
+C106311,Giving Tuesday,2026-12-01,no,no
+C106311,Holiday email 2,2026-12-08,yes,no
+C106318,Holiday email 1,2026-11-18,yes,no
+C106318,Giving Tuesday,2026-12-01,no,no
+C106318,Holiday email 2,2026-12-08,yes,no
+C106327,Holiday email 1,2026-11-18,yes,yes
+C106327,Giving Tuesday,2026-12-01,no,no
+C106327,Holiday email 2,2026-12-08,no,no
+C106333,Holiday email 1,2026-11-18,no,no
+C106333,Giving Tuesday,2026-12-01,no,no
+C106333,Holiday email 2,2026-12-08,no,no
+C106338,Holiday email 1,2026-11-18,no,no
+C106338,Giving Tuesday,2026-12-01,yes,yes
+C106338,Holiday email 2,2026-12-08,no,no
+C106342,Holiday email 1,2026-11-18,yes,no
+C106342,Giving Tuesday,2026-12-01,no,no
+C106342,Holiday email 2,2026-12-08,yes,yes
+C106349,Holiday email 1,2026-11-18,no,no
+C106349,Giving Tuesday,2026-12-01,yes,yes
+C106349,Holiday email 2,2026-12-08,yes,yes
+C106356,Holiday email 1,2026-11-18,yes,no
+C106356,Giving Tuesday,2026-12-01,no,no
+C106356,Holiday email 2,2026-12-08,no,no
+C106358,Holiday email 1,2026-11-18,no,no
+C106358,Giving Tuesday,2026-12-01,yes,no
+C106358,Holiday email 2,2026-12-08,yes,no
+C106361,Holiday email 1,2026-11-18,yes,no
+C106361,Giving Tuesday,2026-12-01,no,no
+C106361,Holiday email 2,2026-12-08,yes,no
+C106364,Holiday email 1,2026-11-18,yes,no
+C106364,Giving Tuesday,2026-12-01,no,no
+C106364,Holiday email 2,2026-12-08,yes,yes
+C106370,Holiday email 1,2026-11-18,yes,no
+C106370,Giving Tuesday,2026-12-01,yes,no
+C106370,Holiday email 2,2026-12-08,yes,no
+C106371,Holiday email 1,2026-11-18,no,no
+C106371,Giving Tuesday,2026-12-01,no,no
+C106371,Holiday email 2,2026-12-08,yes,yes
+C106372,Holiday email 1,2026-11-18,yes,no
+C106372,Giving Tuesday,2026-12-01,yes,yes
+C106372,Holiday email 2,2026-12-08,no,no
+C106373,Holiday email 1,2026-11-18,no,no
+C106373,Giving Tuesday,2026-12-01,no,no
+C106373,Holiday email 2,2026-12-08,yes,no
+C106378,Holiday email 1,2026-11-18,yes,yes
+C106378,Giving Tuesday,2026-12-01,yes,no
+C106378,Holiday email 2,2026-12-08,yes,no
+C106380,Holiday email 1,2026-11-18,yes,yes
+C106380,Giving Tuesday,2026-12-01,no,no
+C106380,Holiday email 2,2026-12-08,no,no
+C106384,Holiday email 1,2026-11-18,yes,no
+C106384,Giving Tuesday,2026-12-01,no,no
+C106384,Holiday email 2,2026-12-08,no,no
+C106388,Holiday email 1,2026-11-18,no,no
+C106388,Giving Tuesday,2026-12-01,no,no
+C106388,Holiday email 2,2026-12-08,no,no
+C106395,Holiday email 1,2026-11-18,yes,no
+C106395,Giving Tuesday,2026-12-01,no,no
+C106395,Holiday email 2,2026-12-08,yes,no
+C106401,Holiday email 1,2026-11-18,yes,no
+C106401,Giving Tuesday,2026-12-01,no,no
+C106401,Holiday email 2,2026-12-08,yes,yes
+C106405,Holiday email 1,2026-11-18,no,no
+C106405,Giving Tuesday,2026-12-01,no,no
+C106405,Holiday email 2,2026-12-08,no,no
+C106407,Holiday email 1,2026-11-18,no,no
+C106407,Giving Tuesday,2026-12-01,no,no
+C106407,Holiday email 2,2026-12-08,no,no
+C106413,Holiday email 1,2026-11-18,no,no
+C106413,Giving Tuesday,2026-12-01,no,no
+C106413,Holiday email 2,2026-12-08,yes,yes
+C106419,Holiday email 1,2026-11-18,yes,no
+C106419,Giving Tuesday,2026-12-01,no,no
+C106419,Holiday email 2,2026-12-08,no,no
+C106422,Holiday email 1,2026-11-18,yes,yes
+C106422,Giving Tuesday,2026-12-01,yes,yes
+C106422,Holiday email 2,2026-12-08,no,no
+C106428,Holiday email 1,2026-11-18,yes,yes
+C106428,Giving Tuesday,2026-12-01,no,no
+C106428,Holiday email 2,2026-12-08,yes,yes
+C106433,Holiday email 1,2026-11-18,no,no
+C106433,Giving Tuesday,2026-12-01,no,no
+C106433,Holiday email 2,2026-12-08,yes,yes
+C106437,Holiday email 1,2026-11-18,no,no
+C106437,Giving Tuesday,2026-12-01,no,no
+C106437,Holiday email 2,2026-12-08,yes,yes
+C106439,Holiday email 1,2026-11-18,no,no
+C106439,Giving Tuesday,2026-12-01,yes,no
+C106439,Holiday email 2,2026-12-08,yes,no
+C106441,Holiday email 1,2026-11-18,no,no
+C106441,Giving Tuesday,2026-12-01,yes,yes
+C106441,Holiday email 2,2026-12-08,yes,yes
+C106445,Holiday email 1,2026-11-18,no,no
+C106445,Giving Tuesday,2026-12-01,no,no
+C106445,Holiday email 2,2026-12-08,yes,no
+C106451,Holiday email 1,2026-11-18,yes,no
+C106451,Giving Tuesday,2026-12-01,no,no
+C106451,Holiday email 2,2026-12-08,no,no
+C106457,Holiday email 1,2026-11-18,yes,yes
+C106457,Giving Tuesday,2026-12-01,yes,yes
+C106457,Holiday email 2,2026-12-08,yes,no
+C106459,Holiday email 1,2026-11-18,yes,no
+C106459,Giving Tuesday,2026-12-01,no,no
+C106459,Holiday email 2,2026-12-08,no,no
+C106476,Holiday email 1,2026-11-18,no,no
+C106476,Giving Tuesday,2026-12-01,yes,yes
+C106476,Holiday email 2,2026-12-08,yes,no
+C106479,Holiday email 1,2026-11-18,no,no
+C106479,Giving Tuesday,2026-12-01,yes,no
+C106479,Holiday email 2,2026-12-08,yes,no
+C106485,Holiday email 1,2026-11-18,no,no
+C106485,Giving Tuesday,2026-12-01,no,no
+C106485,Holiday email 2,2026-12-08,yes,yes
+C106486,Holiday email 1,2026-11-18,no,no
+C106486,Giving Tuesday,2026-12-01,no,no
+C106486,Holiday email 2,2026-12-08,no,no
+C106499,Holiday email 1,2026-11-18,yes,no
+C106499,Giving Tuesday,2026-12-01,no,no
+C106499,Holiday email 2,2026-12-08,no,no
+C106501,Holiday email 1,2026-11-18,yes,no
+C106501,Giving Tuesday,2026-12-01,no,no
+C106501,Holiday email 2,2026-12-08,yes,no
+C106504,Holiday email 1,2026-11-18,no,no
+C106504,Giving Tuesday,2026-12-01,no,no
+C106504,Holiday email 2,2026-12-08,yes,no
+C106514,Holiday email 1,2026-11-18,no,no
+C106514,Giving Tuesday,2026-12-01,no,no
+C106514,Holiday email 2,2026-12-08,no,no
+C106516,Holiday email 1,2026-11-18,no,no
+C106516,Giving Tuesday,2026-12-01,yes,yes
+C106516,Holiday email 2,2026-12-08,yes,yes
+C106524,Holiday email 1,2026-11-18,yes,no
+C106524,Giving Tuesday,2026-12-01,no,no
+C106524,Holiday email 2,2026-12-08,yes,yes
+C106531,Holiday email 1,2026-11-18,yes,no
+C106531,Giving Tuesday,2026-12-01,no,no
+C106531,Holiday email 2,2026-12-08,no,no
+C106533,Holiday email 1,2026-11-18,yes,no
+C106533,Giving Tuesday,2026-12-01,yes,yes
+C106533,Holiday email 2,2026-12-08,yes,no
+C106537,Holiday email 1,2026-11-18,no,no
+C106537,Giving Tuesday,2026-12-01,yes,no
+C106537,Holiday email 2,2026-12-08,no,no
+C106540,Holiday email 1,2026-11-18,no,no
+C106540,Giving Tuesday,2026-12-01,yes,yes
+C106540,Holiday email 2,2026-12-08,yes,no
+C106552,Holiday email 1,2026-11-18,no,no
+C106552,Giving Tuesday,2026-12-01,no,no
+C106552,Holiday email 2,2026-12-08,no,no
+C106557,Holiday email 1,2026-11-18,no,no
+C106557,Giving Tuesday,2026-12-01,yes,yes
+C106557,Holiday email 2,2026-12-08,no,no
+C106561,Holiday email 1,2026-11-18,no,no
+C106561,Giving Tuesday,2026-12-01,yes,no
+C106561,Holiday email 2,2026-12-08,yes,no
+C106565,Holiday email 1,2026-11-18,yes,no
+C106565,Giving Tuesday,2026-12-01,no,no
+C106565,Holiday email 2,2026-12-08,yes,no
+C106568,Holiday email 1,2026-11-18,no,no
+C106568,Giving Tuesday,2026-12-01,no,no
+C106568,Holiday email 2,2026-12-08,no,no
+C106569,Holiday email 1,2026-11-18,no,no
+C106569,Giving Tuesday,2026-12-01,no,no
+C106569,Holiday email 2,2026-12-08,no,no
+C106570,Holiday email 1,2026-11-18,yes,yes
+C106570,Giving Tuesday,2026-12-01,yes,no
+C106570,Holiday email 2,2026-12-08,no,no
+C106575,Holiday email 1,2026-11-18,yes,no
+C106575,Giving Tuesday,2026-12-01,no,no
+C106575,Holiday email 2,2026-12-08,yes,no
+C106577,Holiday email 1,2026-11-18,no,no
+C106577,Giving Tuesday,2026-12-01,yes,no
+C106577,Holiday email 2,2026-12-08,no,no
+C106579,Holiday email 1,2026-11-18,no,no
+C106579,Giving Tuesday,2026-12-01,no,no
+C106579,Holiday email 2,2026-12-08,no,no
+C106585,Holiday email 1,2026-11-18,yes,no
+C106585,Giving Tuesday,2026-12-01,no,no
+C106585,Holiday email 2,2026-12-08,yes,no
+C106600,Holiday email 1,2026-11-18,yes,no
+C106600,Giving Tuesday,2026-12-01,yes,yes
+C106600,Holiday email 2,2026-12-08,yes,no
+C106606,Holiday email 1,2026-11-18,yes,no
+C106606,Giving Tuesday,2026-12-01,no,no
+C106606,Holiday email 2,2026-12-08,yes,yes
+C106607,Holiday email 1,2026-11-18,yes,no
+C106607,Giving Tuesday,2026-12-01,yes,yes
+C106607,Holiday email 2,2026-12-08,no,no
+C106616,Holiday email 1,2026-11-18,yes,yes
+C106616,Giving Tuesday,2026-12-01,yes,no
+C106616,Holiday email 2,2026-12-08,yes,yes
+C106620,Holiday email 1,2026-11-18,no,no
+C106620,Giving Tuesday,2026-12-01,yes,no
+C106620,Holiday email 2,2026-12-08,no,no
+C106632,Holiday email 1,2026-11-18,no,no
+C106632,Giving Tuesday,2026-12-01,yes,yes
+C106632,Holiday email 2,2026-12-08,no,no
+C106638,Holiday email 1,2026-11-18,no,no
+C106638,Giving Tuesday,2026-12-01,yes,no
+C106638,Holiday email 2,2026-12-08,no,no
+C106641,Holiday email 1,2026-11-18,yes,no
+C106641,Giving Tuesday,2026-12-01,yes,yes
+C106641,Holiday email 2,2026-12-08,yes,yes
+C106647,Holiday email 1,2026-11-18,yes,no
+C106647,Giving Tuesday,2026-12-01,no,no
+C106647,Holiday email 2,2026-12-08,no,no
+C106654,Holiday email 1,2026-11-18,no,no
+C106654,Giving Tuesday,2026-12-01,no,no
+C106654,Holiday email 2,2026-12-08,no,no
+C106656,Holiday email 1,2026-11-18,no,no
+C106656,Giving Tuesday,2026-12-01,no,no
+C106656,Holiday email 2,2026-12-08,no,no
+C106657,Holiday email 1,2026-11-18,yes,no
+C106657,Giving Tuesday,2026-12-01,yes,no
+C106657,Holiday email 2,2026-12-08,no,no
+C106659,Holiday email 1,2026-11-18,no,no
+C106659,Giving Tuesday,2026-12-01,no,no
+C106659,Holiday email 2,2026-12-08,no,no
+C106661,Holiday email 1,2026-11-18,no,no
+C106661,Giving Tuesday,2026-12-01,no,no
+C106661,Holiday email 2,2026-12-08,no,no
+C106663,Holiday email 1,2026-11-18,no,no
+C106663,Giving Tuesday,2026-12-01,no,no
+C106663,Holiday email 2,2026-12-08,no,no
+C106667,Holiday email 1,2026-11-18,no,no
+C106667,Giving Tuesday,2026-12-01,no,no
+C106667,Holiday email 2,2026-12-08,yes,no
+C106673,Holiday email 1,2026-11-18,no,no
+C106673,Giving Tuesday,2026-12-01,yes,no
+C106673,Holiday email 2,2026-12-08,no,no
+C106675,Holiday email 1,2026-11-18,yes,no
+C106675,Giving Tuesday,2026-12-01,no,no
+C106675,Holiday email 2,2026-12-08,yes,no
+C106681,Holiday email 1,2026-11-18,yes,no
+C106681,Giving Tuesday,2026-12-01,no,no
+C106681,Holiday email 2,2026-12-08,yes,no
+C106684,Holiday email 1,2026-11-18,no,no
+C106684,Giving Tuesday,2026-12-01,yes,yes
+C106684,Holiday email 2,2026-12-08,no,no
+C106686,Holiday email 1,2026-11-18,yes,no
+C106686,Giving Tuesday,2026-12-01,no,no
+C106686,Holiday email 2,2026-12-08,no,no
+C106692,Holiday email 1,2026-11-18,no,no
+C106692,Giving Tuesday,2026-12-01,no,no
+C106692,Holiday email 2,2026-12-08,no,no
+C106697,Holiday email 1,2026-11-18,yes,no
+C106697,Giving Tuesday,2026-12-01,yes,yes
+C106697,Holiday email 2,2026-12-08,no,no
+C106702,Holiday email 1,2026-11-18,yes,no
+C106702,Giving Tuesday,2026-12-01,yes,yes
+C106702,Holiday email 2,2026-12-08,yes,yes
+C106709,Holiday email 1,2026-11-18,yes,no
+C106709,Giving Tuesday,2026-12-01,yes,no
+C106709,Holiday email 2,2026-12-08,no,no
+C106712,Holiday email 1,2026-11-18,yes,no
+C106712,Giving Tuesday,2026-12-01,yes,no
+C106712,Holiday email 2,2026-12-08,yes,yes
+C106714,Holiday email 1,2026-11-18,no,no
+C106714,Giving Tuesday,2026-12-01,yes,yes
+C106714,Holiday email 2,2026-12-08,yes,no
+C106722,Holiday email 1,2026-11-18,yes,no
+C106722,Giving Tuesday,2026-12-01,yes,no
+C106722,Holiday email 2,2026-12-08,yes,yes
+C106725,Holiday email 1,2026-11-18,no,no
+C106725,Giving Tuesday,2026-12-01,yes,yes
+C106725,Holiday email 2,2026-12-08,no,no
+C106726,Holiday email 1,2026-11-18,no,no
+C106726,Giving Tuesday,2026-12-01,yes,no
+C106726,Holiday email 2,2026-12-08,yes,no
+C106730,Holiday email 1,2026-11-18,yes,yes
+C106730,Giving Tuesday,2026-12-01,yes,no
+C106730,Holiday email 2,2026-12-08,no,no
+C106732,Holiday email 1,2026-11-18,no,no
+C106732,Giving Tuesday,2026-12-01,no,no
+C106732,Holiday email 2,2026-12-08,no,no
+C106733,Holiday email 1,2026-11-18,yes,yes
+C106733,Giving Tuesday,2026-12-01,no,no
+C106733,Holiday email 2,2026-12-08,yes,no
+C106734,Holiday email 1,2026-11-18,no,no
+C106734,Giving Tuesday,2026-12-01,yes,no
+C106734,Holiday email 2,2026-12-08,yes,no
+C106740,Holiday email 1,2026-11-18,no,no
+C106740,Giving Tuesday,2026-12-01,yes,yes
+C106740,Holiday email 2,2026-12-08,no,no
+C106745,Holiday email 1,2026-11-18,no,no
+C106745,Giving Tuesday,2026-12-01,no,no
+C106745,Holiday email 2,2026-12-08,yes,yes
+C106749,Holiday email 1,2026-11-18,yes,no
+C106749,Giving Tuesday,2026-12-01,yes,yes
+C106749,Holiday email 2,2026-12-08,yes,no
+C106753,Holiday email 1,2026-11-18,no,no
+C106753,Giving Tuesday,2026-12-01,no,no
+C106753,Holiday email 2,2026-12-08,yes,no
+C106757,Holiday email 1,2026-11-18,yes,yes
+C106757,Giving Tuesday,2026-12-01,no,no
+C106757,Holiday email 2,2026-12-08,yes,yes
+C106772,Holiday email 1,2026-11-18,no,no
+C106772,Giving Tuesday,2026-12-01,yes,yes
+C106772,Holiday email 2,2026-12-08,no,no
+C106774,Holiday email 1,2026-11-18,no,no
+C106774,Giving Tuesday,2026-12-01,no,no
+C106774,Holiday email 2,2026-12-08,no,no
+C106777,Holiday email 1,2026-11-18,no,no
+C106777,Giving Tuesday,2026-12-01,no,no
+C106777,Holiday email 2,2026-12-08,no,no
+C106791,Holiday email 1,2026-11-18,no,no
+C106791,Giving Tuesday,2026-12-01,no,no
+C106791,Holiday email 2,2026-12-08,no,no
+C106798,Holiday email 1,2026-11-18,no,no
+C106798,Giving Tuesday,2026-12-01,yes,no
+C106798,Holiday email 2,2026-12-08,no,no
+C106804,Holiday email 1,2026-11-18,no,no
+C106804,Giving Tuesday,2026-12-01,yes,no
+C106804,Holiday email 2,2026-12-08,no,no
+C106809,Holiday email 1,2026-11-18,yes,no
+C106809,Giving Tuesday,2026-12-01,no,no
+C106809,Holiday email 2,2026-12-08,yes,no
+C106812,Holiday email 1,2026-11-18,no,no
+C106812,Giving Tuesday,2026-12-01,no,no
+C106812,Holiday email 2,2026-12-08,yes,no
+C106813,Holiday email 1,2026-11-18,no,no
+C106813,Giving Tuesday,2026-12-01,no,no
+C106813,Holiday email 2,2026-12-08,no,no
+C106820,Holiday email 1,2026-11-18,yes,no
+C106820,Giving Tuesday,2026-12-01,no,no
+C106820,Holiday email 2,2026-12-08,no,no
+C106830,Holiday email 1,2026-11-18,no,no
+C106830,Giving Tuesday,2026-12-01,no,no
+C106830,Holiday email 2,2026-12-08,yes,yes
+C106835,Holiday email 1,2026-11-18,no,no
+C106835,Giving Tuesday,2026-12-01,yes,no
+C106835,Holiday email 2,2026-12-08,no,no
+C106839,Holiday email 1,2026-11-18,no,no
+C106839,Giving Tuesday,2026-12-01,no,no
+C106839,Holiday email 2,2026-12-08,no,no
+C106844,Holiday email 1,2026-11-18,no,no
+C106844,Giving Tuesday,2026-12-01,no,no
+C106844,Holiday email 2,2026-12-08,no,no
+C106845,Holiday email 1,2026-11-18,no,no
+C106845,Giving Tuesday,2026-12-01,yes,no
+C106845,Holiday email 2,2026-12-08,no,no
+C106847,Holiday email 1,2026-11-18,yes,no
+C106847,Giving Tuesday,2026-12-01,no,no
+C106847,Holiday email 2,2026-12-08,no,no
+C106854,Holiday email 1,2026-11-18,yes,no
+C106854,Giving Tuesday,2026-12-01,yes,yes
+C106854,Holiday email 2,2026-12-08,yes,yes
+C106859,Holiday email 1,2026-11-18,no,no
+C106859,Giving Tuesday,2026-12-01,no,no
+C106859,Holiday email 2,2026-12-08,no,no
+C106866,Holiday email 1,2026-11-18,no,no
+C106866,Giving Tuesday,2026-12-01,no,no
+C106866,Holiday email 2,2026-12-08,yes,yes
+C106868,Holiday email 1,2026-11-18,yes,no
+C106868,Giving Tuesday,2026-12-01,yes,no
+C106868,Holiday email 2,2026-12-08,no,no
+C106871,Holiday email 1,2026-11-18,no,no
+C106871,Giving Tuesday,2026-12-01,no,no
+C106871,Holiday email 2,2026-12-08,no,no
+C106877,Holiday email 1,2026-11-18,yes,no
+C106877,Giving Tuesday,2026-12-01,yes,no
+C106877,Holiday email 2,2026-12-08,no,no
+C106879,Holiday email 1,2026-11-18,no,no
+C106879,Giving Tuesday,2026-12-01,no,no
+C106879,Holiday email 2,2026-12-08,no,no
+C106885,Holiday email 1,2026-11-18,no,no
+C106885,Giving Tuesday,2026-12-01,yes,yes
+C106885,Holiday email 2,2026-12-08,no,no
+C106891,Holiday email 1,2026-11-18,yes,no
+C106891,Giving Tuesday,2026-12-01,no,no
+C106891,Holiday email 2,2026-12-08,no,no
+C106900,Holiday email 1,2026-11-18,no,no
+C106900,Giving Tuesday,2026-12-01,yes,yes
+C106900,Holiday email 2,2026-12-08,no,no
+C106903,Holiday email 1,2026-11-18,no,no
+C106903,Giving Tuesday,2026-12-01,yes,no
+C106903,Holiday email 2,2026-12-08,yes,no
+C106905,Holiday email 1,2026-11-18,no,no
+C106905,Giving Tuesday,2026-12-01,no,no
+C106905,Holiday email 2,2026-12-08,no,no
+C106913,Holiday email 1,2026-11-18,no,no
+C106913,Giving Tuesday,2026-12-01,no,no
+C106913,Holiday email 2,2026-12-08,no,no
+C106918,Holiday email 1,2026-11-18,yes,no
+C106918,Giving Tuesday,2026-12-01,yes,no
+C106918,Holiday email 2,2026-12-08,yes,no
+C106920,Holiday email 1,2026-11-18,yes,no
+C106920,Giving Tuesday,2026-12-01,no,no
+C106920,Holiday email 2,2026-12-08,no,no
+C106926,Holiday email 1,2026-11-18,no,no
+C106926,Giving Tuesday,2026-12-01,no,no
+C106926,Holiday email 2,2026-12-08,no,no
+C106933,Holiday email 1,2026-11-18,yes,no
+C106933,Giving Tuesday,2026-12-01,yes,yes
+C106933,Holiday email 2,2026-12-08,no,no
+C106938,Holiday email 1,2026-11-18,no,no
+C106938,Giving Tuesday,2026-12-01,no,no
+C106938,Holiday email 2,2026-12-08,no,no
+C106942,Holiday email 1,2026-11-18,no,no
+C106942,Giving Tuesday,2026-12-01,yes,no
+C106942,Holiday email 2,2026-12-08,no,no
+C106950,Holiday email 1,2026-11-18,yes,no
+C106950,Giving Tuesday,2026-12-01,no,no
+C106950,Holiday email 2,2026-12-08,no,no
+C106955,Holiday email 1,2026-11-18,yes,no
+C106955,Giving Tuesday,2026-12-01,no,no
+C106955,Holiday email 2,2026-12-08,yes,no
+C106962,Holiday email 1,2026-11-18,no,no
+C106962,Giving Tuesday,2026-12-01,no,no
+C106962,Holiday email 2,2026-12-08,no,no
+C106969,Holiday email 1,2026-11-18,yes,no
+C106969,Giving Tuesday,2026-12-01,no,no
+C106969,Holiday email 2,2026-12-08,no,no
+C106981,Holiday email 1,2026-11-18,no,no
+C106981,Giving Tuesday,2026-12-01,no,no
+C106981,Holiday email 2,2026-12-08,yes,yes
+C106992,Holiday email 1,2026-11-18,no,no
+C106992,Giving Tuesday,2026-12-01,yes,no
+C106992,Holiday email 2,2026-12-08,no,no
+C106999,Holiday email 1,2026-11-18,yes,yes
+C106999,Giving Tuesday,2026-12-01,yes,no
+C106999,Holiday email 2,2026-12-08,yes,no
+C107000,Holiday email 1,2026-11-18,yes,no
+C107000,Giving Tuesday,2026-12-01,yes,no
+C107000,Holiday email 2,2026-12-08,yes,no
+C107004,Holiday email 1,2026-11-18,no,no
+C107004,Giving Tuesday,2026-12-01,yes,yes
+C107004,Holiday email 2,2026-12-08,no,no
+C107011,Holiday email 1,2026-11-18,yes,yes
+C107011,Giving Tuesday,2026-12-01,yes,no
+C107011,Holiday email 2,2026-12-08,yes,yes
+C107014,Holiday email 1,2026-11-18,no,no
+C107014,Giving Tuesday,2026-12-01,no,no
+C107014,Holiday email 2,2026-12-08,no,no
+C107017,Holiday email 1,2026-11-18,no,no
+C107017,Giving Tuesday,2026-12-01,no,no
+C107017,Holiday email 2,2026-12-08,no,no
+C107024,Holiday email 1,2026-11-18,no,no
+C107024,Giving Tuesday,2026-12-01,yes,no
+C107024,Holiday email 2,2026-12-08,yes,no
+C107029,Holiday email 1,2026-11-18,no,no
+C107029,Giving Tuesday,2026-12-01,no,no
+C107029,Holiday email 2,2026-12-08,no,no
+C107035,Holiday email 1,2026-11-18,yes,no
+C107035,Giving Tuesday,2026-12-01,no,no
+C107035,Holiday email 2,2026-12-08,yes,no
+C107037,Holiday email 1,2026-11-18,yes,no
+C107037,Giving Tuesday,2026-12-01,yes,no
+C107037,Holiday email 2,2026-12-08,no,no
+C107042,Holiday email 1,2026-11-18,no,no
+C107042,Giving Tuesday,2026-12-01,no,no
+C107042,Holiday email 2,2026-12-08,no,no
+C107049,Holiday email 1,2026-11-18,yes,yes
+C107049,Giving Tuesday,2026-12-01,yes,no
+C107049,Holiday email 2,2026-12-08,yes,no
+C107061,Holiday email 1,2026-11-18,yes,yes
+C107061,Giving Tuesday,2026-12-01,yes,yes
+C107061,Holiday email 2,2026-12-08,no,no
+C107062,Holiday email 1,2026-11-18,yes,yes
+C107062,Giving Tuesday,2026-12-01,yes,no
+C107062,Holiday email 2,2026-12-08,yes,no
+C107069,Holiday email 1,2026-11-18,no,no
+C107069,Giving Tuesday,2026-12-01,no,no
+C107069,Holiday email 2,2026-12-08,yes,no
+C107075,Holiday email 1,2026-11-18,yes,no
+C107075,Giving Tuesday,2026-12-01,no,no
+C107075,Holiday email 2,2026-12-08,no,no
+C107077,Holiday email 1,2026-11-18,no,no
+C107077,Giving Tuesday,2026-12-01,no,no
+C107077,Holiday email 2,2026-12-08,yes,no
+C107081,Holiday email 1,2026-11-18,no,no
+C107081,Giving Tuesday,2026-12-01,no,no
+C107081,Holiday email 2,2026-12-08,no,no
+C107084,Holiday email 1,2026-11-18,no,no
+C107084,Giving Tuesday,2026-12-01,yes,yes
+C107084,Holiday email 2,2026-12-08,yes,no
+C107091,Holiday email 1,2026-11-18,yes,yes
+C107091,Giving Tuesday,2026-12-01,no,no
+C107091,Holiday email 2,2026-12-08,no,no
+C107097,Holiday email 1,2026-11-18,yes,yes
+C107097,Giving Tuesday,2026-12-01,no,no
+C107097,Holiday email 2,2026-12-08,no,no
+C107109,Holiday email 1,2026-11-18,yes,no
+C107109,Giving Tuesday,2026-12-01,yes,yes
+C107109,Holiday email 2,2026-12-08,yes,no
+C107110,Holiday email 1,2026-11-18,yes,yes
+C107110,Giving Tuesday,2026-12-01,yes,no
+C107110,Holiday email 2,2026-12-08,yes,yes
+C107116,Holiday email 1,2026-11-18,no,no
+C107116,Giving Tuesday,2026-12-01,no,no
+C107116,Holiday email 2,2026-12-08,yes,yes
+C107121,Holiday email 1,2026-11-18,yes,no
+C107121,Giving Tuesday,2026-12-01,no,no
+C107121,Holiday email 2,2026-12-08,no,no
+C107122,Holiday email 1,2026-11-18,yes,no
+C107122,Giving Tuesday,2026-12-01,yes,no
+C107122,Holiday email 2,2026-12-08,no,no
+C107123,Holiday email 1,2026-11-18,no,no
+C107123,Giving Tuesday,2026-12-01,no,no
+C107123,Holiday email 2,2026-12-08,yes,no
+C107130,Holiday email 1,2026-11-18,yes,no
+C107130,Giving Tuesday,2026-12-01,no,no
+C107130,Holiday email 2,2026-12-08,no,no
+C107136,Holiday email 1,2026-11-18,yes,no
+C107136,Giving Tuesday,2026-12-01,yes,yes
+C107136,Holiday email 2,2026-12-08,no,no
+C107138,Holiday email 1,2026-11-18,no,no
+C107138,Giving Tuesday,2026-12-01,yes,yes
+C107138,Holiday email 2,2026-12-08,yes,no
+C107145,Holiday email 1,2026-11-18,no,no
+C107145,Giving Tuesday,2026-12-01,no,no
+C107145,Holiday email 2,2026-12-08,yes,yes
+C107146,Holiday email 1,2026-11-18,no,no
+C107146,Giving Tuesday,2026-12-01,yes,no
+C107146,Holiday email 2,2026-12-08,no,no
+C107150,Holiday email 1,2026-11-18,no,no
+C107150,Giving Tuesday,2026-12-01,no,no
+C107150,Holiday email 2,2026-12-08,no,no
+C107151,Holiday email 1,2026-11-18,no,no
+C107151,Giving Tuesday,2026-12-01,no,no
+C107151,Holiday email 2,2026-12-08,no,no
+C107165,Holiday email 1,2026-11-18,no,no
+C107165,Giving Tuesday,2026-12-01,no,no
+C107165,Holiday email 2,2026-12-08,yes,yes
+C107166,Holiday email 1,2026-11-18,yes,no
+C107166,Giving Tuesday,2026-12-01,no,no
+C107166,Holiday email 2,2026-12-08,no,no
+C107172,Holiday email 1,2026-11-18,no,no
+C107172,Giving Tuesday,2026-12-01,no,no
+C107172,Holiday email 2,2026-12-08,no,no
+C107173,Holiday email 1,2026-11-18,yes,no
+C107173,Giving Tuesday,2026-12-01,yes,no
+C107173,Holiday email 2,2026-12-08,no,no
+C107187,Holiday email 1,2026-11-18,yes,no
+C107187,Giving Tuesday,2026-12-01,yes,no
+C107187,Holiday email 2,2026-12-08,yes,yes
+C107198,Holiday email 1,2026-11-18,no,no
+C107198,Giving Tuesday,2026-12-01,no,no
+C107198,Holiday email 2,2026-12-08,no,no
+C107204,Holiday email 1,2026-11-18,yes,no
+C107204,Giving Tuesday,2026-12-01,no,no
+C107204,Holiday email 2,2026-12-08,yes,no
+C107205,Holiday email 1,2026-11-18,yes,yes
+C107205,Giving Tuesday,2026-12-01,no,no
+C107205,Holiday email 2,2026-12-08,no,no
+C107212,Holiday email 1,2026-11-18,no,no
+C107212,Giving Tuesday,2026-12-01,no,no
+C107212,Holiday email 2,2026-12-08,yes,no
+C107213,Holiday email 1,2026-11-18,no,no
+C107213,Giving Tuesday,2026-12-01,no,no
+C107213,Holiday email 2,2026-12-08,no,no
+C107219,Holiday email 1,2026-11-18,no,no
+C107219,Giving Tuesday,2026-12-01,no,no
+C107219,Holiday email 2,2026-12-08,no,no
+C107222,Holiday email 1,2026-11-18,yes,yes
+C107222,Giving Tuesday,2026-12-01,yes,no
+C107222,Holiday email 2,2026-12-08,no,no
+C107229,Holiday email 1,2026-11-18,no,no
+C107229,Giving Tuesday,2026-12-01,yes,no
+C107229,Holiday email 2,2026-12-08,yes,no
+C107230,Holiday email 1,2026-11-18,yes,yes
+C107230,Giving Tuesday,2026-12-01,no,no
+C107230,Holiday email 2,2026-12-08,no,no
+C107234,Holiday email 1,2026-11-18,no,no
+C107234,Giving Tuesday,2026-12-01,no,no
+C107234,Holiday email 2,2026-12-08,no,no
+C107236,Holiday email 1,2026-11-18,no,no
+C107236,Giving Tuesday,2026-12-01,no,no
+C107236,Holiday email 2,2026-12-08,no,no
+C107243,Holiday email 1,2026-11-18,yes,yes
+C107243,Giving Tuesday,2026-12-01,no,no
+C107243,Holiday email 2,2026-12-08,no,no
+C107245,Holiday email 1,2026-11-18,yes,yes
+C107245,Giving Tuesday,2026-12-01,no,no
+C107245,Holiday email 2,2026-12-08,yes,no
+C107250,Holiday email 1,2026-11-18,no,no
+C107250,Giving Tuesday,2026-12-01,no,no
+C107250,Holiday email 2,2026-12-08,no,no
+C107256,Holiday email 1,2026-11-18,no,no
+C107256,Giving Tuesday,2026-12-01,no,no
+C107256,Holiday email 2,2026-12-08,yes,no
+C107257,Holiday email 1,2026-11-18,yes,no
+C107257,Giving Tuesday,2026-12-01,no,no
+C107257,Holiday email 2,2026-12-08,yes,no
+C107261,Holiday email 1,2026-11-18,no,no
+C107261,Giving Tuesday,2026-12-01,no,no
+C107261,Holiday email 2,2026-12-08,no,no
+C107267,Holiday email 1,2026-11-18,no,no
+C107267,Giving Tuesday,2026-12-01,yes,no
+C107267,Holiday email 2,2026-12-08,no,no
+C107268,Holiday email 1,2026-11-18,no,no
+C107268,Giving Tuesday,2026-12-01,no,no
+C107268,Holiday email 2,2026-12-08,no,no
+C107269,Holiday email 1,2026-11-18,no,no
+C107269,Giving Tuesday,2026-12-01,no,no
+C107269,Holiday email 2,2026-12-08,no,no
+C107280,Holiday email 1,2026-11-18,no,no
+C107280,Giving Tuesday,2026-12-01,yes,no
+C107280,Holiday email 2,2026-12-08,no,no
+C107282,Holiday email 1,2026-11-18,no,no
+C107282,Giving Tuesday,2026-12-01,no,no
+C107282,Holiday email 2,2026-12-08,no,no
+C107286,Holiday email 1,2026-11-18,no,no
+C107286,Giving Tuesday,2026-12-01,no,no
+C107286,Holiday email 2,2026-12-08,no,no
+C107296,Holiday email 1,2026-11-18,yes,no
+C107296,Giving Tuesday,2026-12-01,no,no
+C107296,Holiday email 2,2026-12-08,yes,yes
+C107298,Holiday email 1,2026-11-18,yes,yes
+C107298,Giving Tuesday,2026-12-01,no,no
+C107298,Holiday email 2,2026-12-08,no,no
+C107302,Holiday email 1,2026-11-18,no,no
+C107302,Giving Tuesday,2026-12-01,no,no
+C107302,Holiday email 2,2026-12-08,yes,no
+C107312,Holiday email 1,2026-11-18,no,no
+C107312,Giving Tuesday,2026-12-01,no,no
+C107312,Holiday email 2,2026-12-08,no,no
+C107315,Holiday email 1,2026-11-18,no,no
+C107315,Giving Tuesday,2026-12-01,no,no
+C107315,Holiday email 2,2026-12-08,no,no
+C107316,Holiday email 1,2026-11-18,no,no
+C107316,Giving Tuesday,2026-12-01,no,no
+C107316,Holiday email 2,2026-12-08,yes,no
+C107317,Holiday email 1,2026-11-18,no,no
+C107317,Giving Tuesday,2026-12-01,no,no
+C107317,Holiday email 2,2026-12-08,yes,no
+C107320,Holiday email 1,2026-11-18,no,no
+C107320,Giving Tuesday,2026-12-01,no,no
+C107320,Holiday email 2,2026-12-08,no,no
+C107321,Holiday email 1,2026-11-18,no,no
+C107321,Giving Tuesday,2026-12-01,no,no
+C107321,Holiday email 2,2026-12-08,yes,no
+C107323,Holiday email 1,2026-11-18,no,no
+C107323,Giving Tuesday,2026-12-01,no,no
+C107323,Holiday email 2,2026-12-08,no,no
+C107338,Holiday email 1,2026-11-18,no,no
+C107338,Giving Tuesday,2026-12-01,yes,no
+C107338,Holiday email 2,2026-12-08,no,no
+C107340,Holiday email 1,2026-11-18,yes,no
+C107340,Giving Tuesday,2026-12-01,yes,no
+C107340,Holiday email 2,2026-12-08,yes,yes
+C107347,Holiday email 1,2026-11-18,no,no
+C107347,Giving Tuesday,2026-12-01,no,no
+C107347,Holiday email 2,2026-12-08,yes,no
+C107348,Holiday email 1,2026-11-18,yes,no
+C107348,Giving Tuesday,2026-12-01,no,no
+C107348,Holiday email 2,2026-12-08,yes,no
+C107353,Holiday email 1,2026-11-18,no,no
+C107353,Giving Tuesday,2026-12-01,yes,no
+C107353,Holiday email 2,2026-12-08,no,no
+C107359,Holiday email 1,2026-11-18,yes,no
+C107359,Giving Tuesday,2026-12-01,no,no
+C107359,Holiday email 2,2026-12-08,no,no
+C107360,Holiday email 1,2026-11-18,no,no
+C107360,Giving Tuesday,2026-12-01,no,no
+C107360,Holiday email 2,2026-12-08,no,no
+C107365,Holiday email 1,2026-11-18,no,no
+C107365,Giving Tuesday,2026-12-01,yes,yes
+C107365,Holiday email 2,2026-12-08,no,no
+C107375,Holiday email 1,2026-11-18,no,no
+C107375,Giving Tuesday,2026-12-01,yes,yes
+C107375,Holiday email 2,2026-12-08,no,no
+C107376,Holiday email 1,2026-11-18,yes,yes
+C107376,Giving Tuesday,2026-12-01,no,no
+C107376,Holiday email 2,2026-12-08,yes,no
+C107380,Holiday email 1,2026-11-18,no,no
+C107380,Giving Tuesday,2026-12-01,no,no
+C107380,Holiday email 2,2026-12-08,yes,no
+C107384,Holiday email 1,2026-11-18,yes,yes
+C107384,Giving Tuesday,2026-12-01,yes,no
+C107384,Holiday email 2,2026-12-08,no,no
+C107388,Holiday email 1,2026-11-18,yes,yes
+C107388,Giving Tuesday,2026-12-01,yes,no
+C107388,Holiday email 2,2026-12-08,yes,no
+C107398,Holiday email 1,2026-11-18,yes,yes
+C107398,Giving Tuesday,2026-12-01,no,no
+C107398,Holiday email 2,2026-12-08,no,no
+C107399,Holiday email 1,2026-11-18,no,no
+C107399,Giving Tuesday,2026-12-01,yes,yes
+C107399,Holiday email 2,2026-12-08,no,no
+C107406,Holiday email 1,2026-11-18,yes,no
+C107406,Giving Tuesday,2026-12-01,yes,no
+C107406,Holiday email 2,2026-12-08,yes,yes
+C107412,Holiday email 1,2026-11-18,yes,no
+C107412,Giving Tuesday,2026-12-01,no,no
+C107412,Holiday email 2,2026-12-08,no,no
+C107418,Holiday email 1,2026-11-18,no,no
+C107418,Giving Tuesday,2026-12-01,yes,no
+C107418,Holiday email 2,2026-12-08,yes,yes
+C107424,Holiday email 1,2026-11-18,yes,no
+C107424,Giving Tuesday,2026-12-01,no,no
+C107424,Holiday email 2,2026-12-08,no,no
+C107427,Holiday email 1,2026-11-18,no,no
+C107427,Giving Tuesday,2026-12-01,no,no
+C107427,Holiday email 2,2026-12-08,yes,yes
+C107433,Holiday email 1,2026-11-18,no,no
+C107433,Giving Tuesday,2026-12-01,yes,no
+C107433,Holiday email 2,2026-12-08,no,no
+C107437,Holiday email 1,2026-11-18,no,no
+C107437,Giving Tuesday,2026-12-01,yes,no
+C107437,Holiday email 2,2026-12-08,yes,yes
+C107443,Holiday email 1,2026-11-18,no,no
+C107443,Giving Tuesday,2026-12-01,no,no
+C107443,Holiday email 2,2026-12-08,yes,no
+C107448,Holiday email 1,2026-11-18,no,no
+C107448,Giving Tuesday,2026-12-01,no,no
+C107448,Holiday email 2,2026-12-08,yes,no
+C107451,Holiday email 1,2026-11-18,no,no
+C107451,Giving Tuesday,2026-12-01,no,no
+C107451,Holiday email 2,2026-12-08,yes,no
+C107456,Holiday email 1,2026-11-18,yes,no
+C107456,Giving Tuesday,2026-12-01,no,no
+C107456,Holiday email 2,2026-12-08,no,no
+C107461,Holiday email 1,2026-11-18,yes,no
+C107461,Giving Tuesday,2026-12-01,no,no
+C107461,Holiday email 2,2026-12-08,no,no
+C107468,Holiday email 1,2026-11-18,no,no
+C107468,Giving Tuesday,2026-12-01,no,no
+C107468,Holiday email 2,2026-12-08,yes,no
+C107471,Holiday email 1,2026-11-18,yes,no
+C107471,Giving Tuesday,2026-12-01,yes,no
+C107471,Holiday email 2,2026-12-08,yes,no
+C107477,Holiday email 1,2026-11-18,yes,no
+C107477,Giving Tuesday,2026-12-01,yes,no
+C107477,Holiday email 2,2026-12-08,no,no
+C107483,Holiday email 1,2026-11-18,yes,no
+C107483,Giving Tuesday,2026-12-01,yes,yes
+C107483,Holiday email 2,2026-12-08,no,no
+C107485,Holiday email 1,2026-11-18,no,no
+C107485,Giving Tuesday,2026-12-01,yes,yes
+C107485,Holiday email 2,2026-12-08,yes,no
+C107487,Holiday email 1,2026-11-18,no,no
+C107487,Giving Tuesday,2026-12-01,yes,yes
+C107487,Holiday email 2,2026-12-08,no,no
+C107493,Holiday email 1,2026-11-18,no,no
+C107493,Giving Tuesday,2026-12-01,no,no
+C107493,Holiday email 2,2026-12-08,no,no
+C107494,Holiday email 1,2026-11-18,yes,yes
+C107494,Giving Tuesday,2026-12-01,no,no
+C107494,Holiday email 2,2026-12-08,yes,no
+C107500,Holiday email 1,2026-11-18,yes,no
+C107500,Giving Tuesday,2026-12-01,no,no
+C107500,Holiday email 2,2026-12-08,no,no
+C107507,Holiday email 1,2026-11-18,no,no
+C107507,Giving Tuesday,2026-12-01,no,no
+C107507,Holiday email 2,2026-12-08,yes,no
+C107513,Holiday email 1,2026-11-18,yes,no
+C107513,Giving Tuesday,2026-12-01,no,no
+C107513,Holiday email 2,2026-12-08,no,no
+C107516,Holiday email 1,2026-11-18,no,no
+C107516,Giving Tuesday,2026-12-01,no,no
+C107516,Holiday email 2,2026-12-08,no,no
+C107517,Holiday email 1,2026-11-18,no,no
+C107517,Giving Tuesday,2026-12-01,yes,yes
+C107517,Holiday email 2,2026-12-08,yes,no
+C107518,Holiday email 1,2026-11-18,yes,no
+C107518,Giving Tuesday,2026-12-01,no,no
+C107518,Holiday email 2,2026-12-08,yes,no
+C107524,Holiday email 1,2026-11-18,no,no
+C107524,Giving Tuesday,2026-12-01,yes,no
+C107524,Holiday email 2,2026-12-08,yes,yes
+C107525,Holiday email 1,2026-11-18,yes,no
+C107525,Giving Tuesday,2026-12-01,yes,no
+C107525,Holiday email 2,2026-12-08,no,no
+C107531,Holiday email 1,2026-11-18,yes,no
+C107531,Giving Tuesday,2026-12-01,no,no
+C107531,Holiday email 2,2026-12-08,no,no
+C107542,Holiday email 1,2026-11-18,no,no
+C107542,Giving Tuesday,2026-12-01,no,no
+C107542,Holiday email 2,2026-12-08,no,no
+C107549,Holiday email 1,2026-11-18,yes,no
+C107549,Giving Tuesday,2026-12-01,no,no
+C107549,Holiday email 2,2026-12-08,yes,no
+C107555,Holiday email 1,2026-11-18,no,no
+C107555,Giving Tuesday,2026-12-01,yes,yes
+C107555,Holiday email 2,2026-12-08,no,no
+C107560,Holiday email 1,2026-11-18,no,no
+C107560,Giving Tuesday,2026-12-01,yes,no
+C107560,Holiday email 2,2026-12-08,yes,yes
+C107563,Holiday email 1,2026-11-18,yes,yes
+C107563,Giving Tuesday,2026-12-01,yes,no
+C107563,Holiday email 2,2026-12-08,yes,no
+C107569,Holiday email 1,2026-11-18,no,no
+C107569,Giving Tuesday,2026-12-01,no,no
+C107569,Holiday email 2,2026-12-08,yes,yes
+C107573,Holiday email 1,2026-11-18,yes,yes
+C107573,Giving Tuesday,2026-12-01,no,no
+C107573,Holiday email 2,2026-12-08,yes,no
+C107578,Holiday email 1,2026-11-18,yes,yes
+C107578,Giving Tuesday,2026-12-01,yes,no
+C107578,Holiday email 2,2026-12-08,yes,yes
+C107582,Holiday email 1,2026-11-18,yes,yes
+C107582,Giving Tuesday,2026-12-01,yes,no
+C107582,Holiday email 2,2026-12-08,yes,no
+C107585,Holiday email 1,2026-11-18,yes,no
+C107585,Giving Tuesday,2026-12-01,no,no
+C107585,Holiday email 2,2026-12-08,no,no
+C107588,Holiday email 1,2026-11-18,yes,no
+C107588,Giving Tuesday,2026-12-01,no,no
+C107588,Holiday email 2,2026-12-08,yes,no
+C107595,Holiday email 1,2026-11-18,yes,yes
+C107595,Giving Tuesday,2026-12-01,no,no
+C107595,Holiday email 2,2026-12-08,no,no
+C107596,Holiday email 1,2026-11-18,yes,no
+C107596,Giving Tuesday,2026-12-01,yes,yes
+C107596,Holiday email 2,2026-12-08,no,no
+C107597,Holiday email 1,2026-11-18,no,no
+C107597,Giving Tuesday,2026-12-01,yes,no
+C107597,Holiday email 2,2026-12-08,no,no
+C107601,Holiday email 1,2026-11-18,yes,no
+C107601,Giving Tuesday,2026-12-01,no,no
+C107601,Holiday email 2,2026-12-08,yes,yes
+C107606,Holiday email 1,2026-11-18,no,no
+C107606,Giving Tuesday,2026-12-01,yes,no
+C107606,Holiday email 2,2026-12-08,yes,yes
+C107610,Holiday email 1,2026-11-18,yes,no
+C107610,Giving Tuesday,2026-12-01,yes,no
+C107610,Holiday email 2,2026-12-08,no,no
+C107612,Holiday email 1,2026-11-18,yes,yes
+C107612,Giving Tuesday,2026-12-01,no,no
+C107612,Holiday email 2,2026-12-08,no,no
+C107620,Holiday email 1,2026-11-18,yes,no
+C107620,Giving Tuesday,2026-12-01,yes,no
+C107620,Holiday email 2,2026-12-08,no,no
+C107625,Holiday email 1,2026-11-18,yes,yes
+C107625,Giving Tuesday,2026-12-01,yes,yes
+C107625,Holiday email 2,2026-12-08,no,no
+C107629,Holiday email 1,2026-11-18,no,no
+C107629,Giving Tuesday,2026-12-01,yes,yes
+C107629,Holiday email 2,2026-12-08,no,no
+C107632,Holiday email 1,2026-11-18,no,no
+C107632,Giving Tuesday,2026-12-01,no,no
+C107632,Holiday email 2,2026-12-08,no,no
+C107640,Holiday email 1,2026-11-18,yes,no
+C107640,Giving Tuesday,2026-12-01,yes,no
+C107640,Holiday email 2,2026-12-08,no,no
+C107642,Holiday email 1,2026-11-18,no,no
+C107642,Giving Tuesday,2026-12-01,no,no
+C107642,Holiday email 2,2026-12-08,no,no
+C107644,Holiday email 1,2026-11-18,no,no
+C107644,Giving Tuesday,2026-12-01,yes,no
+C107644,Holiday email 2,2026-12-08,no,no
+C107647,Holiday email 1,2026-11-18,no,no
+C107647,Giving Tuesday,2026-12-01,yes,no
+C107647,Holiday email 2,2026-12-08,yes,yes
+C107648,Holiday email 1,2026-11-18,no,no
+C107648,Giving Tuesday,2026-12-01,yes,no
+C107648,Holiday email 2,2026-12-08,no,no
+C107662,Holiday email 1,2026-11-18,no,no
+C107662,Giving Tuesday,2026-12-01,no,no
+C107662,Holiday email 2,2026-12-08,yes,yes
+C107675,Holiday email 1,2026-11-18,yes,no
+C107675,Giving Tuesday,2026-12-01,no,no
+C107675,Holiday email 2,2026-12-08,no,no
+C107678,Holiday email 1,2026-11-18,yes,no
+C107678,Giving Tuesday,2026-12-01,no,no
+C107678,Holiday email 2,2026-12-08,yes,no
+C107679,Holiday email 1,2026-11-18,yes,no
+C107679,Giving Tuesday,2026-12-01,yes,no
+C107679,Holiday email 2,2026-12-08,yes,yes
+C107681,Holiday email 1,2026-11-18,yes,no
+C107681,Giving Tuesday,2026-12-01,no,no
+C107681,Holiday email 2,2026-12-08,yes,no
+C107683,Holiday email 1,2026-11-18,no,no
+C107683,Giving Tuesday,2026-12-01,yes,no
+C107683,Holiday email 2,2026-12-08,no,no
+C107685,Holiday email 1,2026-11-18,no,no
+C107685,Giving Tuesday,2026-12-01,no,no
+C107685,Holiday email 2,2026-12-08,no,no
+C107692,Holiday email 1,2026-11-18,yes,no
+C107692,Giving Tuesday,2026-12-01,yes,no
+C107692,Holiday email 2,2026-12-08,yes,no
+C107698,Holiday email 1,2026-11-18,yes,no
+C107698,Giving Tuesday,2026-12-01,no,no
+C107698,Holiday email 2,2026-12-08,yes,no
+C107706,Holiday email 1,2026-11-18,yes,no
+C107706,Giving Tuesday,2026-12-01,yes,yes
+C107706,Holiday email 2,2026-12-08,yes,no
+C107710,Holiday email 1,2026-11-18,no,no
+C107710,Giving Tuesday,2026-12-01,no,no
+C107710,Holiday email 2,2026-12-08,yes,no
+C107714,Holiday email 1,2026-11-18,yes,no
+C107714,Giving Tuesday,2026-12-01,no,no
+C107714,Holiday email 2,2026-12-08,no,no
