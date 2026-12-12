@@ -40,16 +40,15 @@ h1.serif em{display:block;font-style:italic;font-weight:400}
 
 /* ---- Today: centered intro, shaded rounded cards (same soft style as the other pages) ---- */
 body.today main.wrap{padding-bottom:64px}
-body.today .hero{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:22px;max-width:none;margin:48px 0 56px;padding-left:4px}
+body.today .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin:48px 0 56px}
 body.today .hero h1.serif{font-size:72px;line-height:1.04}
 body.today .hero .date{margin-top:14px;font-size:13px}
-body.today .hero .meta,body.today .hero .qa{justify-content:flex-start}
 body.today .hero .qa{margin-top:16px}
-body.today .lede{font-size:14px;line-height:1.7;max-width:440px;margin:0}
-body.today .lede mark{font-size:12.5px;padding:0 8px}
-@media (max-width:640px){body.today .hero h1.serif{font-size:48px}}
+body.today .lede{font-size:14.5px;line-height:1.75;max-width:460px;margin:0}
+body.today .lede mark{font-size:13px;padding:0 8px}
+@media (max-width:820px){body.today .hero{grid-template-columns:1fr;gap:24px}body.today .hero h1.serif{font-size:48px}}
 body.today .cards{gap:14px}
-body.today .dc{border-radius:22px;padding:16px 18px 18px;gap:8px}
+body.today .dc{border-radius:0;padding:16px 18px 18px;gap:8px}
 body.today .dc:nth-of-type(4n+1){background:#fffef4}
 body.today .dc:nth-of-type(4n+2){background:#eef1c9}
 body.today .dc:nth-of-type(4n+3){background:#f8dfd9}
