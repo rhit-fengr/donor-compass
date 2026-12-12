@@ -26,6 +26,7 @@ Deadline: **3:30 PM Central, December 12, 2026**. Public repository, README, and
 A second brain for the development team that sits beside Raiser's Edge. One HTML page with three tabs:
 
 - **Today:** opens with a good-morning briefing and the top 3 priorities. Then the day's 10 contacts appear as cards in 30-minute slots (Scott's are phone calls). Each card opens a profile with a written introduction, giving and contact history, a suggested ask, a tour-invite email (Calendly link) and a post-call debrief form.
+- **Outreach:** the week's plan for each person, with calls, emails and cards by day and time, a 0–100 score, due dates, and overdue, due-this-week and done status. Follow-ups from post-call debriefs appear automatically.
 - **Dashboard:** follow-ups waiting, giving compared with last year, team calls and cards, and which touches lead to gifts.
 - **Weekly report:** the week's gifts, the thank-yous still owed and who sends each, and a copy-as-email summary.
 

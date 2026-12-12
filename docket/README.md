@@ -34,9 +34,16 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
 - **Today:** full-color cards, one per donor, in **30-minute slots** from 9:00 with lunch from 12 to 1. The first call is introduced in a written paragraph with the key numbers highlighted (ZIP-area income, months as a donor, total given, usual gift date, volunteer hours, tours).
 - **Post-call debrief:** whether he reached them, how it went, any gift and amount, tour interest, next step and date, and notes. It's saved on his device, checks off the card, and copies a summary for Raiser's Edge.
 - **Tour invite email:** his Calendly link plus an editable email template (`{calendly}` marks where the link goes), saved on his device. "Copy email" puts the text on the clipboard; he adds the donor's name from Raiser's Edge and sends it from his own inbox. Donor Compass never sends anything.
+- **Outreach tab (the week's plan):** each person's next 24–30 contacts, laid out Monday to Friday (Lisa Tuesday to Thursday) at up to 8, 6 or 10 a day. Each row shows a time, the donor, the action (call, email or card), the reason, a 0–100 score, the due date with why, and a status: **Overdue · N days**, due today, due this week, upcoming or done. Overdue items come first. Follow-ups set in a post-call debrief appear automatically. Due-date rules:
+  - Thank-yous: 48 hours for $250+, otherwise a week.
+  - Failed cards: a month after the last successful gift.
+  - New donors: a welcome within 2 weeks of the first gift.
+  - Tour requests: booked within 2 weeks.
+  - Once-a-year donors: their usual date.
+  - Quiet large and DAF donors: by Dec 20.
 - **Age and gender:** in the profile stats, with older donors suggested for a call and younger donors for email. These come from `sample_demographics_INVENTED.csv`: **invented, random values**, never inferred from names. Swap in the real Raiser's Edge fields only if MCFB's data rules allow.
 
-Design: MCFB's logo, a palette of lemon `#FAFFBF`, olive `#B6BB7A`, cream `#FFFEF4`, khaki `#CCCAAB` and coral `#D55A55`, and Libre Franklin headings with Inter body text.
+Design: MCFB's logo, a palette of lemon `#FAFFBF`, olive `#B6BB7A`, cream `#FFFEF4`, khaki `#CCCAAB` and coral `#D55A55`, and Fraunces headings with Inter body text.
 
 ## Who owns what (from the team)
 

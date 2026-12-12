@@ -27,7 +27,8 @@ DATA = os.path.join(HERE, "..", "data")
 RULES = {
     "large_tier": 2500,      # best year or largest gift at/above this -> Scott
     "mid_tier": 500,         # at/above this -> Courtney; below -> Lisa
-    "agenda_size": 10,
+    "agenda_size": 10,       # Today tab: the first 10 of each person's outreach list
+    "outreach_size": {"Scott": 30, "Courtney": 24, "Lisa": 30},   # Outreach tab: the week's list
     "new_donor_days": 90,
     "recent_touch_days": 30,
     "once_a_year_window": (-21, 30),
@@ -310,6 +311,31 @@ def build(today):
                  + (f"First gift came by {c['first_gift_channel'].replace('DAF', 'DAF').lower().replace('daf', 'DAF')} on {first:%b %-d, %Y}. " if first else "")
                  + reasons[0])
 
+        # ---- when it's due ----
+        f0 = flags[0]
+        ye = dt.date(today.year, 12, 31) if today.month >= 7 else today + dt.timedelta(days=14)
+        if f0 == "Card failed":
+            last_rec = max((g["_date"] for g in gs if g["gift_type"] == "Recurring"), default=today)
+            due, due_why = last_rec + dt.timedelta(days=35), "a month after the last monthly gift went through"
+        elif f0 == "Not thanked":
+            g0 = unthanked[0]
+            quick = g0["_amt"] >= RULES["thank_quick"]
+            due, due_why = g0["_date"] + dt.timedelta(days=2 if quick else 7), "thank within 48 hours" if quick else "thank within a week"
+        elif f0 == "1st time":
+            due, due_why = first + dt.timedelta(days=14), "welcome within two weeks of the first gift"
+        elif f0 == "Year-end pledge":
+            due, due_why = ye, "pledged for year end"
+        elif f0 == "Asked for a tour":
+            due, due_why = tour_ask[-1]["_date"] + dt.timedelta(days=14), "book within two weeks of the request"
+        elif f0 == "Once a year" and usual:
+            due, due_why = usual, "their usual gift date"
+        elif f0 in ("Large donor", "DAF") and recent_gift:
+            due, due_why = mg[-1]["_date"] + dt.timedelta(days=2), "thank within 48 hours"
+        elif f0 in ("Large donor", "DAF"):
+            due, due_why = min(ye, dt.date(today.year, 12, 20)) if today.month == 12 else ye, "before year-end giving closes"
+        else:
+            due, due_why = today + dt.timedelta(days=7), "this week"
+
         timeline = []
         mt = defaultdict(float)
         for g in mg:
@@ -326,6 +352,7 @@ def build(today):
             "area_income": int(area["median_household_income"]) if area else None,
             "owner": owner, "rm": c["assigned_to"] or "Unassigned", "dns": dns, "recent_convo": bool(recent_convo),
             "has_phone": c["has_phone"] == "yes", "has_email": c["has_email"] == "yes",
+            "due": due.isoformat(), "due_why": due_why,
             "priority": tier, "channel": channel, "flags": flags, "reasons": reasons, "reason": reasons[0],
             "score": round(score, 1), "cap_score": round(cap_score), "cap_parts": parts,
             "ask": ask, "ask_note": ask_note, "talk": talk, "brief": brief, "variety": variety,
@@ -350,6 +377,9 @@ def build(today):
         })
 
     rows.sort(key=lambda r: -r["score"])
+    lo, hi = min(r["score"] for r in rows), max(r["score"] for r in rows)
+    for r in rows:
+        r["score100"] = round(100 * (r["score"] - lo) / (hi - lo)) if hi > lo else 50
     agenda, pool = {}, {}
     for who in PEOPLE:
         mine = [r for r in rows if r["owner"] == who and not r["dns"] and not r["recent_convo"]]
@@ -357,7 +387,7 @@ def build(today):
         if who == "Scott":  # Scott's agenda is phone calls
             calls = [r for r in mine if r["channel"] == "Phone"]
             mine = calls + [r for r in mine if r["channel"] != "Phone"]
-        agenda[who] = mine[:RULES["agenda_size"]]
+        agenda[who] = mine[:RULES["outreach_size"][who]]
 
     # ---------------- dashboard ----------------
     fy = fy_of(today)
@@ -491,7 +521,7 @@ def main():
             "logo": logo_uri()}
     with open(os.path.join(HERE, "template.html")) as f:
         page = f.read()
-    blob = json.dumps({"meta": meta, "agenda": agenda, "dash": dash, "weeks": weeks}).replace("</", "<\\/")
+    blob = json.dumps({"meta": meta, "outreach": agenda, "dash": dash, "weeks": weeks}).replace("</", "<\\/")
     page = page.replace("/*__DATA__*/null", blob)
     with open(os.path.join(HERE, "docket.html"), "w") as f:
         f.write(page)
@@ -501,11 +531,13 @@ def main():
                     "suggested_ask", "capacity_score", "do_not_solicit"])
         for who, rows in agenda.items():
             for i, r in enumerate(rows, 1):
+                if i > RULES["agenda_size"]:
+                    break
                 lt = r["last_touch"]
                 w.writerow([who, i, r["id"], r["priority"], r["channel"], r["reason"],
                             f"{lt['type']} {lt['date']}" if lt else "", r["ask"] or "", r["cap_score"], "yes" if r["dns"] else "no"])
     for who in PEOPLE:
-        print(f"{who}: agenda {len(agenda[who])} of {pool[who]}; channels {Counter(r['channel'] for r in agenda[who])}")
+        print(f"{who}: outreach {len(agenda[who])} of {pool[who]}; channels {Counter(r['channel'] for r in agenda[who])}; overdue {sum(r['due'] < today.isoformat() for r in agenda[who])}")
     print("week", weeks[0]["label"], weeks[0]["count"], "gifts", weeks[0]["total"])
 
 
