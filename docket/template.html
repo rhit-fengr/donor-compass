@@ -6,13 +6,13 @@
 <title>Donor Compass · Montgomery County Food Bank</title>
 <meta name="claude:search" content="Donor Compass, a daily call planner for a food bank's development team. It opens with a good-morning briefing and top three priorities, then shows the day's donor calls as small cards on a lemon background in 30-minute slots. Each card opens a donor profile with a written introduction, giving and contact history, a suggested ask, a tour-invite email and a post-call debrief form. It also has a team dashboard and a weekly giving report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--lemon:#faffbf;--olive:#b6bb7a;--cream:#fffef4;--khaki:#cccaab;--coral:#d55a55;
 --ink:#23251a;--mute:#6f7158;--line:#e6e4cf;--deepcoral:#a83a36;--olivedk:#5d6130;
 --bg:var(--cream);--card:#fff;--red:var(--coral);--green:var(--olivedk);--r:22px;--sh:0 1px 2px rgba(35,37,26,.05),0 8px 22px rgba(35,37,26,.06)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Albert Sans",-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 body.today{background:var(--lemon)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
@@ -20,7 +20,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 h1.serif{font-size:50px;line-height:1.02;font-weight:600;margin:0;letter-spacing:-.025em}
 h1.serif em{display:block;font-style:italic;font-weight:400}
 .sp h1 em{font-style:italic;font-weight:400}
-.lede,.intro,.dc .why,.sp li span,.date,.lunch,.debriefs .card{font-family:Inter,sans-serif!important}
+.lede,.intro,.dc .why,.sp li span,.date,.lunch,.debriefs .card{font-family:"Albert Sans",sans-serif!important}
 .date{font-family:Fraunces,Georgia,serif;font-size:13px;margin-top:8px}
 .mute{color:var(--mute)}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px}
@@ -38,42 +38,30 @@ h1.serif em{display:block;font-style:italic;font-weight:400}
 #review button:disabled{opacity:.45}
 #review textarea{width:100%;font:inherit}
 
-/* ---- Today: editorial / high-end look ---- */
-body.today{background:#f4f2e8}
-body.today .bar{background:#f4f2e8!important;border-bottom:1px solid var(--ink)}
-body.today .tabs,body.today .who{box-shadow:none;background:none;border-radius:0;padding:0;gap:4px}
-body.today .tabs a,body.today #who button{border-radius:0;background:none;color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;min-height:0;border-bottom:1px solid transparent}
-body.today .tabs a.on,body.today .tabs a[aria-current],body.today #who button.on{background:none;color:var(--ink);border-bottom:1px solid var(--ink)}
-body.today .logo{border-radius:0}
-body.today #upBtn{border-radius:0;box-shadow:none;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
-body.today h1.serif{font-weight:400;font-size:46px;color:#1f3a34}
-body.today h1.serif em{font-weight:400}
-body.today .hero{align-items:start;margin:34px 0 34px}
-body.today .lede{font-family:Fraunces,Georgia,serif!important;font-size:16.5px;line-height:1.65;max-width:560px}
-body.today .lede mark{background:none;border-radius:0;padding:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:inherit;border-bottom:1px solid var(--coral)}
-body.today .meta span{background:none;box-shadow:none;border-radius:0;border:1px solid var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px}
-body.today .btn{border-radius:0;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;box-shadow:none;border:1px solid var(--ink)}
-body.today .btn.ghost,body.today .btn.coral{background:none;color:var(--ink)}
-body.today .btn.coral{border-color:var(--coral);color:var(--deepcoral)}
-body.today .cards{gap:0;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink);align-items:stretch}
-body.today .dc{background:#f7f6ee;border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:0 0 14px;min-height:0;gap:6px;overflow:hidden}
-body.today .dc:hover{transform:none;box-shadow:none;background:#fff}
-body.today .dc::before{content:"";display:block;height:92px;border-bottom:1px solid var(--ink);background:radial-gradient(circle at 26% 74%,var(--coral) 0 8px,transparent 9px),radial-gradient(circle at 44% 74%,var(--coral) 0 8px,transparent 9px),linear-gradient(to bottom,var(--bandA) 0 58%,var(--bandB) 58%)}
-body.today .dc:nth-child(4n+1){--bandA:#a9dbe6;--bandB:#f1ec9c}
-body.today .dc:nth-child(4n+2){--bandA:#c8d77f;--bandB:#e2ebc0}
-body.today .dc:nth-child(4n+3){--bandA:#e9b4b4;--bandB:#f5dede}
-body.today .dc:nth-child(4n){--bandA:#c9e2b8;--bandB:#b9dfe8}
-body.today .dc .tp,body.today .dc .id,body.today .dc .why,body.today .dc .ft{padding:0 14px}
-body.today .dc .tp{flex-direction:row-reverse;margin-top:6px}
-body.today .dc .t{background:none;padding:0;border-radius:0;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-body.today .dc .ck{border-radius:0;width:20px;height:20px;border:1px solid var(--ink);background:none;font-size:11px}
-body.today .dc .ck.on{background:var(--ink);border-color:var(--ink)}
-body.today .dc .id{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:19px;letter-spacing:0}
-body.today .dc .why{font-size:13.5px}
-body.today .dc .ft{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+/* ---- Today: centered intro, shaded rounded cards (same soft style as the other pages) ---- */
+body.today main.wrap{padding-bottom:64px}
+body.today .hero{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:22px;max-width:none;margin:48px 0 56px;padding-left:4px}
+body.today .hero h1.serif{font-size:72px;line-height:1.04}
+body.today .hero .date{margin-top:14px;font-size:13px}
+body.today .hero .meta,body.today .hero .qa{justify-content:flex-start}
+body.today .hero .qa{margin-top:16px}
+body.today .lede{font-size:14px;line-height:1.7;max-width:440px;margin:0}
+body.today .lede mark{font-size:12.5px;padding:0 8px}
+@media (max-width:640px){body.today .hero h1.serif{font-size:48px}}
+body.today .cards{gap:14px}
+body.today .dc{border-radius:22px;padding:16px 18px 18px;gap:8px}
+body.today .dc:nth-of-type(4n+1){background:#fffef4}
+body.today .dc:nth-of-type(4n+2){background:#eef1c9}
+body.today .dc:nth-of-type(4n+3){background:#f8dfd9}
+body.today .dc:nth-of-type(4n){background:#e9e7cf}
 body.today .dc .dot{display:none}
-body.today .lunch{font-size:12px;margin:0;padding:12px 14px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);justify-content:center;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mute);grid-column:1/-1}
+body.today .dc .ck{background:#fff}
+body.today .lunch{background:var(--olive);color:var(--ink);font-style:normal;font-weight:600;font-size:13px;justify-content:center;border-radius:18px;padding:12px 18px}
 body.today .lunch::before,body.today .lunch::after{display:none}
+body.today .debriefs{margin-top:48px}
+.who select{appearance:none;-webkit-appearance:none;width:auto;min-height:40px;border:0;border-radius:999px;padding:8px 38px 8px 16px;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center;color:#fff;font:600 13.5px/1.2 "Albert Sans",sans-serif;cursor:pointer}
+.who select:hover{background-color:var(--deepcoral)}
+.who select option{background:#fff;color:var(--ink)}
 </style>
 </head>
 <body class="today">
@@ -116,7 +104,7 @@ body.today .bar{background:color-mix(in srgb,var(--lemon) 88%,transparent)}
 .priv{font-size:12px;color:var(--mute);margin:16px 0 0;line-height:1.5}
 .nm{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.25;margin-top:2px}
 .dc .id .nm{font-size:16px}
-.idb .nm{font-size:13.5px;font-family:Inter,sans-serif;font-weight:500;text-decoration:none}
+.idb .nm{font-size:13.5px;font-family:"Albert Sans",sans-serif;font-weight:500;text-decoration:none}
 </style>
 <header class="bar"><div class="barin">
   <div class="brand"><img id="dclogo" class="dclogo" alt="Donor Compass" hidden><b id="dcname">Donor Compass</b><span class="logo" id="logo" title="Montgomery County Food Bank"></span></div>
@@ -129,7 +117,7 @@ body.today .bar{background:color-mix(in srgb,var(--lemon) 88%,transparent)}
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end;margin:18px 0 26px}
 .lede{font-size:18px;line-height:1.7;margin:0}
-.lede mark{white-space:nowrap;background:var(--olive);color:var(--ink);border-radius:999px;padding:1px 9px;font-family:Inter,sans-serif;font-weight:600;font-size:14px}
+.lede mark{white-space:nowrap;background:var(--olive);color:var(--ink);border-radius:999px;padding:1px 9px;font-family:"Albert Sans",sans-serif;font-weight:600;font-size:14px}
 .lede .go{display:inline-flex;margin-top:12px}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .meta span{background:var(--cream);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;box-shadow:var(--sh)}
@@ -208,7 +196,7 @@ h2{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
 .ofil .sep{width:1px;height:24px;background:var(--khaki);margin:0 6px}
 .oday{margin-top:18px}
 .oday h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;letter-spacing:-.02em;margin:0 0 8px;display:flex;align-items:baseline;gap:10px}
-.oday h3 small{font-family:Inter,sans-serif;font-size:12.5px;font-weight:500;color:var(--mute)}
+.oday h3 small{font-family:"Albert Sans",sans-serif;font-size:12.5px;font-weight:500;color:var(--mute)}
 .otab{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
 .orow{display:grid;grid-template-columns:76px 112px 82px minmax(0,1fr) 120px 150px 40px;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);font-size:13.5px}
 .orow:first-child{border-top:0}
@@ -310,8 +298,8 @@ table.g td.n,table.g th.n{text-align:right}table.g td.n{font-weight:600}
 .dr h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.03em;font-size:34px;margin:4px 0 2px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
 .intro{background:var(--lemon);border-radius:22px;padding:20px 22px;font-family:Fraunces,Georgia,serif;font-size:16.5px;line-height:1.75}
-.intro mark{white-space:nowrap;background:var(--olive);color:var(--ink);border-radius:999px;padding:1px 9px;font-family:Inter,sans-serif;font-weight:600;font-size:13.5px}
-.intro small{display:block;font-family:Inter,sans-serif;font-size:12.5px;color:var(--olivedk);margin-top:10px;line-height:1.5}
+.intro mark{white-space:nowrap;background:var(--olive);color:var(--ink);border-radius:999px;padding:1px 9px;font-family:"Albert Sans",sans-serif;font-weight:600;font-size:13.5px}
+.intro small{display:block;font-family:"Albert Sans",sans-serif;font-size:12.5px;color:var(--olivedk);margin-top:10px;line-height:1.5}
 .qa{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 .facts .card{padding:13px 14px;border-radius:18px}
@@ -980,8 +968,8 @@ function weekly(){
 
 // ---------- shell ----------
 function whoBar(){
-  $("#who").innerHTML = Object.keys(meta.people).map(p => `<button class="${p === who ? "on" : ""}" data-p="${p}">${p}</button>`).join("");
-  document.querySelectorAll("#who [data-p]").forEach(b => b.onclick = () => { who = b.dataset.p; whoBar(); route(); splash(false); });
+  $("#who").innerHTML = `<select id="whoSel" aria-label="Whose list">${Object.keys(meta.people).map(p => `<option value="${p}"${p === who ? " selected" : ""}>${p}</option>`).join("")}</select>`;
+  $("#whoSel").onchange = e => { who = e.target.value; whoBar(); route(); splash(false); };
 }
 function route(){
   const V = ["today", "outreach", "dashboard", "weekly"];
