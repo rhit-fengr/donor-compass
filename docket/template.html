@@ -42,16 +42,19 @@ h1.serif em{display:block;font-style:italic;font-weight:400}
 body.today{background:var(--lemon)}
 body.today .bar{background:var(--lemon)!important;border-bottom:1px solid var(--ink)}
 body.today .barin{padding:16px 24px}
-body.today .tabs,body.today .who{box-shadow:none;background:none;border-radius:0;padding:0;gap:6px}
-body.today .tabs a,body.today .who button{border-radius:0;background:none;color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;min-height:0;border-bottom:1px solid transparent}
-body.today .tabs a.on,body.today .who button.on{background:none;color:var(--ink);border-bottom:1px solid var(--ink)}
+body.today .tabs{box-shadow:none;background:none;border-radius:0;padding:0;gap:6px}
+body.today .who{box-shadow:none;background:none;padding:0}
+body.today .tabs a{border-radius:0;background:none;color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;min-height:0;border-bottom:1px solid transparent}
+body.today .tabs a.on{background:none;color:var(--ink);border-bottom:1px solid var(--ink)}
 body.today .logo{border-radius:0}
 body.today #upBtn{border-radius:0;box-shadow:none;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
 body.today main.wrap{padding-top:8px;padding-bottom:64px}
 body.today h1.serif{font-weight:400;font-size:52px;line-height:1.05}
 body.today h1.serif em{font-weight:400}
-body.today .hero{align-items:start;margin:48px 0 56px;gap:56px}
-body.today .lede{font-size:15.5px;line-height:1.75;max-width:560px}
+body.today .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px;max-width:680px;margin:48px auto 64px}
+body.today .hero .meta,body.today .hero .qa{justify-content:center}
+body.today .hero .qa{margin-top:18px}
+body.today .lede{font-size:15.5px;line-height:1.75;max-width:600px;margin:0 auto}
 body.today .lede mark{background:var(--olive);border-radius:999px;padding:1px 9px;font-weight:600;font-size:13.5px}
 body.today .date{margin-top:14px}
 body.today .meta{margin-top:22px;gap:8px}
@@ -60,17 +63,12 @@ body.today .btn{border-radius:0;font-size:10.5px;letter-spacing:.16em;text-trans
 body.today .btn.ghost{background:none;color:var(--ink)}
 body.today .btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
 body.today .cards{gap:0;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
-body.today .dc{background:var(--cream);border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:0 0 20px;min-height:0;gap:8px;overflow:hidden}
+body.today .dc{background:var(--cream);border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:18px 0 20px;min-height:0;gap:8px;overflow:hidden}
 body.today .dc:hover{transform:none;box-shadow:none;background:#fff}
-body.today .dc::before{content:"";display:block;height:104px;border-bottom:1px solid var(--ink);margin-bottom:6px;background:radial-gradient(circle at 26% 76%,var(--dot) 0 8px,transparent 9px),radial-gradient(circle at 42% 76%,var(--dot) 0 8px,transparent 9px),linear-gradient(to bottom,var(--bandA) 0 60%,var(--bandB) 60%)}
-body.today .dc:nth-child(4n+1){--bandA:var(--cream);--bandB:var(--olive);--dot:var(--coral)}
-body.today .dc:nth-child(4n+2){--bandA:var(--olive);--bandB:var(--khaki);--dot:var(--coral)}
-body.today .dc:nth-child(4n+3){--bandA:var(--coral);--bandB:var(--lemon);--dot:var(--ink)}
-body.today .dc:nth-child(4n){--bandA:var(--khaki);--bandB:var(--cream);--dot:var(--coral)}
 body.today .dc .tp,body.today .dc .id,body.today .dc .why,body.today .dc .ft{padding:0 18px}
 body.today .dc .tp{flex-direction:row-reverse;margin-top:4px}
 body.today .dc .t{background:none;padding:0;border-radius:0;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-body.today .dc .ck{border-radius:0;width:20px;height:20px;border:1px solid var(--ink);background:none;font-size:11px}
+body.today .dc .ck{border-radius:50%;width:24px;height:24px;border:1.5px solid var(--ink);background:none;font-size:12px}
 body.today .dc .ck.on{background:var(--ink);border-color:var(--ink)}
 body.today .dc .id{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;letter-spacing:0;margin-top:4px}
 body.today .dc .why{font-size:13.5px;line-height:1.5}
@@ -79,6 +77,9 @@ body.today .dc .dot{display:none}
 body.today .lunch{grid-column:1/-1;font-size:10.5px;margin:0;padding:14px 18px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);justify-content:center;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--ink);background:var(--cream)}
 body.today .lunch::before,body.today .lunch::after{display:none}
 body.today .debriefs{margin-top:56px}
+.who select{appearance:none;-webkit-appearance:none;width:auto;min-height:40px;border:0;border-radius:999px;padding:8px 38px 8px 16px;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center;color:#fff;font:600 13.5px/1.2 "Albert Sans",sans-serif;cursor:pointer}
+.who select:hover{background-color:var(--deepcoral)}
+.who select option{background:#fff;color:var(--ink)}
 </style>
 </head>
 <body class="today">
@@ -985,8 +986,8 @@ function weekly(){
 
 // ---------- shell ----------
 function whoBar(){
-  $("#who").innerHTML = Object.keys(meta.people).map(p => `<button class="${p === who ? "on" : ""}" data-p="${p}">${p}</button>`).join("");
-  document.querySelectorAll("#who [data-p]").forEach(b => b.onclick = () => { who = b.dataset.p; whoBar(); route(); splash(false); });
+  $("#who").innerHTML = `<select id="whoSel" aria-label="Whose list">${Object.keys(meta.people).map(p => `<option value="${p}"${p === who ? " selected" : ""}>${p}</option>`).join("")}</select>`;
+  $("#whoSel").onchange = e => { who = e.target.value; whoBar(); route(); splash(false); };
 }
 function route(){
   const V = ["today", "outreach", "dashboard", "weekly"];
