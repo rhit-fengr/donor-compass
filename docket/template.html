@@ -3,69 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Docket · Montgomery County Food Bank</title>
-<meta name="claude:search" content="A daily donor call schedule and team dashboard for a food bank's development team. Today's Calls lists ten timed donor calls by ID; clicking one opens a donor profile with giving and contact history, call context and a suggested ask. A dashboard tab shows follow-ups, giving and team activity, and a weekly report tab lists the week's gifts and the thank-yous to send.">
+<title>Donor Compass · Montgomery County Food Bank</title>
+<meta name="claude:search" content="Donor Compass, a daily call planner for a food bank's development team. It opens with a good-morning briefing and top three priorities, then shows the day's donor calls as small cards on a lemon background in 30-minute slots. Each card opens a donor profile with a written introduction, giving and contact history, a suggested ask, a tour-invite email and a post-call debrief form. It also has a team dashboard and a weekly giving report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eceef2;--card:#fff;--ink:#17191c;--mute:#7d838c;--line:#e2e5ea;
---red:#ea3644;--deep:#9f121d;--green:#009927;--lime:#71c000;--amber:#d98a12;
---blush:#fbe7e4;--pill:#f5c9c3;--pillink:#7a1b22;--r:24px;--sh:0 1px 2px rgba(23,25,28,.04),0 8px 22px rgba(23,25,28,.05)}
+:root{color-scheme:light;--lemon:#faffbf;--olive:#b6bb7a;--cream:#fffef4;--khaki:#cccaab;--coral:#d55a55;
+--ink:#23251a;--mute:#6f7158;--line:#e6e4cf;--deepcoral:#a83a36;--olivedk:#5d6130;
+--bg:var(--cream);--card:#fff;--red:var(--coral);--green:var(--olivedk);--r:22px;--sh:0 1px 2px rgba(35,37,26,.05),0 8px 22px rgba(35,37,26,.06)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Montserrat,Gotham,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body.today{background:var(--lemon)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.serif{font-family:"Libre Baskerville",Georgia,serif}
-h1.serif{font-size:44px;line-height:1.08;font-weight:400;margin:0;letter-spacing:-.01em}
-h1.serif em{display:block}
-.date{font-family:"Libre Baskerville",Georgia,serif;font-size:13px;margin-top:8px}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.serif{font-family:"Libre Franklin",Inter,sans-serif}
+h1.serif{font-size:50px;line-height:1.02;font-weight:800;margin:0;letter-spacing:-.035em}
+h1.serif em{display:block;font-style:normal}
+.sp h1 em{font-style:normal}
+.lede,.intro,.dc .why,.sp li span,.date,.lunch,.debriefs .card{font-family:Inter,sans-serif!important}
+.date{font-family:"Libre Franklin",Inter,sans-serif;font-size:13px;margin-top:8px}
 .mute{color:var(--mute)}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px 22px}
-.lab{font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:.01em}
+.lab{font-size:11.5px;font-weight:600;color:var(--mute)}
 .big{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#eef0f3}
-.pill.red{background:var(--red);color:#fff}.pill.amber{background:#fbe6c4;color:#7a4b00}.pill.green{background:#dcf2d4;color:#1f5f16}.pill.dark{background:var(--ink);color:#fff}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:#f1f0e2}
+.pill.red{background:var(--coral);color:#fff}.pill.amber{background:#f3e2b8;color:#6a4b06}.pill.green{background:#e6ebc6;color:var(--olivedk)}.pill.dark{background:var(--ink);color:#fff}
+.btn{background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:600;min-height:44px}
+.btn.coral{background:var(--coral)}.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="today">
 <style>
-.bar{position:sticky;top:0;z-index:5;background:rgba(236,238,242,.88);backdrop-filter:blur(10px)}
-.barin{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px;margin-right:auto}
-.brand i{width:10px;height:10px;border-radius:50%;background:var(--red)}
-.tabs,.who{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:var(--sh)}
-.tabs a,.who button{padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--mute);text-decoration:none;min-height:40px;display:flex;align-items:center}
-.tabs a.on,.who button.on{background:var(--ink);color:#fff}
-.who button.on{background:var(--red)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+body.today .bar{background:color-mix(in srgb,var(--lemon) 88%,transparent)}
+.barin{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.logo{background:var(--coral);border-radius:14px;padding:7px 12px;display:flex}
+.logo img{height:30px;width:auto;display:block}
+.brand b{font-family:"Libre Franklin",Inter,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.tabs,.who{display:flex;background:var(--cream);border-radius:999px;padding:4px;box-shadow:var(--sh)}
+.tabs a,.who button{padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--mute);text-decoration:none;min-height:40px;display:flex;align-items:center}
+.tabs a.on{background:var(--ink);color:#fff}
+.who button.on{background:var(--coral);color:#fff}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 24px 60px}
 </style>
 <header class="bar"><div class="barin">
-  <div class="brand"><i></i>Montgomery County Food Bank · Docket</div>
+  <div class="brand"><span class="logo" id="logo"></span><b>Donor Compass</b></div>
   <nav class="tabs" aria-label="Views"><a href="#today" data-t="today">Today</a><a href="#dashboard" data-t="dashboard">Dashboard</a><a href="#weekly" data-t="weekly">Weekly report</a></nav>
   <div class="who" id="who" aria-label="Whose list"></div>
 </div></header>
 
 <main class="wrap">
 <style>
-.sched{background:var(--blush);border-radius:36px;padding:40px 44px 30px;max-width:820px;margin:8px auto 0}
-.sched .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.sumry{font-size:12.5px;color:var(--pillink);text-align:right;line-height:1.7}
-.sumry b{font-size:15px}
-.rows{margin-top:34px;display:flex;flex-direction:column;gap:6px}
-.row{display:grid;grid-template-columns:84px auto minmax(20px,1fr) 30px;align-items:center;gap:12px;text-align:left;width:100%;padding:6px 4px;border-radius:14px;transition:background .15s}
-.row:hover{background:rgba(255,255,255,.55)}
-.row .t{background:var(--pill);color:var(--pillink);font-size:12px;font-weight:600;border-radius:999px;padding:3px 0;text-align:center}
-.row .w{font-family:"Libre Baskerville",Georgia,serif;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .w b{font-family:Montserrat,sans-serif;font-weight:600;font-size:13.5px;margin-right:8px}
-.row .w span{font-size:12.5px;color:var(--pillink);opacity:.8;margin-left:8px;font-family:Montserrat,sans-serif}
-.row .ln{height:1px;background:var(--pill)}
-.row .ck{width:24px;height:24px;border-radius:50%;background:var(--pill);border:5px solid var(--pill);box-shadow:inset 0 0 0 20px #c58a85;justify-self:end}
-.row .ck.on{box-shadow:inset 0 0 0 20px var(--deep)}
-.row.done .w{text-decoration:line-through;opacity:.55}
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--pillink);margin-top:26px;opacity:.85}
-.under{max-width:820px;margin:16px auto 0;font-size:12.5px;color:var(--mute);text-align:center}
-@media (max-width:640px){.sched{padding:28px 18px;border-radius:26px}.row{grid-template-columns:70px minmax(0,1fr) 26px}.row .ln{display:none}.row .w span{display:none}.row .w{white-space:normal;line-height:1.35}.row .w b{display:block}h1.serif{font-size:36px}.sumry{text-align:left}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end;margin:18px 0 26px}
+.lede{font-size:18px;line-height:1.7;margin:0}
+.lede mark{white-space:nowrap;background:var(--olive);color:var(--ink);border-radius:999px;padding:1px 9px;font-family:Inter,sans-serif;font-weight:600;font-size:14px}
+.lede .go{display:inline-flex;margin-top:12px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.meta span{background:var(--cream);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;box-shadow:var(--sh)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.dc{background:var(--cream);border:1.5px solid var(--khaki);border-radius:22px;padding:14px 16px 16px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:168px;transition:transform .15s,box-shadow .15s;position:relative}
+.dc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(35,37,26,.1)}
+.dc .tp{display:flex;justify-content:space-between;align-items:center}
+.dc .t{background:var(--olive);font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px}
+.dc .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--khaki);background:#fff;display:grid;place-items:center;font-size:13px;color:#fff}
+.dc .ck.on{background:var(--coral);border-color:var(--coral)}
+.dc .id{font-weight:700;font-size:15px;letter-spacing:.01em}
+.dc .why{font-family:"Libre Franklin",Inter,sans-serif;font-size:14px;line-height:1.45}
+.dc .ft{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--mute)}
+.dc .ft b{color:var(--deepcoral)}
+.dc .dot{position:absolute;left:16px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--lemon)}
+.dc .dot.High{background:var(--coral)}.dc .dot.Medium{background:#e4b350}.dc .dot.Low{background:var(--olive)}
+.dc.done{opacity:.55}.dc.done .id{text-decoration:line-through}
+.lunch{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-family:"Libre Franklin",Inter,sans-serif;font-style:italic;color:var(--olivedk);font-size:14px}
+.lunch::before,.lunch::after{content:"";flex:1;height:1px;background:var(--olive)}
+.debriefs{margin-top:30px}
+.debriefs h2{font-family:"Libre Franklin",Inter,sans-serif;font-weight:800;letter-spacing:-.02em;font-size:24px;margin:0 0 10px}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dlist .card{background:var(--cream);font-size:13px}
+.under{font-size:12.5px;color:var(--olivedk);text-align:center;margin-top:22px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}h1.serif{font-size:38px}}
 </style>
 <section id="v-today"></section>
 
@@ -73,18 +91,18 @@ h1.serif em{display:block}
 .dh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:8px 0 22px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .kpis .card small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
-.up{color:var(--green);font-weight:600}.down{color:var(--red);font-weight:600}
+.up{color:var(--olivedk);font-weight:700}.down{color:var(--coral);font-weight:700}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.fu{background:#f6f7f9;border-radius:18px;padding:14px;text-align:left}
+.fu{background:var(--lemon);border-radius:18px;padding:14px;text-align:left}
 .fu .big{font-size:28px}
 .fu small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 h2{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
 .sub{font-size:12px;color:var(--mute);margin:0 0 10px}
 .mbars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:14px}
-.mbars div{flex:1;display:flex;align-items:flex-end;gap:3px;height:100%;position:relative}
-.mbars i{flex:1;border-radius:6px 6px 2px 2px;background:#d8dce2;display:block}
-.mbars i.now{background:var(--red)}
+.mbars div{flex:1;display:flex;align-items:flex-end;gap:3px;height:100%}
+.mbars i{flex:1;border-radius:6px 6px 2px 2px;background:var(--khaki);display:block}
+.mbars i.now{background:var(--coral)}
 .mlab{display:flex;gap:10px;font-size:11px;color:var(--mute);margin-top:6px}.mlab span{flex:1;text-align:center}
 .key{display:flex;gap:14px;font-size:12px;color:var(--mute)}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .team{width:100%;border-collapse:collapse;font-size:13px}
@@ -92,13 +110,15 @@ h2{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
 .team th:first-child,.team td:first-child{text-align:left}
 .team td{padding:9px 4px;border-top:1px solid var(--line);text-align:right}
 .spark{display:inline-flex;align-items:flex-end;gap:2px;height:22px;vertical-align:middle}
-.spark i{width:6px;background:var(--red);border-radius:2px;opacity:.75}
+.spark i{width:6px;background:var(--coral);border-radius:2px;opacity:.8}
 .feed{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
 .feed li{display:grid;grid-template-columns:58px 76px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
 .feed li:first-child{border-top:0}
 .conv{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .conv div{display:grid;grid-template-columns:120px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px}
-.conv b{display:block;height:10px;border-radius:6px;background:var(--green)}
+.track{background:#f1f0e2;border-radius:6px;height:10px}.fill{display:block;height:10px;border-radius:6px;background:var(--olive)}
+.abar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 70px;gap:10px;align-items:center;font-size:12.5px;padding:5px 0}
+.abar .fill{background:var(--coral)}
 .scroll{overflow-x:auto}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -106,21 +126,16 @@ h2{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
 
 <style>
 .wk{display:flex;align-items:center;gap:8px}
-.wk button:not(.copy){width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:var(--sh);font-size:16px}
-.wk button:disabled{opacity:.35}
+.wk .arr{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:var(--sh);font-size:16px}
+.wk .arr:disabled{opacity:.35}
 .wk span{font-weight:600;min-width:150px;text-align:center}
 table.g{width:100%;border-collapse:collapse;font-size:13px}
 table.g th{font-size:11px;color:var(--mute);font-weight:600;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 table.g td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-table.g td.n{text-align:right;font-weight:600}
-table.g th.n{text-align:right}
+table.g td.n,table.g th.n{text-align:right}table.g td.n{font-weight:600}
 .ty{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
-.ty:first-of-type{border-top:0}
-.ty input{width:20px;height:20px;accent-color:var(--red)}
+.ty input{width:20px;height:20px;accent-color:var(--coral)}
 .ty.done .what{text-decoration:line-through;opacity:.5}
-.abar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 70px;gap:10px;align-items:center;font-size:12.5px;padding:5px 0}
-.abar b{display:block;height:10px;border-radius:6px;background:var(--red)}
-.copy{background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;min-height:44px}
 @media (max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;text-align:left!important}}
 </style>
 <section id="v-weekly" hidden></section>
@@ -128,58 +143,87 @@ table.g th.n{text-align:right}
 </main>
 
 <style>
-.ov{position:fixed;inset:0;background:rgba(23,25,28,.28);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov{position:fixed;inset:0;background:rgba(35,37,26,.3);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 .ov.on{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--bg);z-index:21;overflow:auto;transform:translateX(100%);transition:transform .25s ease;padding:26px 28px 48px}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(740px,100%);background:var(--cream);z-index:21;overflow:auto;transform:translateX(100%);transition:transform .25s ease;padding:26px 28px 48px}
 .dr.on{transform:none}
-.dr .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--sh);font-size:18px}
-.dr h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;font-size:34px;margin:4px 0 2px}
+.x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:var(--sh);font-size:18px}
+.dr h3{font-family:"Libre Franklin",Inter,sans-serif;font-weight:800;letter-spacing:-.03em;font-size:34px;margin:4px 0 2px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px}
-.brief{background:var(--blush);border-radius:22px;padding:18px 20px;font-family:"Libre Baskerville",Georgia,serif;font-size:15.5px;line-height:1.65}
-.brief small{display:block;font-family:Montserrat,sans-serif;font-size:12.5px;color:var(--pillink);margin-top:10px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.facts .card{padding:14px 16px;border-radius:18px}
-.facts b{display:block;font-size:17px;margin-top:3px;font-weight:600}
+.intro{background:var(--lemon);border-radius:22px;padding:20px 22px;font-family:"Libre Franklin",Inter,sans-serif;font-size:16.5px;line-height:1.75}
+.intro mark{white-space:nowrap;background:var(--olive);color:var(--ink);border-radius:999px;padding:1px 9px;font-family:Inter,sans-serif;font-weight:600;font-size:13.5px}
+.intro small{display:block;font-family:Inter,sans-serif;font-size:12.5px;color:var(--olivedk);margin-top:10px;line-height:1.5}
+.qa{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.facts .card{padding:13px 14px;border-radius:18px}
+.facts b{display:block;font-size:16px;margin-top:3px;font-weight:600}
 .facts small{font-size:11.5px;color:var(--mute)}
 .askrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
-.ask{background:linear-gradient(135deg,var(--red),var(--deep));color:#fff}
-.ask .lab,.ask small{color:rgba(255,255,255,.85)}
-.cap{background:linear-gradient(135deg,#1f8f2e,#71c000);color:#fff}
-.cap .lab,.cap small{color:rgba(255,255,255,.88)}
-.cap details{margin-top:6px;font-size:12px}
-.cap summary{cursor:pointer}
-.cap ul{margin:6px 0 0;padding-left:16px}
-.sec{margin-top:22px}
-.sec h4{font-size:14px;font-weight:600;margin:0 0 8px}
+.ask{background:var(--coral);color:#fff}.ask .lab,.ask small{color:rgba(255,255,255,.9)}
+.cap{background:var(--olive)}.cap .lab,.cap small{color:var(--ink)}
+.cap details{margin-top:6px;font-size:12px}.cap summary{cursor:pointer}.cap ul{margin:6px 0 0;padding-left:16px}
+.sec{margin-top:16px}.sec h4{font-size:14px;font-weight:600;margin:0 0 8px}
 .talk{list-style:none;margin:0;padding:0}
 .talk li{padding:9px 0 9px 22px;border-top:1px solid var(--line);position:relative;font-size:14px}
 .talk li:first-child{border-top:0}
-.talk li::before{content:"";position:absolute;left:4px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.talk li::before{content:"";position:absolute;left:4px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
 .tl{display:grid;grid-template-columns:repeat(24,1fr);align-items:end;height:40px;gap:3px;margin:6px 0 2px}
-.tl i{justify-self:center;border-radius:50%;background:#d6dae0;display:block}
-.tl i.g{background:var(--green)}.tl i.b{background:var(--red)}
+.tl i{justify-self:center;border-radius:50%;background:var(--khaki);display:block}
+.tl i.g{background:var(--olive)}.tl i.b{background:var(--coral)}
 .tll{display:grid;grid-template-columns:repeat(24,1fr);font-size:9.5px;color:var(--mute);text-align:center}
 .hist{list-style:none;margin:0;padding:0}
 .hist li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
 .hist li:first-child{border-top:0}
 .hist small{color:var(--mute)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.acts button{background:#fff;border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:500;box-shadow:var(--sh);min-height:44px}
-.acts button.on{background:var(--red);color:#fff}
-textarea{width:100%;border:0;border-radius:18px;padding:12px 14px;font:inherit;font-size:14px;background:#fff;box-shadow:var(--sh);min-height:70px;resize:vertical;margin-top:10px}
-@media (max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.askrow{grid-template-columns:1fr}.dr{padding:20px 16px 40px}}
+/* forms */
+.form h3{margin-bottom:4px}
+.fld{margin-top:16px}
+.fld > span{display:block;font-size:12.5px;font-weight:600;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:var(--sh);font-size:13px;cursor:pointer}
+.seg input:checked + span{background:var(--ink);color:#fff}
+.seg input:focus-visible + span{outline:2px solid var(--coral);outline-offset:2px}
+input[type=text],input[type=number],input[type=date],input[type=url],select,textarea{width:100%;border:1.5px solid var(--khaki);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.note{font-size:12px;color:var(--mute);margin-top:6px}
+.emailbox{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:16px;margin-top:14px}
+.emailbox textarea{min-height:240px;border:0;padding:0;font-size:15px;line-height:1.6}
+@media (max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.askrow,.row2{grid-template-columns:1fr}.dr{padding:20px 16px 40px}}
+/* intro splash */
+.splash{position:fixed;inset:0;z-index:40;background:var(--lemon);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+.splash[hidden]{display:none}
+.sp{max-width:640px;width:100%}
+.sp .logo{display:inline-flex;margin-bottom:26px}
+.sp h1{font-family:"Libre Franklin",Inter,sans-serif;font-weight:800;letter-spacing:-.035em;font-size:56px;line-height:1.02;margin:0}
+.sp h1 em{display:block}
+.sp .date{font-size:14px;margin:10px 0 28px}
+.sp ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sp li{background:var(--cream);border:1.5px solid var(--khaki);border-radius:20px;padding:14px 18px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center}
+.sp li .n{width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700}
+.sp li b{display:block;font-size:14px}
+.sp li span{font-family:"Libre Franklin",Inter,sans-serif;font-size:14px}
+.sp .lab2{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--olivedk);margin:0 0 10px}
+.sp .go{margin-top:24px}
+.fade{opacity:0;transform:translateY(10px);animation:in .6s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
 </style>
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" aria-label="Donor profile" aria-hidden="true"></aside>
+<div class="splash" id="splash" hidden role="dialog" aria-label="Morning briefing"></div>
 
 <script>
 {
 const DATA = /*__DATA__*/null;
 const {meta, agenda, dash, weeks} = DATA;
-const KEY = "docket-v3-" + meta.date;
-let st = {};
+const KEY = "compass-" + meta.date, SET = "compass-settings";
+let st = {}, cfg = {};
 try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+try { cfg = JSON.parse(localStorage.getItem(SET) || "{}"); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const saveCfg = () => { try { localStorage.setItem(SET, JSON.stringify(cfg)); } catch (e) {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
@@ -189,68 +233,118 @@ const fmtDs = s => { if (!s) return ""; const [y, m, d] = s.split("-").map(Numbe
 const LABEL = {"Large donor":"Large donor, quiet this year","DAF":"DAF donor, no grant yet","Asked for a tour":"Asked for a tour","Year-end pledge":"Year-end pledge still open",
   "Could give more":"Could give more","Once a year":"Once-a-year gift due","Consistent":"Steady giver gone quiet","Not thanked":"Thank-you owed",
   "Card failed":"Failed monthly card","1st time":"First-time donor","Monthly ended":"Monthly gift ended","Volunteer":"Volunteer, invite to tour","Lapsing":"Gave last year, not yet this year"};
-let who = "Scott", wi = 0;
+const DEFAULT_TPL = `Subject: Come see where your gift goes
 
-// ---------- Today ----------
-function slots(L){
-  let mins = 9 * 60; const out = [];
-  L.forEach(r => { const h = Math.floor(mins / 60), m = mins % 60;
-    out.push(`${(h - 1) % 12 + 1}:${String(m).padStart(2, "0")}${h < 12 ? "am" : "pm"}`);
-    mins += r.channel === "Phone" ? 15 : 10; if (mins >= 12 * 60 && mins < 13 * 60) mins = 13 * 60; });
+Hi [Donor name],
+
+Thank you again for standing with the Montgomery County Food Bank. Every $1 you give provides about 5 meals for neighbors across the county.
+
+I'd love to show you what that looks like in person. Our 80,000 sq ft warehouse is where food for 95 partner agencies is sorted and sent out, and a tour takes about 45 minutes. December spots go fast, so pick a time that works for you here:
+
+{calendly}
+
+Coffee's on me. Looking forward to it.
+
+Scott
+Montgomery County Food Bank`;
+let who = "Scott", wi = 0;
+const hour = new Date().getHours();
+const greet = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+if (meta.logo) { const im = new Image(); im.src = meta.logo; im.alt = "Montgomery County Food Bank"; $("#logo").appendChild(im); }
+
+// ---------- schedule ----------
+function slots(n){
+  const out = []; let mins = 9 * 60;
+  for (let i = 0; i < n; i++) { if (mins >= 12 * 60 && mins < 13 * 60) mins = 13 * 60;
+    const h = Math.floor(mins / 60), m = mins % 60;
+    out.push({label: `${(h - 1) % 12 + 1}:${String(m).padStart(2, "0")}${h < 12 ? "am" : "pm"}`, mins}); mins += 30; }
   return out;
 }
+const ageText = r => r.age_band ? `${r.gender && r.gender !== "Not recorded" ? r.gender.toLowerCase() + ", " : ""}age ${r.age_band.replace("-", "–")}` : "";
+function introPara(r, opener){
+  const m = s => `<mark>${esc(s)}</mark>`;
+  const parts = [`${opener} ${m(r.id)}${r.age_band ? `, ${esc(r.type === "Individual" ? "an individual donor" : r.type.toLowerCase())} (${esc(ageText(r))})` : `, ${esc(r.type.toLowerCase())}`}.`];
+  if (r.area_tier !== "Unknown") parts.push(`They live in ZIP ${m(r.zip)}, ${r.area_tier === "High" ? "a high" : r.area_tier === "Above average" ? "an above-average" : "a typical"}-income area with an estimated median household income of ${m(short(r.area_income))}.`);
+  parts.push(`They've been a donor for ${m(r.tenure + " months")}, totaling ${m(money(r.lifetime))}.`);
+  if (r.usual) parts.push(`They usually donate around ${m(r.usual)}, which is ${r.dtu >= 0 ? m(r.dtu + (r.dtu === 1 ? " day" : " days")) + " away" : m(-r.dtu + (r.dtu === -1 ? " day" : " days")) + " past, and nothing has come in yet"}.`);
+  else if (r.last_gift) parts.push(`Their last gift was ${m(money(r.last_amount))} on ${esc(fmtDs(r.last_gift))}.`);
+  if (r.volunteer_hours) parts.push(`They have volunteered ${m(r.volunteer_hours + " hours")} this year.`);
+  parts.push(r.toured ? `They toured the warehouse on ${esc(fmtDs(r.toured))}.` : `They haven't toured the warehouse yet.`);
+  return parts.join(" ");
+}
 function today(){
-  const L = agenda[who], T = slots(L);
+  const L = agenda[who], T = slots(L.length);
   const done = L.filter(r => (st[r.id] || {}).status).length;
   const asks = L.reduce((a, r) => a + (r.ask && r.flags[0] !== "Card failed" ? r.ask : 0), 0);
+  const first = L.find(r => !(st[r.id] || {}).status) || L[0];
   const word = who === "Scott" ? "Calls" : "Contacts";
-  $("#v-today").innerHTML = `<div class="sched">
-    <div class="top"><div><h1 class="serif">Today's<em>${word}</em></h1><div class="date">${esc(meta.date_long)} · ${esc(meta.people[who])}</div></div>
-    <div class="sumry"><b>${done} of ${L.length}</b> done<br>${asks ? short(asks) + " in suggested asks<br>" : ""}${L.filter(r => r.channel === "Phone").length} calls · ${L.filter(r => r.channel !== "Phone").length} notes</div></div>
-    <div class="rows">${L.map((r, i) => { const s = (st[r.id] || {}).status;
-      return `<div class="row ${s ? "done" : ""}" role="button" tabindex="0" data-id="${r.id}">
-        <span class="t">${T[i]}</span>
-        <span class="w"><b>${esc(r.id)}</b>${esc(LABEL[r.flags[0]] || r.flags[0])}<span>${r.channel}${r.ask && r.flags[0] !== "Card failed" ? " · ask " + short(r.ask) : ""}</span></span>
-        <span class="ln"></span>
-        <button class="ck ${s ? "on" : ""}" data-ck="${r.id}" aria-label="Mark ${esc(r.id)} done"></button></div>`; }).join("")}</div>
-    <div class="legend"><span>Tap a row for the donor's profile</span><span>Tap the circle when it's done</span><span>Left out today: do-not-solicit, and anyone the team spoke to in the last 30 days</span></div>
-  </div>
-  <p class="under">${L.length} of ${meta.pool[who]} donors in ${esc(who)}'s portfolio need a contact. Suggested times start at 9:00am, 15 minutes a call.</p>`;
-  document.querySelectorAll(".row").forEach(el => {
-    el.onclick = e => { if (e.target.closest(".ck")) return; openDr(el.dataset.id); };
-    el.onkeydown = e => { if (e.key === "Enter") openDr(el.dataset.id); };
+  let cards = "";
+  L.forEach((r, i) => {
+    if (i > 0 && T[i - 1].mins < 12 * 60 && T[i].mins >= 13 * 60) cards += `<div class="lunch">Lunch, 12–1</div>`;
+    const s = (st[r.id] || {}).status;
+    cards += `<button class="dc ${s ? "done" : ""}" data-id="${r.id}" aria-label="${esc(r.id)} at ${T[i].label}, open profile">
+      <i class="dot ${r.priority}"></i>
+      <span class="tp"><span class="t">${T[i].label}</span><span class="ck ${s ? "on" : ""}" data-ck="${r.id}" role="checkbox" aria-checked="${!!s}" aria-label="Mark done" tabindex="0">${s ? "✓" : ""}</span></span>
+      <span class="id">${esc(r.id)}</span>
+      <span class="why">${esc(LABEL[r.flags[0]] || r.flags[0])}</span>
+      <span class="ft"><span>${r.channel}</span>${r.ask && r.flags[0] !== "Card failed" ? `<span>· ask <b>${short(r.ask)}</b></span>` : ""}${r.last_touch ? `<span>· last touch ${esc(r.last_touch.ago)}</span>` : `<span>· first contact</span>`}</span>
+    </button>`;
   });
-  document.querySelectorAll(".ck").forEach(b => b.onclick = () => { const id = b.dataset.ck;
-    st[id] = st[id] || {}; st[id].status = st[id].status ? "" : "done"; save(); today(); });
+  const deb = L.filter(r => (st[r.id] || {}).debrief);
+  $("#v-today").innerHTML = `<div class="hero">
+      <div><h1 class="serif">Today's<em>${word}</em></h1><div class="date">${esc(meta.date_long)} · ${esc(meta.people[who])}</div>
+        <div class="meta"><span>${done} of ${L.length} done</span>${asks ? `<span>${short(asks)} in suggested asks</span>` : ""}<span>${L.filter(r => !r.toured).length} haven't toured</span></div></div>
+      <div>${first ? `<p class="lede">${esc(greet)}, ${esc(who)}. ${introPara(first, done ? "Your next call is" : "Today's first call is")} Would you like to book the call?</p>
+        <div class="qa"><button class="btn" data-open="${first.id}">Open profile</button><button class="btn coral" data-tour="${first.id}">Send tour invite</button></div>` : ""}</div>
+    </div>
+    <div class="cards">${cards}</div>
+    ${deb.length ? `<div class="debriefs"><h2>Today's debriefs</h2><div class="dlist">${deb.map(r => { const d = st[r.id].debrief;
+      return `<div class="card"><b>${esc(r.id)}</b> · ${esc(d.reached)}${d.mood ? " · " + esc(d.mood) : ""}<br>${d.gift && d.gift !== "None" ? esc(d.gift) + (d.amount ? " " + money(d.amount) : "") + " · " : ""}${d.tour === "Yes" ? "Wants a tour · " : ""}${d.next ? "Next: " + esc(d.next) + (d.nextDate ? " on " + esc(fmtDs(d.nextDate)) : "") : ""}<br><span class="mute">${esc(d.notes || "")}</span></div>`; }).join("")}</div>
+      <div style="margin-top:12px"><button class="btn ghost" id="expdeb">Copy all debriefs for Raiser's Edge</button></div></div>` : ""}
+    <p class="under">Calls are 30 minutes apart from 9:00am, with lunch from 12 to 1. Tap a card for the profile, or the circle when you're done. Do-not-solicit donors, and anyone the team spoke with in the last 30 days, are left out.</p>`;
+  document.querySelectorAll(".dc").forEach(el => el.onclick = e => { if (e.target.closest("[data-ck]")) return; openDr(el.dataset.id); });
+  document.querySelectorAll("[data-ck]").forEach(b => { const tog = e => { e.stopPropagation(); const id = b.dataset.ck;
+      if ((st[id] || {}).status) { st[id].status = ""; save(); today(); } else openDebrief(id); };
+    b.onclick = tog; b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(e); } }; });
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDr(b.dataset.open));
+  document.querySelectorAll("[data-tour]").forEach(b => b.onclick = () => openTour(b.dataset.tour));
+  const ex = $("#expdeb"); if (ex) ex.onclick = () => { const t = deb.map(r => debText(r.id)).join("\n\n");
+    try { navigator.clipboard.writeText(t).then(() => ex.textContent = "Copied", () => {}); } catch (e) {} };
 }
 
-// ---------- Profile drawer ----------
+// ---------- drawer (profile / debrief / tour) ----------
+const find = id => agenda[who].find(x => x.id === id);
+function showDr(html){ $("#dr").innerHTML = `<button class="x" id="x" aria-label="Close">✕</button>` + html;
+  $("#dr").classList.add("on"); $("#ov").classList.add("on"); $("#dr").setAttribute("aria-hidden", "false"); $("#dr").scrollTop = 0; $("#x").onclick = closeDr; $("#x").focus(); }
+function closeDr(){ $("#dr").classList.remove("on"); $("#ov").classList.remove("on"); $("#dr").setAttribute("aria-hidden", "true"); }
+$("#ov").onclick = closeDr;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDr(); });
+
 function openDr(id){
-  const r = agenda[who].find(x => x.id === id); if (!r) return;
-  const s = st[id] || {};
+  const r = find(id); if (!r) return;
   const maxM = Math.max(...r.timeline, 1);
-  const dots = r.timeline.map(v => { const z = v ? 7 + 22 * Math.sqrt(v / maxM) : 5;
-    return `<i class="${v ? (v >= 1000 ? "b" : "g") : ""}" style="width:${z}px;height:${z}px" title="${v ? money(v) : ""}"></i>`; }).join("");
-  const mlab = Array.from({length: 24}, (_, i) => { const [y, m] = meta.date.split("-").map(Number); const dd = new Date(y, m - 1 - (23 - i), 1);
-    return `<span>${i % 4 === 0 || i === 23 ? dd.toLocaleDateString("en-US", {month: "short"}) : ""}</span>`; }).join("");
+  const dots = r.timeline.map(v => { const z = v ? 7 + 22 * Math.sqrt(v / maxM) : 5; return `<i class="${v ? (v >= 1000 ? "b" : "g") : ""}" style="width:${z}px;height:${z}px" title="${v ? money(v) : ""}"></i>`; }).join("");
+  const [yy, mm] = meta.date.split("-").map(Number);
+  const mlab = Array.from({length: 24}, (_, i) => `<span>${i % 4 === 0 || i === 23 ? new Date(yy, mm - 1 - (23 - i), 1).toLocaleDateString("en-US", {month: "short"}) : ""}</span>`).join("");
   const lt = r.last_touch;
-  const okCall = r.dns ? `<span class="pill red">Do not solicit</span>` : `<span class="pill green">OK to contact</span>`;
-  const intro = r.contacts.length ? "" : `<li><span>—</span><span>No contact from the team yet. No intro or welcome on record.</span></li>`;
-  $("#dr").innerHTML = `<button class="x" id="x" aria-label="Close">✕</button>
-    <div class="lab">${esc(who)}'s ${who === "Scott" ? "call" : "contact"} · ${esc(LABEL[r.flags[0]] || r.flags[0])}</div>
+  showDr(`<div class="lab">${esc(who)}'s ${who === "Scott" ? "call" : "contact"} · ${esc(LABEL[r.flags[0]] || r.flags[0])}</div>
     <h3>${esc(r.id)}</h3>
-    <div class="mute" style="font-size:13px">${esc(r.type)}${r.daf ? " · gives through a DAF" : ""} · ZIP ${esc(r.zip)}${r.area_tier !== "Unknown" ? ` (${esc(r.area_tier.toLowerCase())}-income area)` : ""} · Raiser's Edge owner: ${esc(r.rm)}</div>
-    <div class="chips"><span class="pill ${r.priority === "High" ? "red" : r.priority === "Medium" ? "amber" : "green"}">${r.priority}</span><span class="pill dark">${r.channel}</span>${okCall}
+    <div class="mute" style="font-size:13px">${esc(r.type)}${r.age_band ? " · " + esc(ageText(r)) : ""}${r.daf ? " · gives through a DAF" : ""} · Raiser's Edge owner: ${esc(r.rm)}</div>
+    <div class="chips"><span class="pill ${r.priority === "High" ? "red" : r.priority === "Medium" ? "amber" : "green"}">${r.priority}</span><span class="pill dark">${r.channel}</span>
+      ${r.dns ? `<span class="pill red">Do not solicit</span>` : `<span class="pill green">OK to contact</span>`}
       <span class="pill">${r.has_phone ? "Phone on file" : "No phone"}</span><span class="pill">${r.has_email ? "Email on file" : "No email"}</span>
-      ${r.monthly ? `<span class="pill">Monthly: ${esc(r.monthly)}${r.monthly_amount ? " " + money(r.monthly_amount) : ""}</span>` : ""}</div>
-    <div class="brief">${esc(r.brief)}<small>${esc(r.variety)}</small></div>
+      ${r.monthly ? `<span class="pill">Monthly: ${esc(r.monthly)}</span>` : ""}</div>
+    <div class="intro">${introPara(r, "This is")}<small>${esc(r.reasons.join(" "))}</small><small>${esc(r.variety)}</small></div>
+    <div class="qa"><button class="btn" id="deb">Post-call debrief</button><button class="btn coral" id="tour">Send tour invite</button></div>
     <div class="facts">
+      <div class="card"><small>Age</small><b>${r.age_band ? esc(r.age_band.replace("-", "–")) : "—"}</b><small>${esc(r.gender || (r.type === "Individual" ? "Not recorded" : r.type))}</small></div>
       <div class="card"><small>Last contact</small><b>${lt ? esc(lt.type) : "None yet"}</b><small>${lt ? esc(lt.ago) + " · " + esc(lt.person) : ""}</small></div>
       <div class="card"><small>First gift</small><b>${r.first_gift ? fmtD(r.first_gift) : "—"}</b><small>${esc(r.first_channel || "")}</small></div>
       <div class="card"><small>Last gift</small><b>${r.last_gift ? money(r.last_amount) : "—"}</b><small>${r.last_gift ? fmtD(r.last_gift) : ""}</small></div>
       <div class="card"><small>Since 2024</small><b>${money(r.lifetime)}</b><small>${r.gift_count} gifts · avg ${money(r.avg_gift)}</small></div>
-      <div class="card"><small>Best year</small><b>${money(r.best_year)}</b><small>${r.usual ? "usually gives ~" + esc(r.usual) : r.tenure + " months as a donor"}</small></div>
-      <div class="card"><small>Engagement</small><b>${r.volunteer_hours} vol hrs</b><small>${r.events.length} events · ${r.toured ? "toured " + fmtDs(r.toured) : "never toured"}</small></div>
+      <div class="card"><small>Best year</small><b>${money(r.best_year)}</b><small>${r.usual ? "usually ~" + esc(r.usual) : r.tenure + " months a donor"}</small></div>
+      <div class="card"><small>Volunteering</small><b>${r.volunteer_hours} hrs</b><small>${r.events.length} event${r.events.length === 1 ? "" : "s"}</small></div>
+      <div class="card"><small>Tours</small><b>${r.toured ? "Toured" : "Not yet"}</b><small>${r.toured ? fmtDs(r.toured) : "invite them"}</small></div>
     </div>
     <div class="askrow">
       <div class="card ask"><div class="lab">Suggested ask</div><div class="big">${r.ask ? money(r.ask) + (r.flags[0] === "Card failed" ? "/mo" : "") : "No ask"}</div>
@@ -258,27 +352,78 @@ function openDr(id){
       <div class="card cap"><div class="lab">Capacity score</div><div class="big">${r.cap_score}<span style="font-size:15px;opacity:.8"> / 100</span></div>
         <details><summary>Why ${r.cap_score}?</summary><ul>${r.cap_parts.map(p => `<li>${esc(p[0])} +${p[1]}</li>`).join("")}</ul></details></div>
     </div>
-    <div class="sec card"><h4>Context for the ${r.channel === "Phone" ? "call" : r.channel === "Email" ? "email" : "card"}</h4>
-      <ul class="talk"><li><b>Why today:</b> ${esc(r.reasons.join(" "))}</li>${r.talk.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+    <div class="sec card"><h4>Talking points</h4><ul class="talk">${r.talk.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
     <div class="sec card"><h4>Giving, last 24 months</h4><div class="tl">${dots}</div><div class="tll">${mlab}</div>
       <div class="scroll" style="margin-top:12px"><table class="g stack"><thead><tr><th>Date</th><th class="n">Amount</th><th>How</th><th>Appeal</th><th>Thanked</th></tr></thead>
       <tbody>${r.gifts.map(g => `<tr><td>${fmtD(g.date)}</td><td class="n">${money(g.amount)}</td><td>${esc(g.method)}</td><td>${esc(g.appeal)}</td><td>${g.thanked ? "Yes" : `<span class="pill red">Not yet</span>`}</td></tr>`).join("")}</tbody></table></div></div>
-    <div class="sec card"><h4>Contact history</h4><ul class="hist">${intro}${r.contacts.map(c => `<li><span>${fmtDs(c.date)}<br><small>${c.date.slice(0, 4)}</small></span><span><b>${esc(c.type)}</b> · ${esc(c.person)}<br><small>${esc(c.outcome)}</small></span></li>`).join("")}</ul>
-      ${r.emails.length ? `<h4 style="margin-top:14px">Recent emails <span class="mute" style="font-weight:400;font-size:12px">(invented sample)</span></h4><ul class="hist">${r.emails.map(e => `<li><span>${fmtDs(e.date)}</span><span>${esc(e.campaign)}<br><small>${e.opened ? (e.clicked ? "Opened and clicked" : "Opened") : "Not opened"}</small></span></li>`).join("")}</ul>` : ""}</div>
-    <div class="acts">${[["called","Called"],["voicemail","Left voicemail"],["emailed","Sent email/card"],["later","Try again later"]].map(([k, t]) => `<button class="${s.status === k ? "on" : ""}" data-a="${k}">${t}</button>`).join("")}
-      <button id="cp">Copy note for Raiser's Edge</button></div>
-    <textarea id="note" placeholder="What did they say? Then copy it into Raiser's Edge.">${esc(s.note || "")}</textarea>`;
-  $("#dr").classList.add("on"); $("#ov").classList.add("on"); $("#dr").setAttribute("aria-hidden", "false"); $("#dr").scrollTop = 0;
-  $("#x").onclick = closeDr; $("#x").focus();
-  document.querySelectorAll(".acts [data-a]").forEach(b => b.onclick = () => {
-    st[id] = st[id] || {}; st[id].status = st[id].status === b.dataset.a ? "" : b.dataset.a; save(); openDr(id); today(); });
-  $("#note").oninput = e => { st[id] = st[id] || {}; st[id].note = e.target.value; save(); };
-  $("#cp").onclick = () => { const t = `${meta.date} · ${id} · ${({called:"Phone call",voicemail:"Left voicemail",emailed:"Email/card",later:"Attempt"})[(st[id]||{}).status] || "Note"} · ${who}: ${(st[id]||{}).note || ""}`;
-    try { navigator.clipboard.writeText(t).then(() => $("#cp").textContent = "Copied", () => {}); } catch (e) {} };
+    <div class="sec card"><h4>Contact history</h4><ul class="hist">${r.contacts.length ? "" : `<li><span>—</span><span>No contact from the team yet. No intro or welcome on record.</span></li>`}${r.contacts.map(c => `<li><span>${fmtDs(c.date)}<br><small>${c.date.slice(0, 4)}</small></span><span><b>${esc(c.type)}</b> · ${esc(c.person)}<br><small>${esc(c.outcome)}</small></span></li>`).join("")}</ul>
+      ${r.emails.length ? `<h4 style="margin-top:14px">Recent emails <span class="mute" style="font-weight:400;font-size:12px">(invented sample)</span></h4><ul class="hist">${r.emails.map(e => `<li><span>${fmtDs(e.date)}</span><span>${esc(e.campaign)}<br><small>${e.opened ? (e.clicked ? "Opened and clicked" : "Opened") : "Not opened"}</small></span></li>`).join("")}</ul>` : ""}</div>`);
+  $("#deb").onclick = () => openDebrief(id);
+  $("#tour").onclick = () => openTour(id);
 }
-function closeDr(){ $("#dr").classList.remove("on"); $("#ov").classList.remove("on"); $("#dr").setAttribute("aria-hidden", "true"); }
-$("#ov").onclick = closeDr;
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeDr(); });
+
+// ---------- post-call debrief ----------
+const seg = (name, opts, val) => `<div class="seg" role="radiogroup">${opts.map(o => `<label><input type="radio" name="${name}" value="${esc(o)}" ${o === val ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+function debText(id){ const d = (st[id] || {}).debrief || {};
+  return [`${meta.date} · ${id} · ${d.reached || ""} · ${who}`, d.mood ? `Tone: ${d.mood}` : "", d.gift && d.gift !== "None" ? `Gift: ${d.gift}${d.amount ? " " + money(d.amount) : ""}` : "",
+    d.tour ? `Tour interest: ${d.tour}` : "", d.next ? `Next step: ${d.next}${d.nextDate ? " on " + d.nextDate : ""}` : "", d.notes ? `Notes: ${d.notes}` : ""].filter(Boolean).join("\n"); }
+function openDebrief(id){
+  const r = find(id); if (!r) return; const d = (st[id] || {}).debrief || {};
+  showDr(`<div class="form"><div class="lab">Post-call debrief</div><h3>${esc(id)}</h3>
+    <div class="mute" style="font-size:13px">${esc(LABEL[r.flags[0]] || r.flags[0])}${r.ask ? " · suggested ask " + money(r.ask) : ""}. Saved on this device; copy it into Raiser's Edge when you're done.</div>
+    <div class="fld"><span>Did you reach them?</span>${seg("reached", ["Spoke with them", "Left voicemail", "No answer", "Wrong number"], d.reached)}</div>
+    <div class="fld"><span>How did it go?</span>${seg("mood", ["Warm", "Neutral", "Cool"], d.mood)}</div>
+    <div class="row2"><div class="fld"><span>Gift</span>${seg("gift", ["None", "Pledged", "Gave today", "Thinking"], d.gift)}</div>
+      <div class="fld"><span>Amount</span><input type="number" id="amount" min="0" step="25" inputmode="decimal" value="${esc(d.amount || "")}" placeholder="e.g. 2500"></div></div>
+    <div class="fld"><span>Interested in a tour?</span>${seg("tour", ["Yes", "Maybe", "No", "Already toured"], d.tour)}</div>
+    <div class="row2"><div class="fld"><span>Next step</span><select id="next">${["", "Send tour invite", "Thank-you card", "Call back", "Email follow-up", "Meeting / coffee", "No follow-up"].map(o => `<option ${o === d.next ? "selected" : ""}>${o}</option>`).join("")}</select></div>
+      <div class="fld"><span>By when</span><input type="date" id="nextDate" value="${esc(d.nextDate || "")}"></div></div>
+    <div class="fld"><span>Notes</span><textarea id="notes" placeholder="What did they say? Family news, interests, objections, the program they asked about…">${esc(d.notes || "")}</textarea></div>
+    <div class="qa"><button class="btn coral" id="saveDeb">Save debrief</button><button class="btn ghost" id="cpDeb">Copy for Raiser's Edge</button><button class="btn ghost" id="toProfile">Back to profile</button></div>
+    <p class="note" id="debMsg"></p></div>`);
+  const read = () => { const g = n => (document.querySelector(`input[name=${n}]:checked`) || {}).value || "";
+    return {reached: g("reached"), mood: g("mood"), gift: g("gift"), amount: $("#amount").value, tour: g("tour"), next: $("#next").value, nextDate: $("#nextDate").value, notes: $("#notes").value}; };
+  $("#saveDeb").onclick = () => { const v = read(); st[id] = st[id] || {}; st[id].debrief = v; st[id].status = v.reached === "Spoke with them" ? "called" : v.reached ? "attempted" : "done"; save(); today();
+    if (v.tour === "Yes" || v.next === "Send tour invite") { openTour(id); } else { $("#debMsg").textContent = "Saved. The card is checked off."; } };
+  $("#cpDeb").onclick = () => { st[id] = st[id] || {}; st[id].debrief = read(); save(); try { navigator.clipboard.writeText(debText(id)).then(() => $("#debMsg").textContent = "Copied. Paste it into the Raiser's Edge action.", () => {}); } catch (e) {} };
+  $("#toProfile").onclick = () => openDr(id);
+}
+
+// ---------- tour invite email ----------
+function openTour(id){
+  const r = find(id); if (!r) return;
+  const link = cfg.calendly || "";
+  const fill = () => (cfg.template || DEFAULT_TPL).replace(/\{calendly\}/g, cfg.calendly || "[your Calendly link]");
+  showDr(`<div class="form"><div class="lab">Tour invite · ${esc(id)}</div><h3>Invite them to the warehouse</h3>
+    <div class="mute" style="font-size:13px">${r.toured ? "They toured on " + esc(fmtDs(r.toured)) + ". Maybe invite them back with a friend." : "They haven't toured yet. Tours turn into gifts more often than calls."} Donor Compass never sends anything: copy the email, add their name from Raiser's Edge, and send it from your own inbox.</div>
+    <div class="fld"><span>Your Calendly link</span><input type="url" id="cal" placeholder="https://calendly.com/your-name/warehouse-tour" value="${esc(link)}"></div>
+    <div class="emailbox"><textarea id="body" aria-label="Email text">${esc(fill())}</textarea></div>
+    <div class="qa"><button class="btn coral" id="cpMail">Copy email</button><button class="btn ghost" id="saveTpl">Save as my template</button><button class="btn ghost" id="resetTpl">Reset template</button><button class="btn ghost" id="toProfile">Back to profile</button></div>
+    <p class="note" id="mailMsg">Use {calendly} in your template where the booking link should go.</p></div>`);
+  $("#cal").onchange = () => { cfg.calendly = $("#cal").value.trim(); saveCfg(); const t = $("#body").value; $("#body").value = t.replace(/\[your Calendly link\]/g, cfg.calendly || "[your Calendly link]"); };
+  $("#cpMail").onclick = () => { st[id] = st[id] || {}; st[id].tourInvite = meta.date; save();
+    try { navigator.clipboard.writeText($("#body").value).then(() => $("#mailMsg").textContent = "Copied. Paste it into a new email to this donor.", () => {}); } catch (e) {} };
+  $("#saveTpl").onclick = () => { const link2 = cfg.calendly; let t = $("#body").value; if (link2) t = t.split(link2).join("{calendly}"); cfg.template = t; saveCfg(); $("#mailMsg").textContent = "Saved as your template on this device."; };
+  $("#resetTpl").onclick = () => { delete cfg.template; saveCfg(); $("#body").value = fill(); };
+  $("#toProfile").onclick = () => openDr(id);
+}
+
+// ---------- intro splash ----------
+function splash(force){
+  let seen = ""; try { seen = localStorage.getItem("compass-intro") || ""; } catch (e) {}
+  if (!force && seen === meta.date + who) return;
+  const L = agenda[who].slice(0, 3);
+  const owed = weeks[0].items.filter(x => !x.thanked).length;
+  $("#splash").innerHTML = `<div class="sp">
+    ${meta.logo ? `<span class="logo fade"><img src="${meta.logo}" alt="Montgomery County Food Bank" style="height:34px"></span>` : ""}
+    <h1 class="fade" style="animation-delay:.1s">${esc(greet)},<em>${esc(who)}.</em></h1>
+    <div class="date fade" style="animation-delay:.3s">${esc(meta.date_long)} · ${agenda[who].length} ${who === "Scott" ? "calls" : "contacts"} today${owed ? ` · ${owed} thank-yous owed this week` : ""}</div>
+    <p class="lab2 fade" style="animation-delay:.5s">YOUR TOP 3 TODAY</p>
+    <ol>${L.map((r, i) => `<li class="fade" style="animation-delay:${.7 + i * .25}s"><span class="n">${i + 1}</span><div><b>${esc(r.id)} · ${esc(LABEL[r.flags[0]] || r.flags[0])}</b><span>${esc(r.reason)}</span></div></li>`).join("")}</ol>
+    <button class="btn coral go fade" id="start" style="animation-delay:1.6s">Start my day</button></div>`;
+  $("#splash").hidden = false; $("#start").focus();
+  $("#start").onclick = () => { $("#splash").hidden = true; try { localStorage.setItem("compass-intro", meta.date + who); } catch (e) {} };
+}
 
 // ---------- Dashboard ----------
 function dashboard(){
@@ -289,12 +434,14 @@ function dashboard(){
   const n = Math.max(D.ly_months.length, D.fy_months.length);
   const bars = Array.from({length: n}, (_, i) => `<div><i style="height:${100 * (D.ly_months[i] || 0) / mx}%" title="Last year ${money(D.ly_months[i] || 0)}"></i><i class="now" style="height:${100 * (D.fy_months[i] || 0) / mx}%" title="This year ${money(D.fy_months[i] || 0)}"></i></div>`).join("");
   const progress = p => { const L = agenda[p]; return `${L.filter(r => (st[r.id] || {}).status).length}/${L.length}`; };
+  const tours = p => agenda[p].filter(r => (st[r.id] || {}).tourInvite).length;
   const tmax = Math.max(...Object.values(D.touches_by).flat(), 1);
   const teamRows = Object.keys(meta.people).map(p => { const tm = D.this_month[p] || {};
     return `<tr><td><b>${p}</b></td><td>${tm["Phone call"] || 0}</td><td>${(tm["Meeting"] || 0) + (tm["Warehouse tour"] || 0)}</td><td>${tm["Thank-you card"] || 0}</td>
-      <td>${progress(p)}</td><td><span class="spark">${D.touches_by[p].map(v => `<i style="height:${4 + 18 * v / tmax}px" title="${v}"></i>`).join("")}</span></td></tr>`; }).join("");
+      <td>${progress(p)}</td><td>${tours(p)}</td><td><span class="spark">${D.touches_by[p].map(v => `<i style="height:${4 + 18 * v / tmax}px" title="${v}"></i>`).join("")}</span></td></tr>`; }).join("");
   const conv = Object.entries(D.conversion).map(([k, [h, t]]) => { const p = t ? Math.round(100 * h / t) : 0;
-    return `<div><span>${esc(k)}</span><span style="background:#eef0f3;border-radius:6px"><b style="width:${p}%"></b></span><span><b style="background:none;height:auto">${p}%</b></span></div>`; }).join("");
+    return `<div><span>${esc(k)}</span><span class="track"><span class="fill" style="width:${p}%"></span></span><b>${p}%</b></div>`; }).join("");
+  const pmax = Math.max(...Object.values(D.portfolio));
   $("#v-dashboard").innerHTML = `<div class="dh"><div><h1 class="serif">Team<em>Dashboard</em></h1><div class="date">${esc(meta.date_long)} · gifts through ${fmtD(meta.data_through)}, compared with the same date last year</div></div></div>
     <div class="kpis">
       <div class="card"><div class="lab">Raised ${D.fy_label} to date</div><div class="big">${money(D.fy_total)}</div><small>${chg(D.fy_total, D.ly_total)}</small></div>
@@ -305,21 +452,20 @@ function dashboard(){
     <div class="card" style="margin-top:14px"><h2>Follow-ups waiting</h2><p class="sub">Open items across the team</p>
       <div class="grid3">${D.followups.map(f => `<button class="fu" ${f.go ? `data-go="${f.go}"` : ""}><span class="big">${f.n}</span><div style="font-size:13px;font-weight:600">${esc(f.label)}</div><small>${esc(f.sub || "")}</small></button>`).join("")}</div></div>
     <div class="grid2">
-      <div class="card"><h2>Giving by month</h2><div class="key"><span><i style="background:var(--red)"></i>${D.fy_label}</span><span><i style="background:#d8dce2"></i>Last year</span></div>
+      <div class="card"><h2>Giving by month</h2><div class="key"><span><i style="background:var(--coral)"></i>${D.fy_label}</span><span><i style="background:var(--khaki)"></i>Last year</span></div>
         <div class="mbars">${bars}</div><div class="mlab">${D.month_labels.slice(0, n).map(m => `<span>${m}</span>`).join("")}</div></div>
-      <div class="card"><h2>Team this month</h2><p class="sub">From the Raiser's Edge contact log, plus today's docket progress</p>
-        <div class="scroll"><table class="team"><thead><tr><th>Who</th><th>Calls</th><th>Meetings & tours</th><th>Cards</th><th>Today</th><th>Last 6 months</th></tr></thead><tbody>${teamRows}</tbody></table></div>
+      <div class="card"><h2>Team this month</h2><p class="sub">From the Raiser's Edge contact log, plus today's progress in Donor Compass</p>
+        <div class="scroll"><table class="team"><thead><tr><th>Who</th><th>Calls</th><th>Meetings & tours</th><th>Cards</th><th>Today</th><th>Tour invites</th><th>6 months</th></tr></thead><tbody>${teamRows}</tbody></table></div>
         <h2 style="margin-top:18px">What turns into a gift</h2><p class="sub">Share of contacts followed by a gift within 180 days</p><div class="conv">${conv}</div></div>
     </div>
     <div class="grid2">
-      <div class="card"><h2>Team activity</h2><p class="sub">Latest calls, emails, tours and cards</p>
+      <div class="card"><h2>Team activity</h2><p class="sub">Latest calls, tours, meetings and cards</p>
         <ul class="feed">${D.feed.map(f => `<li><span class="mute">${fmtDs(f.date)}</span><b>${esc(f.person)}</b><span>${esc(f.type)} · ${esc(f.id)}<br><small class="mute">${esc(f.outcome)}</small></span></li>`).join("")}</ul></div>
       <div class="card"><h2>Portfolios</h2><p class="sub">Donors who need a contact, by owner</p>
-        ${Object.keys(meta.people).map(p => `<div class="abar" style="grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 50px;padding:9px 0"><span><b style="background:none;height:auto">${p}</b><br><small class="mute">${esc(meta.people[p])}</small></span><span><b style="width:${100 * D.portfolio[p] / Math.max(...Object.values(D.portfolio))}%"></b></span><span style="text-align:right;font-weight:600">${D.portfolio[p]}</span></div>`).join("")}
+        ${Object.keys(meta.people).map(p => `<div class="abar" style="grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) 50px;padding:9px 0"><span><b>${p}</b><br><small class="mute">${esc(meta.people[p])}</small></span><span class="track"><span class="fill" style="width:${100 * D.portfolio[p] / pmax}%"></span></span><b style="text-align:right">${D.portfolio[p]}</b></div>`).join("")}
         <p class="sub" style="margin-top:14px">${D.dns} donors are marked do-not-solicit and never appear on a list.</p></div>
     </div>`;
-  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const g = b.dataset.go;
-    if (g === "weekly") location.hash = "weekly"; else { who = g; location.hash = "today"; route(); } });
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const g = b.dataset.go; if (g === "weekly") location.hash = "weekly"; else { who = g; whoBar(); location.hash = "today"; route(); } });
 }
 
 // ---------- Weekly ----------
@@ -333,7 +479,7 @@ function weekly(){
   const tyRow = x => `<label class="ty ${st[tkey(x)] ? "done" : ""}"><input type="checkbox" data-ty="${tkey(x)}" ${st[tkey(x)] ? "checked" : ""}>
     <span class="what"><b>${esc(x.id)}</b> · ${money(x.amount)} on ${fmtDs(x.date)}${x.first ? " · first gift" : ""}${x.new_monthly ? " · new monthly" : ""}<br><small class="mute">${esc(x.how)}</small></span><span class="pill">${esc(x.who)}</span></label>`;
   $("#v-weekly").innerHTML = `<div class="dh"><div><h1 class="serif">Weekly<em>Report</em></h1><div class="date">${esc(W.label)}${W.partial ? " · so far, gifts through " + fmtDs(W.through) : ""}</div></div>
-      <div class="wk"><button id="wp" aria-label="Previous week" ${wi >= weeks.length - 1 ? "disabled" : ""}>‹</button><span>${esc(W.label)}</span><button id="wn" aria-label="Next week" ${wi === 0 ? "disabled" : ""}>›</button><button class="copy" id="cpw">Copy as email</button></div></div>
+      <div class="wk"><button class="arr" id="wp" aria-label="Previous week" ${wi >= weeks.length - 1 ? "disabled" : ""}>‹</button><span>${esc(W.label)}</span><button class="arr" id="wn" aria-label="Next week" ${wi === 0 ? "disabled" : ""}>›</button><button class="btn" id="cpw">Copy as email</button></div></div>
     <div class="kpis">
       <div class="card"><div class="lab">Raised this week</div><div class="big">${money(W.total)}</div><small><span class="${p >= 0 ? "up" : "down"}">${p >= 0 ? "+" : ""}${p}%</span> vs the same days last week</small></div>
       <div class="card"><div class="lab">Gifts</div><div class="big">${W.count}</div><small>from ${W.donors} donors</small></div>
@@ -345,7 +491,7 @@ function weekly(){
         ${owed.length ? owed.map(tyRow).join("") : `<p class="mute" style="font-size:13px">Everyone who gave this week has been thanked.</p>`}
         ${allOwed.length > owed.length ? `<h2 style="margin-top:18px;font-size:14px">Still owed from earlier weeks</h2>${allOwed.filter(x => !owed.includes(x)).map(tyRow).join("")}` : ""}</div>
       <div class="card"><h2>Where it came from</h2><p class="sub">This week's gifts by appeal</p>
-        ${W.by_appeal.map(a => `<div class="abar"><span>${esc(a[0])}</span><span><b style="width:${100 * a[1] / amax}%"></b></span><span style="text-align:right;font-weight:600">${money(a[1])}</span></div>`).join("") || `<p class="mute">No gifts this week.</p>`}</div>
+        ${W.by_appeal.map(a => `<div class="abar"><span>${esc(a[0])}</span><span class="track"><span class="fill" style="width:${100 * a[1] / amax}%"></span></span><b style="text-align:right">${money(a[1])}</b></div>`).join("") || `<p class="mute">No gifts this week.</p>`}</div>
     </div>
     <div class="card" style="margin-top:14px"><h2>Every gift this week</h2><p class="sub">Largest first · donor IDs only</p>
       <div class="scroll"><table class="g stack"><thead><tr><th>Donor</th><th>Date</th><th class="n">Amount</th><th>How</th><th>Appeal</th><th>Note</th><th>Thanked</th></tr></thead><tbody>
@@ -365,23 +511,25 @@ function weekly(){
 
 // ---------- shell ----------
 function whoBar(){
-  $("#who").innerHTML = Object.keys(meta.people).map(p => `<button class="${p === who ? "on" : ""}" data-p="${p}">${p}</button>`).join("");
-  document.querySelectorAll("#who button").forEach(b => b.onclick = () => { who = b.dataset.p; whoBar(); route(); });
+  $("#who").innerHTML = Object.keys(meta.people).map(p => `<button class="${p === who ? "on" : ""}" data-p="${p}">${p}</button>`).join("") + `<button data-brief aria-label="Show the morning briefing" title="Morning briefing">☀</button>`;
+  document.querySelectorAll("#who [data-p]").forEach(b => b.onclick = () => { who = b.dataset.p; whoBar(); route(); splash(false); });
+  $("#who [data-brief]").onclick = () => splash(true);
 }
 function route(){
   const t = ["today", "dashboard", "weekly"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "today";
   ["today", "dashboard", "weekly"].forEach(v => { $("#v-" + v).hidden = v !== t; });
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.t === t));
+  document.body.classList.toggle("today", t === "today");
   $("#who").style.visibility = t === "today" ? "visible" : "hidden";
   closeDr();
   ({today, dashboard, weekly})[t]();
   window.scrollTo(0, 0);
 }
-$("#foot").textContent = "Built from Raiser's Edge exports by donor ID. Look names up in Raiser's Edge; nothing here is sent or written back. "
+$("#foot").textContent = "Donor Compass reads Raiser's Edge exports by donor ID. Look names up in Raiser's Edge; nothing here is sent or written back. "
   + "Contact-log roles are mapped to people (" + Object.entries(meta.role_map).map(([k, v]) => k + " = " + v).join(", ") + "). "
-  + (meta.has_email_sample ? "Email opens are an invented Mailchimp sample." : "");
+  + (meta.has_email_sample ? "Email opens" : "") + (meta.has_demo_sample ? ", age and gender" : "") + " are invented samples.";
 window.addEventListener("hashchange", route);
-whoBar(); route();
+whoBar(); route(); splash(false);
 }
 </script>
 </body>

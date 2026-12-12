@@ -1,4 +1,4 @@
-# Docket: a second brain for the development team
+# Donor Compass: a second brain for the development team
 
 A friendlier view that sits beside Raiser's Edge. It reads the exports staff
 already pull and gives each person one page instead of five-plus Raiser's Edge
@@ -27,6 +27,17 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
    - every gift, plus the thank-yous still owed and who sends them, with a checkbox each
    - a "Copy as email" summary for leadership
 
+
+## What Scott sees
+
+- **A morning briefing:** when he opens the app it says "Good morning / afternoon, Scott", gives the date, the number of calls and thank-yous owed, and his **top 3 priorities**. It shows once a day per person; the ☀ button replays it.
+- **Today:** full-color cards, one per donor, in **30-minute slots** from 9:00 with lunch from 12 to 1. The first call is introduced in a written paragraph with the key numbers highlighted (ZIP-area income, months as a donor, total given, usual gift date, volunteer hours, tours).
+- **Post-call debrief:** whether he reached them, how it went, any gift and amount, tour interest, next step and date, and notes. It's saved on his device, checks off the card, and copies a summary for Raiser's Edge.
+- **Tour invite email:** his Calendly link plus an editable email template (`{calendly}` marks where the link goes), saved on his device. "Copy email" puts the text on the clipboard; he adds the donor's name from Raiser's Edge and sends it from his own inbox. Donor Compass never sends anything.
+- **Age and gender:** in the profile stats, with older donors suggested for a call and younger donors for email. These come from `sample_demographics_INVENTED.csv`: **invented, random values**, never inferred from names. Swap in the real Raiser's Edge fields only if MCFB's data rules allow.
+
+Design: MCFB's logo, a palette of lemon `#FAFFBF`, olive `#B6BB7A`, cream `#FFFEF4`, khaki `#CCCAAB` and coral `#D55A55`, and Libre Franklin headings with Inter body text.
+
 ## Who owns what (from the team)
 
 | Tier | Owner | Rule |
@@ -43,7 +54,8 @@ Coordinator = Lisa). Check this with the team and edit it if it's wrong.
 ## Run it
 
 ```
-python3 docket/make_sample_mailchimp.py      # once: invented email-open data (see below)
+python3 docket/make_sample_mailchimp.py      # once: invented email-open data
+python3 docket/make_sample_demographics.py   # once: invented age band and gender
 python3 docket/build_docket.py --date 2026-12-12
 ```
 
