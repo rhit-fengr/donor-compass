@@ -3,7 +3,7 @@
 **Team:** Donor Compass project team
 **Problem:** [Donors to Call (Problem 2)](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/problems/2-donors-to-call.md)
 **Built at:** Houston Claude Code Impact Lab, December 12, 2026
-Video: https://drive.google.com/file/d/1ECWDm15cHlBaHzetDEJn9o5uhaPF7roA/view?usp=sharing
+**Video:** https://drive.google.com/file/d/1ECWDm15cHlBaHzetDEJn9o5uhaPF7roA/view?usp=sharing
 
 ## In one line
 
