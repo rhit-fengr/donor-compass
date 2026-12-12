@@ -27,7 +27,8 @@ DATA = os.path.join(HERE, "..", "data")
 RULES = {
     "large_tier": 2500,      # best year or largest gift at/above this -> Scott
     "mid_tier": 500,         # at/above this -> Courtney; below -> Lisa
-    "agenda_size": 10,
+    "agenda_size": 10,       # Today tab: the first 10 of each person's outreach list
+    "outreach_size": {"Scott": 30, "Courtney": 24, "Lisa": 30},   # Outreach tab: the week's list
     "new_donor_days": 90,
     "recent_touch_days": 30,
     "once_a_year_window": (-21, 30),
@@ -56,7 +57,7 @@ def money(x):
 
 
 def load(path):
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 
@@ -207,13 +208,13 @@ def build(today):
             hit("Card failed", "High", f"Monthly {money(float(c['monthly_amount'] or 0))} card failed. {how} to update the card before the gift lapses.")
         if unthanked:
             hit("Not thanked", "High" if unthanked_amt >= RULES["thank_quick"] else "Medium",
-                f"{money(unthanked_amt)} given {unthanked[-1]['_date']:%b %-d} hasn't been thanked yet.")
+                f"{money(unthanked_amt)} given {unthanked[-1]['_date']:%b %d} hasn't been thanked yet.")
         if pledge:
-            hit("Year-end pledge", "High", f"Said they'd give at year end ({pledge[-1]['_date']:%b %-d}, {pledge[-1]['contact_type'].lower()}). Nothing in yet.")
+            hit("Year-end pledge", "High", f"Said they'd give at year end ({pledge[-1]['_date']:%b %d}, {pledge[-1]['contact_type'].lower()}). Nothing in yet.")
         if tour_ask:
-            hit("Asked for a tour", "High", f"Asked for a tour on {tour_ask[-1]['_date']:%b %-d} and hasn't had one. Book it.")
+            hit("Asked for a tour", "High", f"Asked for a tour on {tour_ask[-1]['_date']:%b %d} and hasn't had one. Book it.")
         if first and (today - first).days <= RULES["new_donor_days"] and mg:
-            hit("1st time", "High", f"First gift of {money(mg[0]['_amt'])} on {first:%b %-d}. Welcome them in the first 90 days.")
+            hit("1st time", "High", f"First gift of {money(mg[0]['_amt'])} on {first:%b %d}. Welcome them in the first 90 days.")
         if capacity >= 5000 and (lapsing or recent_gift):
             hit("Large donor", "High", f"{money(capacity)} best year, nothing yet this fiscal year." if lapsing
                 else f"Just gave {money(mg[-1]['_amt'])}. A personal thank-you call.")
@@ -224,7 +225,7 @@ def build(today):
             hit("Could give more", "High", f"Gives about {money(best_year)} a year, but the record points higher. Invite for coffee and a tour.")
         if usual and not gave_fy27 and RULES["once_a_year_window"][0] <= dtu <= RULES["once_a_year_window"][1]:
             n = abs(dtu)
-            hit("Once a year", "Medium", f"Usually gives around {usual:%b %-d}, {n} day{'s' if n != 1 else ''} {'from now' if dtu >= 0 else 'late this year'}.")
+            hit("Once a year", "Medium", f"Usually gives around {usual:%b %d}, {n} day{'s' if n != 1 else ''} {'from now' if dtu >= 0 else 'late this year'}.")
         if lapsing and streak >= 12 and "Once a year" not in flags:
             hit("Consistent", "Medium", f"Gave steadily for {streak} months, nothing yet this fiscal year.")
         if c["monthly_status"] == "Ended by donor" and mg and (today - mg[-1]["_date"]).days <= 120:
@@ -307,8 +308,33 @@ def build(today):
                  + (f"Last contact was a {last_touch['contact_type'].lower()} from {last_touch['person']} {ago(lt_days)}"
                     + (f" ({last_touch['outcome'].lower()})" if last_touch['outcome'] not in ('Sent', '') else "") + ". "
                     if last_touch else "No contact from the team on record. ")
-                 + (f"First gift came by {c['first_gift_channel'].replace('DAF', 'DAF').lower().replace('daf', 'DAF')} on {first:%b %-d, %Y}. " if first else "")
+                 + (f"First gift came by {c['first_gift_channel'].replace('DAF', 'DAF').lower().replace('daf', 'DAF')} on {first:%b %d, %Y}. " if first else "")
                  + reasons[0])
+
+        # ---- when it's due ----
+        f0 = flags[0]
+        ye = dt.date(today.year, 12, 31) if today.month >= 7 else today + dt.timedelta(days=14)
+        if f0 == "Card failed":
+            last_rec = max((g["_date"] for g in gs if g["gift_type"] == "Recurring"), default=today)
+            due, due_why = last_rec + dt.timedelta(days=35), "a month after the last monthly gift went through"
+        elif f0 == "Not thanked":
+            g0 = unthanked[0]
+            quick = g0["_amt"] >= RULES["thank_quick"]
+            due, due_why = g0["_date"] + dt.timedelta(days=2 if quick else 7), "thank within 48 hours" if quick else "thank within a week"
+        elif f0 == "1st time":
+            due, due_why = first + dt.timedelta(days=14), "welcome within two weeks of the first gift"
+        elif f0 == "Year-end pledge":
+            due, due_why = ye, "pledged for year end"
+        elif f0 == "Asked for a tour":
+            due, due_why = tour_ask[-1]["_date"] + dt.timedelta(days=14), "book within two weeks of the request"
+        elif f0 == "Once a year" and usual:
+            due, due_why = usual, "their usual gift date"
+        elif f0 in ("Large donor", "DAF") and recent_gift:
+            due, due_why = mg[-1]["_date"] + dt.timedelta(days=2), "thank within 48 hours"
+        elif f0 in ("Large donor", "DAF"):
+            due, due_why = min(ye, dt.date(today.year, 12, 20)) if today.month == 12 else ye, "before year-end giving closes"
+        else:
+            due, due_why = today + dt.timedelta(days=7), "this week"
 
         timeline = []
         mt = defaultdict(float)
@@ -326,6 +352,7 @@ def build(today):
             "area_income": int(area["median_household_income"]) if area else None,
             "owner": owner, "rm": c["assigned_to"] or "Unassigned", "dns": dns, "recent_convo": bool(recent_convo),
             "has_phone": c["has_phone"] == "yes", "has_email": c["has_email"] == "yes",
+            "due": due.isoformat(), "due_why": due_why,
             "priority": tier, "channel": channel, "flags": flags, "reasons": reasons, "reason": reasons[0],
             "score": round(score, 1), "cap_score": round(cap_score), "cap_parts": parts,
             "ask": ask, "ask_note": ask_note, "talk": talk, "brief": brief, "variety": variety,
@@ -335,7 +362,7 @@ def build(today):
             "last_gift": mg[-1]["gift_date"] if mg else "", "last_amount": round(mg[-1]["_amt"]) if mg else 0,
             "last_touch": ({"date": last_touch["date"], "type": last_touch["contact_type"], "person": last_touch["person"],
                             "ago": ago(lt_days)} if last_touch else None),
-            "usual": usual.strftime("%b %-d") if usual else "", "dtu": dtu,
+            "usual": usual.strftime("%b %d") if usual else "", "dtu": dtu,
             "volunteer_hours": vol, "events": events, "society": c["giving_society_fy26"], "daf": daf,
             "monthly": c["monthly_status"], "monthly_amount": c["monthly_amount"],
             "toured": tours[-1]["date"] if tours else "",
@@ -350,6 +377,9 @@ def build(today):
         })
 
     rows.sort(key=lambda r: -r["score"])
+    lo, hi = min((r["score"] for r in rows), default=0), max((r["score"] for r in rows), default=0)
+    for r in rows:
+        r["score100"] = round(100 * (r["score"] - lo) / (hi - lo)) if hi > lo else 50
     agenda, pool = {}, {}
     for who in PEOPLE:
         mine = [r for r in rows if r["owner"] == who and not r["dns"] and not r["recent_convo"]]
@@ -357,7 +387,7 @@ def build(today):
         if who == "Scott":  # Scott's agenda is phone calls
             calls = [r for r in mine if r["channel"] == "Phone"]
             mine = calls + [r for r in mine if r["channel"] != "Phone"]
-        agenda[who] = mine[:RULES["agenda_size"]]
+        agenda[who] = mine[:RULES["outreach_size"][who]]
 
     # ---------------- dashboard ----------------
     fy = fy_of(today)
@@ -459,7 +489,7 @@ def build(today):
                           "thanked_on": g["acknowledged_on"], "how": how, "who": who})
         cut = min(we, through)
         prev = [g for g in gifts if ws - dt.timedelta(days=7) <= g["_date"] <= cut - dt.timedelta(days=7) and g["_amt"] > 0]
-        weeks.append({"start": ws.isoformat(), "end": we.isoformat(), "label": f"{ws:%b %-d} – {we:%b %-d}",
+        weeks.append({"start": ws.isoformat(), "end": we.isoformat(), "label": f"{ws:%b %d} – {we:%b %d}",
                       "total": round(sum(x["amount"] for x in items)), "count": len(items),
                       "donors": len({x["id"] for x in items}), "partial": we > through, "through": through.isoformat(), "prev_total": round(sum(g["_amt"] for g in prev)),
                       "by_appeal": Counter({}) and {} or dict(Counter({x["appeal"]: 0 for x in items})),
@@ -484,28 +514,30 @@ def main():
     a = ap.parse_args()
     today = d(a.date)
     agenda, pool, dash, weeks, through = build(today)
-    meta = {"date": today.isoformat(), "date_long": today.strftime("%A, %B %-d"), "people": PEOPLE, "pool": pool,
+    meta = {"date": today.isoformat(), "date_long": today.strftime("%A, %B %d"), "people": PEOPLE, "pool": pool,
             "proof": PROOF, "data_through": through, "role_map": ROLE_TO_PERSON,
             "has_email_sample": os.path.exists(os.path.join(HERE, "sample_mailchimp_INVENTED.csv")),
             "has_demo_sample": os.path.exists(os.path.join(HERE, "sample_demographics_INVENTED.csv")),
             "logo": logo_uri()}
-    with open(os.path.join(HERE, "template.html")) as f:
+    with open(os.path.join(HERE, "template.html"), encoding="utf-8") as f:
         page = f.read()
-    blob = json.dumps({"meta": meta, "agenda": agenda, "dash": dash, "weeks": weeks}).replace("</", "<\\/")
+    blob = json.dumps({"meta": meta, "outreach": agenda, "dash": dash, "weeks": weeks}).replace("</", "<\\/")
     page = page.replace("/*__DATA__*/null", blob)
-    with open(os.path.join(HERE, "docket.html"), "w") as f:
+    with open(os.path.join(HERE, "docket.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
-    with open(os.path.join(HERE, f"docket_{today.isoformat()}.csv"), "w", newline="") as f:
-        w = csv.writer(f)
+    with open(os.path.join(HERE, f"docket_{today.isoformat()}.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["owner", "rank", "constituent_id", "priority", "channel", "reason", "last_contact",
                     "suggested_ask", "capacity_score", "do_not_solicit"])
         for who, rows in agenda.items():
             for i, r in enumerate(rows, 1):
+                if i > RULES["agenda_size"]:
+                    break
                 lt = r["last_touch"]
                 w.writerow([who, i, r["id"], r["priority"], r["channel"], r["reason"],
                             f"{lt['type']} {lt['date']}" if lt else "", r["ask"] or "", r["cap_score"], "yes" if r["dns"] else "no"])
     for who in PEOPLE:
-        print(f"{who}: agenda {len(agenda[who])} of {pool[who]}; channels {Counter(r['channel'] for r in agenda[who])}")
+        print(f"{who}: outreach {len(agenda[who])} of {pool[who]}; channels {Counter(r['channel'] for r in agenda[who])}; overdue {sum(r['due'] < today.isoformat() for r in agenda[who])}")
     print("week", weeks[0]["label"], weeks[0]["count"], "gifts", weeks[0]["total"])
 
 

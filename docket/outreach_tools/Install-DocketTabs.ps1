@@ -30,6 +30,16 @@ foreach ($name in 'template.html', 'docket.html') {
     $bak = "$f.pre-outreach.bak"
     if (-not (Test-Path $bak)) { [IO.File]::WriteAllText($bak, $t, $utf8) }
 
+    # Integrated weekly plan owns navigation. Refresh only the candidate-pool fragments.
+    if ($t.Contains('id="v-outreach-plan"')) {
+        if ($Uninstall) { throw "Integrated weekly plan depends on the candidate-pool fragments; uninstall is not supported." }
+        $t = [regex]::Replace($t, '(?s)<!-- OUTREACH-SECTIONS:BEGIN.*?<!-- OUTREACH-SECTIONS:END -->', [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $sections.TrimEnd() })
+        $t = [regex]::Replace($t, '(?s)<!-- OUTREACH-SCRIPT:BEGIN.*?<!-- OUTREACH-SCRIPT:END -->', [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $script.TrimEnd() })
+        [IO.File]::WriteAllText($f, $t, $utf8)
+        "Refreshed candidate pool in $name"
+        continue
+    }
+
     # 1. remove any earlier install
     $t = [regex]::Replace($t, '(?s)<!-- OUTREACH-SECTIONS:BEGIN.*?<!-- OUTREACH-SECTIONS:END -->\r?\n?', '')
     $t = [regex]::Replace($t, '(?s)<!-- OUTREACH-SCRIPT:BEGIN.*?<!-- OUTREACH-SCRIPT:END -->\r?\n?', '')

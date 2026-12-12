@@ -1,7 +1,7 @@
 # Donor Compass
 
-**Team:** Donor Compass project team  
-**Problem:** [Donors to Call (Problem 2)](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/problems/2-donors-to-call.md)  
+**Team:** Donor Compass project team
+**Problem:** [Donors to Call (Problem 2)](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/problems/2-donors-to-call.md)
 **Built at:** Houston Claude Code Impact Lab, December 12, 2026
 
 ## In one line
@@ -14,13 +14,13 @@ The primary user is the food bank’s part-time Donor Relations Coordinator. Dur
 
 ## What it does
 
-**Today** shows a daily briefing and suggested calls, emails, or cards, with a reason for each recommendation. A donor profile shows the sample gift and contact history behind that recommendation and lets staff record an outcome and copy a note. **Dashboard** summarizes giving and follow-ups, while **Weekly report** shows gifts and thank-yous that still need review. Nothing is sent or written back automatically.
+**Today** shows a daily briefing and suggested calls, emails, or cards, with a reason for each recommendation. A donor profile shows the sample gift and contact history behind that recommendation and lets staff record an outcome and copy a note. **Outreach** includes a draft weekly schedule with due dates, filters, and debrief follow-ups, plus a separate ranked candidate pool. **Dashboard** summarizes giving and follow-ups, while **Weekly report** shows gifts and thank-yous that still need review. Nothing is sent or written back automatically.
 
 ## How to try it
 
 1. Open the [live Donor Compass demo](https://rhit-fengr.github.io/donor-compass/docket/docket.html). No sign-in or setup is needed for the sample.
 2. In **Today**, select a staff view and open a donor ID. Read the reason for the suggested contact and check it against the sample history.
-3. Try recording an outcome and copying a note, then open **Weekly report** to see the draft summary. Decisions stay in that browser; a row marked done in the demo can include a deferral, not just a completed contact.
+3. Try recording an outcome and copying a note, then open **Weekly report** to see the draft summary. Use **Outreach** to switch between the weekly planning view and the wider candidate pool. Decisions stay in that browser; a row marked done in the demo can include a deferral, not just a completed contact.
 
 To rebuild from the repository root with Python 3:
 
@@ -33,6 +33,7 @@ Open `docket/docket.html` in a browser. The build also writes `docket/docket_202
 ## What's real and what's faked
 
 **Works today:**
+- Weekly scheduling respects the proposed staff workdays and daily capacity; unscheduled items remain visible for review. The candidate pool is not a 15–25-person approved queue.
 - A deterministic Python build reads sample exports, joins records by donor ID, and generates the static dashboard and a draft CSV.
 - Staff can review reasons and histories, record outcomes locally, and copy a note or an email draft. The demo neither contacts donors nor changes Raiser's Edge.
 - The displayed dashboard summaries come from the sample data. The contact-to-gift chart is descriptive and uses unequal follow-up windows; it does not measure fundraising uplift or prove one channel works better.
