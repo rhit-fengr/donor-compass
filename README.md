@@ -5,8 +5,16 @@ A privacy-first donor outreach decision-support prototype for the **Montgomery C
 ## Goal
 Help the Development team identify 15–25 appropriate donor follow-ups each week, explain why each action is recommended, and organize work for a coordinator working Tuesday–Thursday.
 
+## Try the approval flow in one minute
+
+Open [Docket](docket/docket.html) in a browser. Choose **Lisa → C105856 → After outreach**. Verify the simulated permissions, record the email and edit the proposed note. Approve once to update the simulated CRM action, staff email history and welcome journey. Reopen the profile to see the receipt.
+
+- Use [30 docket rows](outreach/v1/docket.json), [20 weekly recommendations](outreach/v1/queue.json) or [11 test cases](outreach/v1/scenarios.json). These views overlap. Join by constituent ID.
+- [Routing and setup](outreach/README.md) explains channels and first-email checks. [Architecture](outreach/INTEGRATION.md) separates the demo from the future private service.
+- Run `python3 outreach/serve.py` for optional Claude drafting on localhost. The offline page and GitHub Pages use editable rule-based drafts.
+
 ## Team collaboration
-This repository is the shared workspace for our five-person team. The implementation is intentionally left to the team; no framework or starter code is imposed.
+This repository is the shared workspace for our five-person team. The existing Docket is the main interface. See the [integration guide](outreach/INTEGRATION.md) for component boundaries and verification.
 
 - Read [PROJECT_GUIDE.md](PROJECT_GUIDE.md) for suggested scope, requirements, questions, and integration ideas.
 - Official challenge: [Problem 2 — Donors to call](https://github.com/Houston-Claude-Community/impact-labs-december-2026/blob/main/problems/2-donors-to-call.md)
@@ -46,4 +54,4 @@ open docket/docket.html
 
 Rules, owners and next steps are in [docket/README.md](docket/README.md).
 
-Status: working prototype on branch `feature/docket`, for review before merging to main.
+Approved changes live in browser storage for the demo. No live CRM, mailbox or journey writes.

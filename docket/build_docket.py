@@ -34,7 +34,6 @@ RULES = {
     "upgrade_max_best_year": 2500,
     "thank_call": 10000,     # $10k+ gift -> personal call (Scott)
     "thank_quick": 250,      # $250+ -> daily alert, personal note or call
-    "thank_card": 100,       # $100+ -> handwritten card
 }
 PEOPLE = {
     "Scott": "Donor stewardship · large donors ($2,500+)",
@@ -199,7 +198,7 @@ def build(today):
 
         recent_gift = mg and (today - mg[-1]["_date"]).days <= 21
         if c["monthly_status"] == "Card failed":
-            how = "Email" if c["has_email"] == "yes" else "Mail a note"
+            how = "Email" if c["has_email"] == "yes" else "Verify a permitted email route"
             hit("Card failed", "High", f"Monthly {money(float(c['monthly_amount'] or 0))} card failed. {how} to update the card before the gift lapses.")
         if unthanked:
             hit("Not thanked", "High" if unthanked_amt >= RULES["thank_quick"] else "Medium",
@@ -242,14 +241,15 @@ def build(today):
         else:
             owner = "Lisa"
 
-        if "Card failed" in flags:
-            channel = "Email" if c["has_email"] == "yes" else "Card"
+        welcome = "1st time" in flags and "Card failed" not in flags
+        if "Card failed" in flags or welcome:
+            channel = "Email" if c["has_email"] == "yes" else "Hold"
         elif c["has_phone"] == "yes" and (owner == "Scott" or capacity >= 1000 or flags[0] in ("Year-end pledge", "Asked for a tour")):
             channel = "Phone"
-        elif c["has_email"] == "yes" and capacity >= 250:
+        elif c["has_email"] == "yes":
             channel = "Email"
         else:
-            channel = "Card"
+            channel = "Phone" if c["has_phone"] == "yes" else "Hold"
 
         last_touch = tl[-1] if tl else None
         last3 = [t["contact_type"] for t in tl[-3:]]
@@ -263,7 +263,9 @@ def build(today):
             variety = f"Recent touches: {', '.join(x.lower() for x in last3)}."
 
         ask, ask_note = None, ""
-        if flags[0] == "Card failed":
+        if welcome or channel == "Hold":
+            ask_note = "Welcome and thank only. No ask."
+        elif flags[0] == "Card failed":
             ask, ask_note = float(c["monthly_amount"] or 0), "a month, restart the same gift"
         elif flags[0] in ("Not thanked", "1st time", "Monthly ended", "Volunteer", "Asked for a tour"):
             ask_note = {"Asked for a tour": "No ask yet. Book the tour.", "Volunteer": "No ask. Invite to a tour."}.get(flags[0], "No ask. Thank and listen.")
@@ -310,7 +312,7 @@ def build(today):
             "id": cid, "type": c["constituent_type"], "zip": c["zip"], "area_tier": area_tier,
             "area_income": int(area["median_household_income"]) if area else None,
             "owner": owner, "rm": c["assigned_to"] or "Unassigned", "dns": dns, "recent_convo": bool(recent_convo),
-            "has_phone": c["has_phone"] == "yes", "has_email": c["has_email"] == "yes",
+            "welcome": welcome, "has_phone": c["has_phone"] == "yes", "has_email": c["has_email"] == "yes",
             "priority": tier, "channel": channel, "flags": flags, "reasons": reasons, "reason": reasons[0],
             "score": round(score, 1), "cap_score": round(cap_score), "cap_parts": parts,
             "ask": ask, "ask_note": ask_note, "talk": talk, "brief": brief, "variety": variety,
@@ -429,15 +431,24 @@ def build(today):
             new_monthly = g["gift_type"] == "Recurring" and not any(
                 x["gift_type"] == "Recurring" and x["_date"] < g["_date"] for x in by_donor[g["constituent_id"]])
             amt = g["_amt"]
-            if amt >= RULES["thank_call"]:
+            if c.get("do_not_solicit") == "yes":
+                how, who = "Do not solicit · hold for staff review", "Lisa"
+            elif first_gift:
+                how = "Welcome email · confirm opt-in and prior enrollment" if c.get("has_email")=="yes" else "Hold · missing email"
+                if amt >= RULES["thank_call"]:
+                    how += " · Scott call review"
+                who = "Scott" if amt >= RULES["thank_call"] else "Lisa"
+            elif amt >= RULES["thank_call"]:
                 how, who = "Personal call", "Scott"
             elif amt >= RULES["thank_quick"]:
-                how = "Call or personal note within 48 hours"
+                how = "Call within 48 hours" if c.get("has_phone")=="yes" else "Email within 48 hours"
                 who = "Scott" if amt >= RULES["large_tier"] else "Courtney" if amt >= RULES["mid_tier"] else "Lisa"
-            elif amt >= RULES["thank_card"] or first_gift or new_monthly:
-                how, who = "Handwritten card", "Lisa"
             else:
                 how, who = "Email thank-you", "Lisa"
+            if how.startswith("Email") and c.get("has_email")!="yes":
+                how = "Call" if c.get("has_phone")=="yes" else "Hold · no verified channel"
+            if how == "Personal call" and c.get("has_phone")!="yes":
+                how = "Review missing phone"
             items.append({"id": g["constituent_id"], "date": g["gift_date"], "amount": round(amt), "method": g["payment_method"],
                           "appeal": appeals.get(g["appeal_code"], g["appeal_code"]), "type": c.get("constituent_type", ""),
                           "first": first_gift, "new_monthly": new_monthly, "thanked": g["acknowledged"] == "yes",
@@ -468,12 +479,16 @@ def main():
             "has_email_sample": os.path.exists(os.path.join(HERE, "sample_mailchimp_INVENTED.csv"))}
     with open(os.path.join(HERE, "template.html")) as f:
         page = f.read()
+    for module in ("routing", "review"):
+        path = os.path.join(HERE, "..", "outreach", module + ".mjs")
+        with open(path) as f:
+            page = page.replace("/*__" + module + "__*/", f.read().replace("export function ", "function "))
     blob = json.dumps({"meta": meta, "agenda": agenda, "dash": dash, "weeks": weeks}).replace("</", "<\\/")
     page = page.replace("/*__DATA__*/null", blob)
     with open(os.path.join(HERE, "docket.html"), "w") as f:
         f.write(page)
     with open(os.path.join(HERE, f"docket_{today.isoformat()}.csv"), "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["owner", "rank", "constituent_id", "priority", "channel", "reason", "last_contact",
                     "suggested_ask", "capacity_score", "do_not_solicit"])
         for who, rows in agenda.items():

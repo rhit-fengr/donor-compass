@@ -2,7 +2,7 @@
 <title>Donor Compass · Outreach review</title>
 <style>
 body{margin:3% auto;padding:0 4%;max-width:1100px;background:#f5f6ef;color:#143e38;font:16px/1.45 system-ui}h1,h2{font:normal 36px Georgia;margin:10px 0}h2{font-size:28px}section{display:grid;grid-template-columns:35% 1fr;gap:18px;margin:16px 0}aside,article{background:white;border:1px solid #ccdcd2;border-radius:12px;padding:18px}aside{overflow:auto;max-height:68vh;padding:0}button,select,input{padding:9px;background:white;border:1px solid #b1c7bc;color:inherit;font:inherit;border-radius:7px;max-width:100%;margin:4px 0}button{cursor:pointer}aside button{display:block;width:100%;margin:0;border:0;border-radius:0;text-align:left;padding:12px;border-bottom:1px solid #ddd}button:hover,.active{background:#deefda}button:disabled{opacity:.45;cursor:default}small{display:block;color:#53685f}label{display:block}mark{display:block;background:#fff0cd;padding:12px;border-radius:8px;margin:12px 0}#save{background:#115947;color:white}a{color:inherit} @media(max-width:720px){section{display:block}aside{max-height:200px;margin-bottom:14px}}
-</style>
+textarea{width:100%;font:inherit}button:disabled{opacity:.45}article button{margin-right:6px}article h4{font-size:17px;margin-bottom:8px}</style>
 <small>DONOR COMPASS &nbsp; / &nbsp; SYNTHETIC DATA ONLY</small><h1>Weekly outreach review</h1>
 <select id="mode" aria-label="Source"><option value="queue">20 weekly recommendations</option><option value="docket">Team docket · December 12</option><option value="scenarios">Practice channel decisions</option></select>
 <select id="team" aria-label="Owner"><option value="">All staff</option><option>Scott</option><option>Courtney</option><option>Lisa</option></select>
@@ -14,11 +14,12 @@ body{margin:3% auto;padding:0 4%;max-width:1100px;background:#f5f6ef;color:#143e
 import {route,record} from './routing.mjs';
 const [feed,practice,agenda]=await Promise.all(['queue','scenarios','docket'].map(async n=>(await fetch('./v1/'+n+'.json')).json()));
 const $=s=>document.querySelector(s), nav=$('aside'), detail=$('article'), date=$('#day');
-const store='donor-compass-demo-v1';
+import {reviewPanel,reviewState} from './review.mjs';
 let ledger=[],selected='';
-try{ledger=JSON.parse(localStorage.getItem(store)||'[]')}catch{}
+
 function add(p,t,v){const e=document.createElement(t);e.textContent=v;p.append(e);return e}
 function draw(){
+  ledger=reviewState().events;
   if(!date.value||!date.validity.valid){nav.replaceChildren();detail.replaceChildren();return}
   const practiceMode=$('#mode').value==='scenarios';
   const rows=(practiceMode?practice.scenarios:$('#mode').value==='docket'?agenda.docket:feed.queue).filter(r=>!$('#team').value||r.assigned_role===$('#team').value);
@@ -42,21 +43,11 @@ function draw(){
     if(r.last_campaign)line('small','Last simulated marketing send · '+r.last_campaign+' (not a personal email)');
     line('p','Previous email · '+(x.prior_email??'Unknown')+' / Scott introduction · '+x.intro_status);
     for(const e of ledger.filter(e=>e.constituent_id===id && e.date<=date.value))line('small',[e.date,e.kind,e.channel,e.intro_used?'Intro used':''].join(' '));
-    line('mark',x.email_template==='scott_intro'?'Scott’s approved introduction is available. Verify before use.':'Skip Scott’s introductory paragraph. Check permissions, current owner and recent activity.');
-    if(!x.suggested_channel)continue;
-    const check=t=>{let l=line('label','');let input=add(l,'input','');input.type='checkbox';l.append(' '+t);return input};
-    const ok=check('Simulate staff permission and owner check');
-    const intro=x.email_template==='scott_intro'?check('Included Scott’s introduction'):null;
-    const save=line('button','Log simulated '+x.suggested_channel.replaceAll('_',' '));save.id='save';save.disabled=true;ok.onchange=()=>save.disabled=!ok.checked;
-    save.onclick=()=>{try{
-      const latest=JSON.parse(localStorage.getItem(store)||'[]');
-      ledger=record(r,latest,{date:date.value,kind:'sent',channel:x.suggested_channel,intro_used:!!intro?.checked});
-      localStorage.setItem(store,JSON.stringify(ledger));draw()
-    }catch(error){alert(error.message)}};
+    reviewPanel(detail,r,date.value,draw,route,record);
   }
 }
 for(const s of ['#team','#day'])$(s).onchange=draw;
 $('#mode').onchange=()=>{date.min=$('#mode').value==='docket'?agenda.docket_date:feed.as_of;date.value=date.min;draw()};
-window.onstorage=e=>{if(e.key===store){ledger=JSON.parse(e.newValue||'[]');draw()}};
+window.onstorage=draw;
 draw()
 </script></html>

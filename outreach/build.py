@@ -60,7 +60,7 @@ def build():
         if hashlib.sha256(raw).hexdigest()!=digest:
             raise ValueError('Review changed docket fixture before publication')
         return list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
-    agenda=checked('docket_2026-12-12.csv','f2434aaf64f39e87a3e460f38c497db46f6f8175e2f3e6a1c616c96aeb929f0f')
+    agenda=checked('docket_2026-12-12.csv','7a391531ccfd640ef666b15f593fca628d1989f6429a23cce5cade0a4097866f')
     campaigns=checked('sample_mailchimp_INVENTED.csv','8b4fa1637809cc9ac5f6f5dc5e0d57c1bffa1fac2ec0c738f58c8301bd1dc08c')
     by_id=index(agenda,'constituent_id')
     marketing=defaultdict(list)
@@ -70,7 +70,8 @@ def build():
     for a in agenda:
         uid=a['constituent_id']
         d=people[uid]
-        a.update(assigned_role=a['owner'], suggested_day='Docket', one_line_reason=a['reason'],
+        first=d['first_gift_date']
+        a.update(first_observed_gift=bool(first and 0<=(date(2026,12,12)-date.fromisoformat(first)).days<=90),assigned_role=a['owner'], suggested_day='Docket', one_line_reason=a['reason'],
                  reason_code='card_failed' if d['monthly_status']=='Card failed' else 'docket',
                  do_not_solicit=d['do_not_solicit']!='no',do_not_contact=None,
                  has_phone=d['has_phone']=='yes',has_email=d['has_email']=='yes',has_address=None,
@@ -115,7 +116,7 @@ def build():
                    for k in ('Phone call','Thank-you card','Email','Warehouse tour')}
         gap = abs((date.fromisoformat(last['gift_date']) - date(2025,12,8)).days)
         row = dict(constituent_id=uid, assigned_role=owner, crm_assignment=d['assigned_to'] or None,
-                   corporate=org, first_observed_gift=last==history[-1],last_campaign=max(marketing[uid],default=None), reason_code=code, one_line_reason=why,
+                   corporate=org, first_observed_gift=code=='thank' and last==history[-1],last_campaign=max(marketing[uid],default=None), reason_code=code, one_line_reason=why,
                    evidence_date=last['gift_date'] if code!='card_failed' else AS_OF.isoformat(),
                    gift_date=last['gift_date'], amount=amount, appeal=last['appeal_code'],
                    appeal_channel=appeals[last['appeal_code']]['channel'],

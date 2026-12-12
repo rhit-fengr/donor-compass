@@ -1,6 +1,6 @@
 # Donor Compass outreach feed
 
-For frontend design, start with [the weekly JSON](v1/queue.json), [the team docket](v1/docket.json) and [eight routing examples](v1/scenarios.json). These are static fixtures with invented IDs. No key, database or live system is required. The weekly queue comes from the [four Problem 2 exports](https://github.com/Houston-Claude-Community/impact-labs-december-2026/tree/63eb55d12ff53873a324da889d8c2a4e170dfb4d/data). The practice cases are deliberately constructed to demonstrate missing fields.
+For frontend design, start with [the weekly JSON](v1/queue.json), [the team docket](v1/docket.json) and [11 routing examples](v1/scenarios.json). These are static fixtures with invented IDs. No key, database or live system is required. The weekly queue comes from the [four Problem 2 exports](https://github.com/Houston-Claude-Community/impact-labs-december-2026/tree/63eb55d12ff53873a324da889d8c2a4e170dfb4d/data). The practice cases are deliberately constructed to demonstrate missing fields.
 
 ## Try the interface
 
@@ -34,32 +34,12 @@ Read `v1/docket.json` and iterate its `docket` array instead of the weekly queue
 - Hold solicitation restrictions, discontinued monthly gifts and contacts within 14 days. Exclude apparent card fixes for manual reconciliation. Prioritize outstanding $10K thanks, unresolved failed cards and other missing acknowledgments. Reserve up to four of 20 slots for fiscal-year renewal reviews when possible, prioritizing major individual renewals and then anniversary proximity. Rotate Tuesday–Thursday per owner. The weekly queue is separate from the daily $250 gift alert. Staff should reconcile new gifts before working it.
 - Lisa reviews failed cards first. The team docket’s assigned owner takes precedence for overlapping IDs. Otherwise use best fiscal year or largest gift. Scott handles $2,500+, Courtney $500–$2,499 and Lisa under $500. Confirm all thresholds, holds and conflicting assignments with Development.
 - Restrictions override all other signals. Use a stated preference only when available and unblocked. Otherwise hold that preference for review. Ask donors whether they prefer a call, email or handwritten note. Age alone never sets a channel.
-- For payment assistance Lisa uses email only when available and permitted. Otherwise hold for staff. Never ask for card details. Default to a personal call for $10K+ gifts and major renewals. For $250+ thank within 48 hours by call or personal note. Prefer a verified handwritten note for other $100+ gifts, first observed gifts and confirmed new monthly gifts. Otherwise suggest email, then phone, then a postal note if appropriate. No postal route or new-monthly flag is inferred from the official sample.
+- For payment assistance Lisa uses email only when available and permitted. Otherwise hold for staff. Never ask for card details. Default to a personal call for $10K+ gifts and major renewals. Thank returning $250+ donors within 48 hours by phone or email. Use handwritten notes only when explicitly requested with a verified address. For first observed gifts, verify no prior welcome and email permission before a welcome email. Offer program impact and an optional tour as the next steps. A first major gift also warrants Scott’s personal review. No postal route or new-monthly flag is inferred from the official sample.
 - For Scott, use the approved introduction only if complete history explicitly confirms no email and no intro. A prior email by any staff member, an unknown history or a previous introduction suppresses it. Track the date of actual contact separately from drafts, approval and whether the intro was used. The template key is a selector for staff, not a generated email.
 
 ## Architecture and ownership
 
-```mermaid
-flowchart TD
-  R[Raiser’s Edge gift, contact, appeal and constituent exports] --> V[Private import and validation]
-  M[Mailchimp opt-outs and campaign activity] -. optional .-> V
-  H[VolunteerHub attendance report] -. optional .-> V
-  E[Staff mailbox sent history or verified manual log] -. required for email certainty .-> V
-  V --> X[Staff resolve unmatched IDs, permissions and duplicate records]
-  X --> Q[One recommendation per ID plus reason and owner]
-  L[Shared contact ledger] --> Q
-  Q --> D[Scott, Courtney or Lisa checks history and channel]
-  D -->|Hold| F[Reconcile or defer]
-  D -->|Approve| C[Staff use normal phone, mailbox or postal workflow]
-  C --> T[Record completed touch, channel, template and follow-up]
-  T --> L
-  T --> A[Staff manually log action in Raiser’s Edge]
-  A --> R
-```
-
-**Current prototype.** The four synthetic exports, the team’s dated docket, simulated Mailchimp sends and browser-local event log are implemented. Different devices do not share state. No external AI calls, real contact, live synchronization or CRM writes occur.
-
-**Production design.** Use a private authenticated service. Keep contact details and source IDs in a protected crosswalk. Import snapshots with timestamps, reject ambiguous matches, show stale data and require a fresh check before acting. Reconcile the three records staff need most: prior direct emails, channel restrictions and ownership. A marketing open is not a personal email. Keep unsubscribes separate by scope. Store staff ID, donor ID, channel, timestamp, outcome, template version, unique source event ID and next due date. Use a unique event constraint, per-donor claim and version check before approval. Re-read the latest ledger before outreach so two staff cannot both use the first introduction. Staff enter outcomes into Raiser’s Edge manually.
+See [Integration](INTEGRATION.md) for the sequence, approvals, Claude setup, data contract and production adapter boundaries. Rebuild the Docket first, then generate JSON and run tests. The browser demo keeps per-origin state.
 
 ## Access checklist for administrators
 

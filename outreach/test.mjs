@@ -46,3 +46,31 @@ test('docket preserves team assignments without treating marketing as personal',
  }
  assert(queue.filter(r=>r.reason_code==='card_failed').every(r=>r.assigned_role==='Lisa' && r.suggested_channel==='email'));
 });
+
+import {approve} from './review.mjs';
+test('paper is exceptional, first observed gifts use a permission-gated welcome',()=>{
+  const welcome=scenarios[9];
+  assert.equal(route({...scenarios[4],preferred_channel:null}).suggested_channel,'email');
+  assert.equal(route(welcome).email_template,'welcome_email');
+  assert.equal(route({...welcome,has_email:false}).review_status,'hold');
+  assert.equal(route(scenarios[10]).review_status,'hold');
+  assert.equal(route(scenarios[7]).restriction,'no_contact');
+  assert.equal(route(scenarios[8]).restriction,'no_solicitation');
+  const action={kind:'sent',date:'2026-12-08',channel:'email'};
+  assert.throws(()=>record(welcome,[],action));
+  const events=record(welcome,[],{...action,permission:true});
+  assert.equal(route(welcome,events,'2027-01-01').review_status,'hold');
+  const state={events,systems:{},receipts:{},pending:{a:{row:welcome,event:{...events[0],outcome:'Sent email',template:'welcome_email'}}}};
+  const updated=approve(state,'a','Welcome sent');
+  assert.deepEqual(state.systems,{});
+  assert.equal(Object.keys(updated.systems).length,3);
+  assert.equal(updated.systems['Raiser’s Edge action'].a.summary,'Welcome sent');
+  assert.throws(()=>approve(updated,'a','Duplicate'));
+  state.events.push({kind:'no_solicit',constituent_id:welcome.constituent_id});
+  assert.throws(()=>approve(state,'a','Stale approval'));
+});
+test('a call creates one action and no email record',()=>{
+  const row=scenarios[0],event={channel:'phone',date:'2026-12-08',outcome:'Left voicemail'};
+  const result=approve({events:[],systems:{},receipts:{},pending:{b:{row,event}}},'b','Voicemail left');
+  assert.deepEqual(Object.keys(result.systems),['Raiser’s Edge action']);
+});

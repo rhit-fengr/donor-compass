@@ -20,10 +20,13 @@ const scenarios=[
   {label:'First verified email',preferred_channel:'email'},
   {label:'Scott already emailed',preferred_channel:'email',prior_email:true,intro_sent:true},
   {label:'No email history available',preferred_channel:'email',prior_email:null,history_complete:false,intro_sent:null},
-  {label:'Handwritten thank-you',assigned_role:'Lisa',amount:150},
+  {label:'Explicitly prefers handwritten notes',preferred_channel:'handwritten_note',assigned_role:'Lisa',amount:150},
   {label:'Phone requested by donor',preferred_channel:'phone',assigned_role:'Lisa',amount:300},
   {label:'Phone restriction overrides preference',preferred_channel:'phone',blocked_channels:['phone']},
-  {label:'Do not contact',do_not_contact:true}
+  {label:'Do not contact',do_not_contact:true},
+  {label:'Do not solicit',do_not_solicit:true},
+  {label:'First observed gift · welcome email',first_observed_gift:true,amount:75,assigned_role:'Lisa',sequence_consent:true},
+  {label:'First gift · opted out',first_observed_gift:true,sequence_consent:false}
 ].map((x,i)=>{const r={...fixture,...x,constituent_id:'DEMO-'+(i+1)};return {...r,...route(r)}});
 const write=(name,obj)=>fs.writeFileSync(new URL('v1/'+name+'.json',import.meta.url),JSON.stringify(obj,null,2)+'\n');
 write('docket',{...meta,docket_date:'2026-12-12',docket:agenda.map(r=>({...r,...route(r,[],'2026-12-12')}))});

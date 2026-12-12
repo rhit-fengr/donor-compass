@@ -15,7 +15,7 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
    - every past contact and email
    - do-not-solicit and phone/email-on-file flags
    - a suggested ask in meals, a capacity score with its reasons, and talking points
-   - a note to copy into Raiser's Edge
+   - an editable proposal and approval receipt for simulated CRM, history and welcome updates
 2. **Dashboard:**
    - raised, gifts, donors and retention against the same date last year
    - follow-ups waiting: unthanked gifts, failed cards, tour requests not booked, open year-end pledges, first-time donors, quiet large donors
@@ -35,7 +35,7 @@ tabs. Donor IDs only: nothing is sent and nothing is written back.
 | Mid-tier | **Courtney** | $500–$2,499 |
 | Smaller donors | **Lisa** | under $500, and **every failed monthly card (by email)** |
 
-Thank-you rules: a $10k+ gift gets a personal call from Scott. A $250+ gift gets a call or personal note within 48 hours. A $100+ gift, a first gift or a new monthly donor gets a handwritten card. Smaller gifts get an email.
+First observed gifts get a welcome email after history and opt-in checks. Flag $10K+ for Scott’s personal follow-up as well. For returning donors, prioritize personal calls at $10K+ and prompt thanks at $250+. Reserve handwritten notes for a verified preference and address. See the [review workflow](../outreach/INTEGRATION.md).
 
 Contact-log staff roles are mapped to people in `ROLE_TO_PERSON` at the top of the
 script (Donor Relations = Scott, Development Director = Courtney, Development
@@ -102,8 +102,7 @@ opened 2 of 3 emails). Replace it with the real export when that link exists.
 
 ## What a person still decides
 
-Who actually gets contacted, what to say and ask, and what gets recorded. Notes
-are copied into Raiser's Edge by hand. Nothing is sent and nothing is written back.
+Who actually gets contacted, what to say and ask, and what gets recorded. Staff review the proposed edits and approve or reject them together. Only simulated destinations change.
 
 **Proposed owner:** Scott (donor stewardship). He runs it each morning, and Courtney and Lisa use their own tabs.
 
