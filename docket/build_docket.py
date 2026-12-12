@@ -521,7 +521,7 @@ def dc_logo_uri():
 def payload(today):
     """Everything the page needs from the exports, as one dict. Also called from the browser (Pyodide) after an upload."""
     agenda, pool, dash, weeks, through, profiles = build(today)
-    meta = {"date": today.isoformat(), "date_long": today.strftime("%A, %B %-d"), "people": PEOPLE, "pool": pool,
+    meta = {"date": today.isoformat(), "date_long": f"{today:%A, %B} {today.day}", "people": PEOPLE, "pool": pool,
             "proof": PROOF, "data_through": through, "role_map": ROLE_TO_PERSON,
             "has_email_sample": os.path.exists(os.path.join(HERE, "sample_mailchimp_INVENTED.csv")),
             "has_demo_sample": os.path.exists(os.path.join(HERE, "sample_demographics_INVENTED.csv")),
