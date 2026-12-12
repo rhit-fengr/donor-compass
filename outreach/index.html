@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Donor Compass · Outreach review</title>
+<style>
+body{margin:3% auto;padding:0 4%;max-width:1100px;background:#f5f6ef;color:#143e38;font:16px/1.45 system-ui}h1,h2{font:normal 36px Georgia;margin:10px 0}h2{font-size:28px}section{display:grid;grid-template-columns:35% 1fr;gap:18px;margin:16px 0}aside,article{background:white;border:1px solid #ccdcd2;border-radius:12px;padding:18px}aside{overflow:auto;max-height:68vh;padding:0}button,select,input{padding:9px;background:white;border:1px solid #b1c7bc;color:inherit;font:inherit;border-radius:7px;max-width:100%;margin:4px 0}button{cursor:pointer}aside button{display:block;width:100%;margin:0;border:0;border-radius:0;text-align:left;padding:12px;border-bottom:1px solid #ddd}button:hover,.active{background:#deefda}button:disabled{opacity:.45;cursor:default}small{display:block;color:#53685f}label{display:block}mark{display:block;background:#fff0cd;padding:12px;border-radius:8px;margin:12px 0}#save{background:#115947;color:white}a{color:inherit} @media(max-width:720px){section{display:block}aside{max-height:200px;margin-bottom:14px}}
+</style>
+<small>DONOR COMPASS &nbsp; / &nbsp; SYNTHETIC DATA ONLY</small><h1>Weekly outreach review</h1>
+<select id="mode" aria-label="Source"><option value="queue">20 weekly recommendations</option><option value="docket">Team docket · December 12</option><option value="scenarios">Practice channel decisions</option></select>
+<select id="team" aria-label="Owner"><option value="">All staff</option><option>Scott</option><option>Courtney</option><option>Lisa</option></select>
+<label>Review date <input type="date" id="day" value="2026-12-08" min="2026-12-08"></label>
+<small id="message">Use a local HTTP server as described in the README.</small>
+<section><aside></aside><article></article></section>
+<p>Simulation only. Recording an outcome saves it in this browser. No message is sent and no donor system is changed.</p>
+<script type="module">
+import {route,record} from './routing.mjs';
+const [feed,practice,agenda]=await Promise.all(['queue','scenarios','docket'].map(async n=>(await fetch('./v1/'+n+'.json')).json()));
+const $=s=>document.querySelector(s), nav=$('aside'), detail=$('article'), date=$('#day');
+const store='donor-compass-demo-v1';
+let ledger=[],selected='';
+try{ledger=JSON.parse(localStorage.getItem(store)||'[]')}catch{}
+function add(p,t,v){const e=document.createElement(t);e.textContent=v;p.append(e);return e}
+function draw(){
+  if(!date.value||!date.validity.valid){nav.replaceChildren();detail.replaceChildren();return}
+  const practiceMode=$('#mode').value==='scenarios';
+  const rows=(practiceMode?practice.scenarios:$('#mode').value==='docket'?agenda.docket:feed.queue).filter(r=>!$('#team').value||r.assigned_role===$('#team').value);
+  $('#message').textContent=rows.length+' IDs · Sample as of '+feed.as_of+' · Review date simulates cooldown only. Refresh exports before real use.';
+  nav.replaceChildren();detail.replaceChildren();
+  if(!rows.some(r=>r.constituent_id===selected))selected=rows[0]?.constituent_id;
+  for(const r of rows){
+    const x=route(r,ledger,date.value), id=r.constituent_id;
+    const b=add(nav,'button',id+' · '+r.assigned_role);
+    add(b,'small',(r.label||r.suggested_day+' · '+r.reason_code)+' / '+(x.suggested_channel||'hold'));
+    b.onclick=()=>{selected=id;draw()};
+    if(selected!==id)continue;
+    b.className='active';
+    const line=(t,v)=>add(detail,t,v);
+    line('small',r.assigned_role+' · '+id+' · '+(r.crm_assignment||'Check assignment'));
+    line('h2',(x.suggested_channel||'Hold').replaceAll('_',' '));
+    line('p',r.label||r.one_line_reason);
+    line('p',x.channel_reason);
+    if(r.gift_date)line('p','Reference gift $'+r.amount.toLocaleString()+' on '+r.gift_date+' · '+r.gift_count+' gifts since '+r.first_observed+' · $'+r.total_since_2024.toLocaleString()+' total');
+    line('p','Exported touch · '+[r.last_contact,r.last_channel,r.last_result].filter(Boolean).join(' ')+(r.last_contact?'':'None recorded'));
+    if(r.last_campaign)line('small','Last simulated marketing send · '+r.last_campaign+' (not a personal email)');
+    line('p','Previous email · '+(x.prior_email??'Unknown')+' / Scott introduction · '+x.intro_status);
+    for(const e of ledger.filter(e=>e.constituent_id===id && e.date<=date.value))line('small',[e.date,e.kind,e.channel,e.intro_used?'Intro used':''].join(' '));
+    line('mark',x.email_template==='scott_intro'?'Scott’s approved introduction is available. Verify before use.':'Skip Scott’s introductory paragraph. Check permissions, current owner and recent activity.');
+    if(!x.suggested_channel)continue;
+    const check=t=>{let l=line('label','');let input=add(l,'input','');input.type='checkbox';l.append(' '+t);return input};
+    const ok=check('Simulate staff permission and owner check');
+    const intro=x.email_template==='scott_intro'?check('Included Scott’s introduction'):null;
+    const save=line('button','Log simulated '+x.suggested_channel.replaceAll('_',' '));save.id='save';save.disabled=true;ok.onchange=()=>save.disabled=!ok.checked;
+    save.onclick=()=>{try{
+      const latest=JSON.parse(localStorage.getItem(store)||'[]');
+      ledger=record(r,latest,{date:date.value,kind:'sent',channel:x.suggested_channel,intro_used:!!intro?.checked});
+      localStorage.setItem(store,JSON.stringify(ledger));draw()
+    }catch(error){alert(error.message)}};
+  }
+}
+for(const s of ['#team','#day'])$(s).onchange=draw;
+$('#mode').onchange=()=>{date.min=$('#mode').value==='docket'?agenda.docket_date:feed.as_of;date.value=date.min;draw()};
+window.onstorage=e=>{if(e.key===store){ledger=JSON.parse(e.newValue||'[]');draw()}};
+draw()
+</script></html>
