@@ -38,42 +38,47 @@ h1.serif em{display:block;font-style:italic;font-weight:400}
 #review button:disabled{opacity:.45}
 #review textarea{width:100%;font:inherit}
 
-/* ---- Today: editorial / high-end look ---- */
-body.today{background:#f4f2e8}
-body.today .bar{background:#f4f2e8!important;border-bottom:1px solid var(--ink)}
-body.today .tabs,body.today .who{box-shadow:none;background:none;border-radius:0;padding:0;gap:4px}
-body.today .tabs a,body.today #who button{border-radius:0;background:none;color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;min-height:0;border-bottom:1px solid transparent}
-body.today .tabs a.on,body.today .tabs a[aria-current],body.today #who button.on{background:none;color:var(--ink);border-bottom:1px solid var(--ink)}
+/* ---- Today: editorial layout, Donor Compass colors and fonts ---- */
+body.today{background:var(--lemon)}
+body.today .bar{background:var(--lemon)!important;border-bottom:1px solid var(--ink)}
+body.today .barin{padding:16px 24px}
+body.today .tabs,body.today .who{box-shadow:none;background:none;border-radius:0;padding:0;gap:6px}
+body.today .tabs a,body.today .who button{border-radius:0;background:none;color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;min-height:0;border-bottom:1px solid transparent}
+body.today .tabs a.on,body.today .who button.on{background:none;color:var(--ink);border-bottom:1px solid var(--ink)}
 body.today .logo{border-radius:0}
 body.today #upBtn{border-radius:0;box-shadow:none;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
-body.today h1.serif{font-weight:400;font-size:46px;color:#1f3a34}
+body.today main.wrap{padding-top:8px;padding-bottom:64px}
+body.today h1.serif{font-weight:400;font-size:52px;line-height:1.05}
 body.today h1.serif em{font-weight:400}
-body.today .hero{align-items:start;margin:34px 0 34px}
-body.today .lede{font-family:Fraunces,Georgia,serif!important;font-size:16.5px;line-height:1.65;max-width:560px}
-body.today .lede mark{background:none;border-radius:0;padding:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:inherit;border-bottom:1px solid var(--coral)}
-body.today .meta span{background:none;box-shadow:none;border-radius:0;border:1px solid var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px}
-body.today .btn{border-radius:0;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;box-shadow:none;border:1px solid var(--ink)}
-body.today .btn.ghost,body.today .btn.coral{background:none;color:var(--ink)}
-body.today .btn.coral{border-color:var(--coral);color:var(--deepcoral)}
-body.today .cards{gap:0;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink);align-items:stretch}
-body.today .dc{background:#f7f6ee;border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:0 0 14px;min-height:0;gap:6px;overflow:hidden}
+body.today .hero{align-items:start;margin:48px 0 56px;gap:56px}
+body.today .lede{font-size:15.5px;line-height:1.75;max-width:560px}
+body.today .lede mark{background:var(--olive);border-radius:999px;padding:1px 9px;font-weight:600;font-size:13.5px}
+body.today .date{margin-top:14px}
+body.today .meta{margin-top:22px;gap:8px}
+body.today .meta span{background:none;box-shadow:none;border-radius:0;border:1px solid var(--ink);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px}
+body.today .btn{border-radius:0;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;box-shadow:none;border:1px solid var(--ink);margin-top:8px}
+body.today .btn.ghost{background:none;color:var(--ink)}
+body.today .btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+body.today .cards{gap:0;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+body.today .dc{background:var(--cream);border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:0 0 20px;min-height:0;gap:8px;overflow:hidden}
 body.today .dc:hover{transform:none;box-shadow:none;background:#fff}
-body.today .dc::before{content:"";display:block;height:92px;border-bottom:1px solid var(--ink);background:radial-gradient(circle at 26% 74%,var(--coral) 0 8px,transparent 9px),radial-gradient(circle at 44% 74%,var(--coral) 0 8px,transparent 9px),linear-gradient(to bottom,var(--bandA) 0 58%,var(--bandB) 58%)}
-body.today .dc:nth-child(4n+1){--bandA:#a9dbe6;--bandB:#f1ec9c}
-body.today .dc:nth-child(4n+2){--bandA:#c8d77f;--bandB:#e2ebc0}
-body.today .dc:nth-child(4n+3){--bandA:#e9b4b4;--bandB:#f5dede}
-body.today .dc:nth-child(4n){--bandA:#c9e2b8;--bandB:#b9dfe8}
-body.today .dc .tp,body.today .dc .id,body.today .dc .why,body.today .dc .ft{padding:0 14px}
-body.today .dc .tp{flex-direction:row-reverse;margin-top:6px}
+body.today .dc::before{content:"";display:block;height:104px;border-bottom:1px solid var(--ink);margin-bottom:6px;background:radial-gradient(circle at 26% 76%,var(--dot) 0 8px,transparent 9px),radial-gradient(circle at 42% 76%,var(--dot) 0 8px,transparent 9px),linear-gradient(to bottom,var(--bandA) 0 60%,var(--bandB) 60%)}
+body.today .dc:nth-child(4n+1){--bandA:var(--cream);--bandB:var(--olive);--dot:var(--coral)}
+body.today .dc:nth-child(4n+2){--bandA:var(--olive);--bandB:var(--khaki);--dot:var(--coral)}
+body.today .dc:nth-child(4n+3){--bandA:var(--coral);--bandB:var(--lemon);--dot:var(--ink)}
+body.today .dc:nth-child(4n){--bandA:var(--khaki);--bandB:var(--cream);--dot:var(--coral)}
+body.today .dc .tp,body.today .dc .id,body.today .dc .why,body.today .dc .ft{padding:0 18px}
+body.today .dc .tp{flex-direction:row-reverse;margin-top:4px}
 body.today .dc .t{background:none;padding:0;border-radius:0;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 body.today .dc .ck{border-radius:0;width:20px;height:20px;border:1px solid var(--ink);background:none;font-size:11px}
 body.today .dc .ck.on{background:var(--ink);border-color:var(--ink)}
-body.today .dc .id{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:19px;letter-spacing:0}
-body.today .dc .why{font-size:13.5px}
-body.today .dc .ft{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
+body.today .dc .id{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;letter-spacing:0;margin-top:4px}
+body.today .dc .why{font-size:13.5px;line-height:1.5}
+body.today .dc .ft{margin-top:12px;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase}
 body.today .dc .dot{display:none}
-body.today .lunch{font-size:12px;margin:0;padding:12px 14px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);justify-content:center;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mute);grid-column:1/-1}
+body.today .lunch{grid-column:1/-1;font-size:10.5px;margin:0;padding:14px 18px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);justify-content:center;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--ink);background:var(--cream)}
 body.today .lunch::before,body.today .lunch::after{display:none}
+body.today .debriefs{margin-top:56px}
 </style>
 </head>
 <body class="today">
